@@ -2692,13 +2692,18 @@
 
       function renderYearsTermsModal() {
         const container = document.getElementById('yearsTermsList');
-        container.innerHTML = state.years.map(yr => `
-          <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50/70 space-y-2.5">
-            <div class="flex items-center justify-between gap-2">
-              <div class="flex items-center gap-2 flex-1">
-                <input type="text" value="${escapeHtml(yr.name)}" data-rename-year="${escapeHtml(yr.id)}" class="font-bold text-sm text-slate-900 bg-white border border-slate-200 rounded-lg px-2.5 py-1 w-40" />
+        container.innerHTML = state.years.map((yr, index) => `
+          <div data-year-index="${index}" class="year-item-card border border-slate-200 rounded-2xl p-3.5 bg-slate-50/70 space-y-2.5 transition-shadow">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5 min-w-0 flex-1">
+                ${state.years.length > 1 ? `
+                  <span data-year-drag-handle="${index}" style="touch-action: none;" class="cursor-grab active:cursor-grabbing text-slate-400 hover:text-slate-600 px-1 py-1 select-none shrink-0" title="Drag to reorder">⋮⋮</span>
+                ` : ''}
+                <input type="text" value="${escapeHtml(yr.name)}" data-rename-year="${escapeHtml(yr.id)}" class="font-bold text-sm text-slate-900 bg-white border border-slate-200 rounded-lg px-2.5 py-1 w-32 sm:w-40 min-w-0" />
               </div>
-              <div class="flex items-center gap-1.5">
+              <div class="flex items-center gap-1 shrink-0">
+                ${index > 0 ? `<button type="button" data-move-year="${index}|up" class="p-1.5 text-xs font-bold text-slate-600 hover:bg-slate-200/70 bg-white border border-slate-200 rounded-lg cursor-pointer" title="Move Year Up">↑</button>` : ''}
+                ${index < state.years.length - 1 ? `<button type="button" data-move-year="${index}|down" class="p-1.5 text-xs font-bold text-slate-600 hover:bg-slate-200/70 bg-white border border-slate-200 rounded-lg cursor-pointer" title="Move Year Down">↓</button>` : ''}
                 <button type="button" data-add-term-to="${escapeHtml(yr.id)}" class="text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1 rounded-lg cursor-pointer">+ Term</button>
                 ${state.years.length > 1 ? `<button type="button" data-delete-year="${escapeHtml(yr.id)}" class="text-xs font-bold text-rose-600 hover:bg-rose-100 px-2 py-1 rounded-lg cursor-pointer">Delete</button>` : ''}
               </div>
@@ -2706,9 +2711,9 @@
             <div class="space-y-1.5 pl-2 border-l-2 border-indigo-200">
               ${yr.terms.map(tm => `
                 <div class="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/80">
-                  <input type="text" value="${escapeHtml(tm.name)}" data-rename-term="${escapeHtml(yr.id)}|${escapeHtml(tm.id)}" class="text-xs font-semibold text-slate-800 border border-transparent focus:border-indigo-300 rounded px-1.5 py-0.5 flex-1" />
-                  <span class="text-[11px] text-slate-400">${tm.classes.length} classes</span>
-                  ${yr.terms.length > 1 ? `<button type="button" data-delete-term="${escapeHtml(yr.id)}|${escapeHtml(tm.id)}" class="text-[11px] font-semibold text-rose-500 hover:text-rose-700 cursor-pointer">Remove</button>` : ''}
+                  <input type="text" value="${escapeHtml(tm.name)}" data-rename-term="${escapeHtml(yr.id)}|${escapeHtml(tm.id)}" class="text-xs font-semibold text-slate-800 border border-transparent focus:border-indigo-300 rounded px-1.5 py-0.5 flex-1 min-w-0" />
+                  <span class="text-[11px] text-slate-400 shrink-0">${tm.classes.length} classes</span>
+                  ${yr.terms.length > 1 ? `<button type="button" data-delete-term="${escapeHtml(yr.id)}|${escapeHtml(tm.id)}" class="text-[11px] font-semibold text-rose-500 hover:text-rose-700 cursor-pointer shrink-0">Remove</button>` : ''}
                 </div>
               `).join('')}
             </div>
@@ -2881,23 +2886,114 @@
           showToast(`Added Academic Year ${name}`, 'success');
         });
 
-        document.getElementById('yearsTermsList').addEventListener('click', e => {
-          const addTermYr = e.target.closest('[data-add-term-to]')?.dataset.addTermTo;
-          if (addTermYr) {
-            const yr = state.years.find(y => y.id === addTermYr);
-            if (yr) {
-              const newTerm = { id: uid('term'), name: `Term ${yr.terms.length + 1}`, classes: [] };
-              yr.terms.push(newTerm);
-              state.selectedYearId = yr.id;
-              state.selectedTermId = newTerm.id;
+        const yearsListEl = document.getElementById('yearsTermsList');
+
+          // 1) Up/Down button reordering + existing Add/Delete handlers
+          yearsListEl.addEventListener('click', e => {
+            const moveYearSpec = e.target.closest('[data-move-year]')?.dataset.moveYear;
+            if (moveYearSpec) {
+              const [idxStr, dir] = moveYearSpec.split('|');
+              const idx = Number(idxStr);
+              const swapIdx = dir === 'up' ? idx - 1 : idx + 1;
+              if (swapIdx >= 0 && swapIdx < state.years.length) {
+                const temp = state.years[idx];
+                state.years[idx] = state.years[swapIdx];
+                state.years[swapIdx] = temp;
+                saveState();
+                renderGlobalSelectors();
+                renderYearsTermsModal();
+                renderActiveTab();
+              }
+              return;
+            }
+          
+            const addTermYr = e.target.closest('[data-add-term-to]')?.dataset.addTermTo;
+            if (addTermYr) {
+              const yr = state.years.find(y => y.id === addTermYr);
+              if (yr) {
+                const newTerm = { id: uid('term'), name: `Term ${yr.terms.length + 1}`, classes: [] };
+                yr.terms.push(newTerm);
+                state.selectedYearId = yr.id;
+                state.selectedTermId = newTerm.id;
+                saveState();
+                renderGlobalSelectors();
+                renderYearsTermsModal();
+                renderActiveTab();
+                showToast(`Added ${newTerm.name} to ${yr.name}`, 'success');
+              }
+              return;
+            }
+          
+            const delYr = e.target.closest('[data-delete-year]')?.dataset.deleteYear;
+            if (delYr && state.years.length > 1) {
+              state.years = state.years.filter(y => y.id !== delYr);
+              getActiveYear();
+              getActiveTerm();
               saveState();
               renderGlobalSelectors();
               renderYearsTermsModal();
               renderActiveTab();
-              showToast(`Added ${newTerm.name} to ${yr.name}`, 'success');
+              showToast('Academic Year removed.', 'info');
+              return;
             }
-            return;
-          }
+          
+            const delTermPair = e.target.closest('[data-delete-term]')?.dataset.deleteTerm;
+            if (delTermPair) {
+              const [yId, tId] = delTermPair.split('|');
+              const yr = state.years.find(y => y.id === yId);
+              if (yr && yr.terms.length > 1) {
+                yr.terms = yr.terms.filter(t => t.id !== tId);
+                getActiveTerm();
+                saveState();
+                renderGlobalSelectors();
+                renderYearsTermsModal();
+                renderActiveTab();
+                showToast('Term removed.', 'info');
+              }
+            }
+          });
+          
+          // 2) Touch & Desktop Drag-and-Drop via the ⋮⋮ handle
+          let draggingYearIdx = null;
+          
+          yearsListEl.addEventListener('pointerdown', e => {
+            const handle = e.target.closest('[data-year-drag-handle]');
+            if (!handle) return;
+            draggingYearIdx = Number(handle.dataset.yearDragHandle);
+            yearsListEl.setPointerCapture(e.pointerId);
+            const card = handle.closest('.year-item-card');
+            if (card) card.classList.add('ring-2', 'ring-indigo-500', 'bg-indigo-50/40');
+          });
+          
+          yearsListEl.addEventListener('pointermove', e => {
+            if (draggingYearIdx === null) return;
+            const cards = Array.from(yearsListEl.querySelectorAll('.year-item-card'));
+            for (let i = 0; i < cards.length; i++) {
+              if (i === draggingYearIdx) continue;
+              const rect = cards[i].getBoundingClientRect();
+              if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+                const [moved] = state.years.splice(draggingYearIdx, 1);
+                state.years.splice(i, 0, moved);
+                draggingYearIdx = i;
+                renderYearsTermsModal();
+                const activeCard = yearsListEl.querySelectorAll('.year-item-card')[draggingYearIdx];
+                if (activeCard) activeCard.classList.add('ring-2', 'ring-indigo-500', 'bg-indigo-50/40');
+                break;
+              }
+            }
+          });
+          
+          const endYearDrag = () => {
+            if (draggingYearIdx === null) return;
+            draggingYearIdx = null;
+            saveState();
+            renderGlobalSelectors();
+            renderYearsTermsModal();
+            renderActiveTab();
+          };
+          
+          yearsListEl.addEventListener('pointerup', endYearDrag);
+          yearsListEl.addEventListener('pointercancel', endYearDrag);
 
           const delYr = e.target.closest('[data-delete-year]')?.dataset.deleteYear;
           if (delYr && state.years.length > 1) {
