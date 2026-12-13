@@ -937,7 +937,7 @@
           bgOverlay: 25,
           fontFamily: "'Inter', sans-serif",
           widthPercent: 100,
-          rowHeight: 68
+          rowHeight: 50
         };
       }
 
@@ -1486,14 +1486,18 @@
         document.getElementById('calFontSelect').value = cfg.fontFamily || "'Inter', sans-serif";
         document.getElementById('calWidthSlider').value = cfg.widthPercent || 100;
         document.getElementById('calWidthLabel').textContent = `${cfg.widthPercent || 100}%`;
-        document.getElementById('calRowHeightSlider').value = cfg.rowHeight || 68;
-        document.getElementById('calRowHeightLabel').textContent = `${cfg.rowHeight || 68}px`;
+        document.getElementById('calRowHeightSlider').value = cfg.rowHeight || 50;
+        document.getElementById('calRowHeightLabel').textContent = `${cfg.rowHeight || 50}px`;
       }
 
       function applyCalendarSurfaceStyle(el) {
         const cfg = state.calendarSettings;
         el.style.fontFamily = cfg.fontFamily || "'Inter', sans-serif";
-        el.style.width = `${cfg.widthPercent || 100}%`;
+        // Give Weekly/Monthly views a wider minimum canvas on mobile so columns aren't squished
+        const baseMinWidth = cfg.view === 'daily' ? 360 : 680;
+        const pct = cfg.widthPercent || 100;
+        el.style.minWidth = `${baseMinWidth}px`;
+        el.style.width = `${pct}%`;
 
         // Reset backgrounds
         el.style.background = '';
@@ -1533,33 +1537,36 @@
       function renderClassBlockInnerHtml(cls, compact = false) {
         const f = state.calendarSettings.visibleFields;
         const emoji = getIconEmoji(cls.icon);
-        const timeStr = `${formatTime12h(cls.startTime)} - ${formatTime12h(cls.endTime)}`;
-
+        // Compact time format (e.g., "9:30a-11:00a") fits much better in narrow boxes
+        const compactTime = (t) => formatTime12h(t).replace(' AM', 'a').replace(' PM', 'p');
+        const timeStr = `${compactTime(cls.startTime)}-${compactTime(cls.endTime)}`;
+      
         let lines = [];
         let topLineParts = [];
-        if (f.icon) topLineParts.push(`<span>${emoji}</span>`);
-        if (f.code) topLineParts.push(`<span class="font-extrabold tracking-tight">${escapeHtml(cls.code)}</span>`);
+        if (f.icon) topLineParts.push(`<span class="shrink-0">${emoji}</span>`);
+        if (f.code) topLineParts.push(`<span class="font-extrabold tracking-tight leading-none">${escapeHtml(cls.code)}</span>`);
+        
         if (topLineParts.length > 0) {
-          lines.push(`<div class="flex items-center gap-1 text-[11px] sm:text-xs leading-tight truncate">${topLineParts.join(' ')}</div>`);
+          lines.push(`<div class="flex items-center gap-1 text-[11px] sm:text-xs leading-tight">${topLineParts.join(' ')}</div>`);
         }
-
+      
         if (f.name) {
-          lines.push(`<div class="text-[11px] font-semibold leading-tight ${compact ? 'truncate' : 'line-clamp-2'} opacity-95">${escapeHtml(cls.name)}</div>`);
+          lines.push(`<div class="text-[10px] sm:text-[11px] font-semibold leading-snug ${compact ? 'line-clamp-1' : 'line-clamp-2'} opacity-95">${escapeHtml(cls.name)}</div>`);
         }
         if (f.time) {
-          lines.push(`<div class="text-[10px] font-medium opacity-85 truncate">${escapeHtml(timeStr)}</div>`);
+          lines.push(`<div class="text-[10px] font-medium opacity-90 leading-tight break-words">${escapeHtml(timeStr)}</div>`);
         }
         if (f.room && cls.room) {
-          lines.push(`<div class="text-[10px] opacity-85 truncate">📍 ${escapeHtml(cls.room)}</div>`);
+          lines.push(`<div class="text-[10px] opacity-90 leading-tight break-words">📍${escapeHtml(cls.room)}</div>`);
         }
         if (f.professor && cls.professor) {
-          lines.push(`<div class="text-[10px] opacity-85 truncate">👤 ${escapeHtml(cls.professor)}</div>`);
+          lines.push(`<div class="text-[10px] opacity-90 leading-tight break-words">👤${escapeHtml(cls.professor)}</div>`);
         }
-
+      
         if (lines.length === 0) {
-          lines.push(`<div class="text-[11px] font-bold truncate">${escapeHtml(cls.code)}</div>`);
+          lines.push(`<div class="text-[11px] font-bold leading-tight">${escapeHtml(cls.code)}</div>`);
         }
-
+      
         return lines.join('');
       }
 
@@ -1659,7 +1666,7 @@
       }
 
       function renderTimeGridView(viewport, daysList, classes, bounds, dark, borderCol, textCol, mutedCol) {
-        const rowHeight = Number(state.calendarSettings.rowHeight) || 68;
+        const rowHeight = Number(state.calendarSettings.rowHeight) || 50;
         const totalHours = bounds.endHour - bounds.startHour;
         const gridHeight = totalHours * rowHeight;
         const startMin = bounds.startHour * 60;
@@ -2214,12 +2221,40 @@
       }
 
       function triggerCanvasDownload(canvas, filename) {
-        const link = document.createElement('a');
-        link.download = filename.replace(/\s+/g, '_');
-        link.href = canvas.toDataURL('image/png');
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
+        const cleanName = filename.replace(/\s+/g, '_');
+      
+        canvas.toBlob(async (blob) => {
+          if (!blob) {
+            showToast('Failed to generate PNG image.', 'error');
+            return;
+          }
+      
+          const file = new File([blob], cleanName, { type: 'image/png' });
+      
+          // 1. Mobile (iOS / Android): Open native Share Sheet ("Save Image" to Photos)
+          if (navigator.canShare && navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                files: [file],
+                title: cleanName
+              });
+              return;
+            } catch (err) {
+              // If the user simply dismissed the share sheet, stop here
+              if (err.name === 'AbortError') return;
+            }
+          }
+      
+          // 2. Desktop / Fallback: Trigger standard Blob URL download
+          const url = URL.createObjectURL(blob);
+          const link = document.createElement('a');
+          link.download = cleanName;
+          link.href = url;
+          document.body.appendChild(link);
+          link.click();
+          link.remove();
+          setTimeout(() => URL.revokeObjectURL(url), 10000);
+        }, 'image/png');
       }
 
       /* --------------------------------------------------------------------- */
