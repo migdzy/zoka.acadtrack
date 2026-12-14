@@ -2995,35 +2995,6 @@
           yearsListEl.addEventListener('pointerup', endYearDrag);
           yearsListEl.addEventListener('pointercancel', endYearDrag);
 
-          const delYr = e.target.closest('[data-delete-year]')?.dataset.deleteYear;
-          if (delYr && state.years.length > 1) {
-            state.years = state.years.filter(y => y.id !== delYr);
-            getActiveYear();
-            getActiveTerm();
-            saveState();
-            renderGlobalSelectors();
-            renderYearsTermsModal();
-            renderActiveTab();
-            showToast('Academic Year removed.', 'info');
-            return;
-          }
-
-          const delTermPair = e.target.closest('[data-delete-term]')?.dataset.deleteTerm;
-          if (delTermPair) {
-            const [yId, tId] = delTermPair.split('|');
-            const yr = state.years.find(y => y.id === yId);
-            if (yr && yr.terms.length > 1) {
-              yr.terms = yr.terms.filter(t => t.id !== tId);
-              getActiveTerm();
-              saveState();
-              renderGlobalSelectors();
-              renderYearsTermsModal();
-              renderActiveTab();
-              showToast('Term removed.', 'info');
-            }
-          }
-        });
-
         document.getElementById('yearsTermsList').addEventListener('change', e => {
           if (e.target.dataset.renameYear) {
             const yr = state.years.find(y => y.id === e.target.dataset.renameYear);
