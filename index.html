@@ -511,7 +511,10 @@
             <span class="text-xs font-bold text-slate-500">Draft Plan:</span>
             <select id="plannerPlanSelect" class="bg-white border border-slate-200 text-slate-900 text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500 min-w-[170px]"></select>
           </div>
-    
+          <div class="flex items-center gap-1.5 bg-indigo-50/80 px-2.5 py-1.5 rounded-xl border border-indigo-200/80">
+            <label for="plannerTargetTermSelect" class="text-xs font-bold text-indigo-700">For Term:</label>
+            <select id="plannerTargetTermSelect" class="bg-white border border-indigo-200 text-slate-900 text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500 min-w-[175px]" title="Move this draft plan to a different Academic Year & Term"></select>
+          </div>
           <button id="plannerNewPlanBtn" type="button" class="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold px-2.5 py-2 rounded-xl border border-slate-200 transition cursor-pointer">
             <span>+ New Plan</span>
           </button>
@@ -2041,6 +2044,18 @@
         planSelect.innerHTML = term.plannedSchedules.map(p =>
           `<option value="${escapeHtml(p.id)}" ${p.id === activePlan.id ? 'selected' : ''}>${escapeHtml(p.name)} (${p.classes.length})</option>`
         ).join('');
+        
+        // Populate "For Term" Selector (all Academic Years & Terms)
+        const targetTermSelect = document.getElementById('plannerTargetTermSelect');
+        if (targetTermSelect) {
+          targetTermSelect.innerHTML = state.years.map(yr =>
+            yr.terms.map(tm => {
+              const val = `${yr.id}|${tm.id}`;
+              const isSelected = year && term && yr.id === year.id && tm.id === term.id;
+              return `<option value="${escapeHtml(val)}" ${isSelected ? 'selected' : ''}>${escapeHtml(yr.name)} — ${escapeHtml(tm.name)}</option>`;
+            }).join('')
+          ).join('');
+        }
       
         document.getElementById('plannerDeletePlanBtn').disabled = term.plannedSchedules.length <= 1;
         document.getElementById('plannerDeletePlanBtn').classList.toggle('opacity-40', term.plannedSchedules.length <= 1);
@@ -4016,6 +4031,51 @@
             renderPlannerTab();
           }
         });
+
+        document.getElementById('plannerTargetTermSelect').addEventListener('change', e => {
+          const [targetYearId, targetTermId] = e.target.value.split('|');
+          const sourceYear = getActiveYear();
+          const sourceTerm = ensureTermPlannerData(getActiveTerm());
+          const plan = getActivePlan();
+
+          const targetYear = state.years.find(y => y.id === targetYearId);
+          const targetTerm = targetYear?.terms.find(t => t.id === targetTermId);
+
+          if (!sourceTerm || !plan || !targetYear || !targetTerm) return;
+          if (sourceYear?.id === targetYear.id && sourceTerm.id === targetTerm.id) return;
+
+          // 1. Remove the active plan from its current term
+          sourceTerm.plannedSchedules = sourceTerm.plannedSchedules.filter(p => p.id !== plan.id);
+          if (sourceTerm.plannedSchedules.length > 0) {
+            sourceTerm.selectedPlanId = sourceTerm.plannedSchedules[0].id;
+          } else {
+            delete sourceTerm.selectedPlanId;
+          }
+
+          // 2. Move the plan into the chosen target term and select it
+          if (!Array.isArray(targetTerm.plannedSchedules)) {
+            targetTerm.plannedSchedules = [];
+          }
+          if (
+            targetTerm.plannedSchedules.length === 1 &&
+            targetTerm.plannedSchedules[0].classes.length === 0 &&
+            targetTerm.plannedSchedules[0].name === 'Plan A (Draft)'
+          ) {
+            targetTerm.plannedSchedules = [plan];
+          } else {
+            targetTerm.plannedSchedules.push(plan);
+          }
+          targetTerm.selectedPlanId = plan.id;
+
+          // 3. Switch the active Year & Term view to the target term
+          state.selectedYearId = targetYear.id;
+          state.selectedTermId = targetTerm.id;
+
+          saveState();
+          renderGlobalSelectors();
+          renderPlannerTab();
+          showToast(`Moved "${plan.name}" to ${targetYear.name} — ${targetTerm.name}`, 'success');
+        });
         
         document.getElementById('plannerNewPlanBtn').addEventListener('click', () => {
           const term = ensureTermPlannerData(getActiveTerm());
@@ -4154,7 +4214,7 @@
           document.getElementById('implementPlanSummaryBox').innerHTML = `
             <div><strong>Selected Draft Plan:</strong> ${escapeHtml(plan.name)}</div>
             <div><strong>Planned Classes:</strong> ${plan.classes.length} classes (${totalUnits.toFixed(1).replace(/\.0$/, '')} total units)</div>
-            <div><strong>Current Official Term Schedule:</strong> ${term.classes.length} existing class(es) in ${escapeHtml(term.name)}</div>
+            <div><strong>Target Official Term Schedule:</strong> ${escapeHtml(getActiveYear()?.name || '')} — ${escapeHtml(term.name)} (${term.classes.length} existing class(es))</div>
             ${conflicts.length > 0 ? `<div class="text-rose-600 font-bold pt-1">⚠️ Note: This draft contains ${conflicts.length} time overlap(s).</div>` : ''}
           `;
         
