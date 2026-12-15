@@ -99,23 +99,27 @@
     <nav class="max-w-7xl mx-auto px-3 sm:px-6 flex items-center gap-1 overflow-x-auto no-scrollbar border-t border-slate-100">
       <button data-tab="schedule" class="nav-tab active-tab flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 whitespace-nowrap transition cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-        <span>1. Schedule &amp; Calendar</span>
+        <span>Schedule &amp; Calendar</span>
       </button>
       <button data-tab="grades" class="nav-tab flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"/></svg>
-        <span>2. Class Grades &amp; Scales</span>
+        <span>Class Grades &amp; Scales</span>
       </button>
       <button data-tab="termGpa" class="nav-tab flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z"/></svg>
-        <span>3. Term GPA &amp; Honors</span>
+        <span>Term GPA &amp; Honors</span>
       </button>
       <button data-tab="cgpa" class="nav-tab flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
-        <span>4. Cumulative GPA</span>
+        <span>Cumulative GPA</span>
       </button>
       <button data-tab="goal" class="nav-tab flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition cursor-pointer">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-        <span>5. Goal CGPA Calculator</span>
+        <span>Goal CGPA Calculator</span>
+      </button>
+      <button data-tab="planner" class="nav-tab flex items-center gap-2 px-3.5 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+        <span>Schedule Planner</span>
       </button>
     </nav>
   </header>
@@ -463,7 +467,7 @@
                 <span id="goalSliderReadout" class="text-xs font-bold text-indigo-600">3.500</span>
               </div>
               <input id="goalTargetCgpaInput" type="number" min="0" max="4" step="0.01" value="3.50" class="w-full border border-slate-300 rounded-xl px-3.5 py-2.5 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-              <input id="goalTargetCgpaRange" type="range" min="1.0" max="4.0" step="0.05" value="3.50" class="w-full mt-2 accent-indigo-600" />
+              <input id="goalTargetCgpaRange" type="range" min="0" max="4.0" step="0.05" value="3.50" class="w-full mt-2 accent-indigo-600" />
             </div>
           </div>
         </div>
@@ -492,6 +496,64 @@
 
           <div class="text-xs text-slate-500 bg-slate-50 rounded-xl p-3 border border-slate-200/60">
             <strong>Formula:</strong> Required Average GPA = [ (Goal CGPA &times; Total Units) &minus; (Current CGPA &times; Completed Units) ] &divide; Remaining Units.
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- ===================================================================== -->
+<!-- TAB 6: SCHEDULE PLANNER (DRAFT & WHAT-IF SCHEDULES)                   -->
+<!-- ===================================================================== -->
+    <section id="tab-planner" class="tab-panel hidden space-y-4">
+      <!-- Plan Switcher & Management Bar -->
+      <div class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-2xs flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 flex-1 min-w-[260px]">
+          <div class="flex items-center gap-1.5 bg-slate-100 px-2.5 py-1.5 rounded-xl border border-slate-200/80">
+            <span class="text-xs font-bold text-slate-500">Draft Plan:</span>
+            <select id="plannerPlanSelect" class="bg-white border border-slate-200 text-slate-900 text-xs sm:text-sm font-bold rounded-lg px-2.5 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500 min-w-[170px]"></select>
+          </div>
+    
+          <button id="plannerNewPlanBtn" type="button" class="inline-flex items-center gap-1 bg-slate-100 hover:bg-slate-200/80 text-slate-700 text-xs font-semibold px-2.5 py-2 rounded-xl border border-slate-200 transition cursor-pointer">
+            <span>+ New Plan</span>
+          </button>
+          <button id="plannerRenamePlanBtn" type="button" class="inline-flex items-center gap-1 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold px-2.5 py-2 rounded-xl border border-slate-200 transition cursor-pointer">
+            <span>Rename</span>
+          </button>
+          <button id="plannerDuplicatePlanBtn" type="button" class="inline-flex items-center gap-1 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold px-2.5 py-2 rounded-xl border border-slate-200 transition cursor-pointer">
+            <span>Duplicate</span>
+          </button>
+          <button id="plannerImportTermBtn" type="button" class="inline-flex items-center gap-1 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold px-2.5 py-2 rounded-xl border border-indigo-200 transition cursor-pointer" title="Copy current official term classes into a new draft plan">
+            <span>Import Current Term Schedule</span>
+          </button>
+          <button id="plannerDeletePlanBtn" type="button" class="inline-flex items-center gap-1 bg-white hover:bg-rose-50 text-rose-600 text-xs font-semibold px-2.5 py-2 rounded-xl border border-slate-200 transition cursor-pointer">
+            <span>Delete</span>
+          </button>
+        </div>
+    
+        <!-- Primary Actions -->
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="plannerAddClassBtn" type="button" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-xs transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>Add Planned Class</span>
+          </button>
+          <button id="plannerImplementBtn" type="button" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-bold px-3.5 py-2 rounded-xl shadow-xs transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+            <span>Implement to Term Schedule</span>
+          </button>
+        </div>
+      </div>
+    
+      <!-- Live Plan Summary & Conflict Strip -->
+      <div id="plannerSummaryStrip" class="bg-white rounded-2xl border border-slate-200 px-4 py-3 shadow-2xs flex flex-wrap items-center justify-between gap-3"></div>
+    
+      <!-- Quick Planned Class Pills -->
+      <div id="plannerClassStrip" class="flex items-center gap-2 overflow-x-auto pb-1 no-scrollbar"></div>
+    
+      <!-- Draft Weekly Timetable Grid -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
+        <div id="plannerSubHeader" class="px-4 py-3 border-b border-slate-200/80 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2"></div>
+        <div class="overflow-x-auto">
+          <div id="plannerCanvasWrapper" class="min-w-full transition-all duration-150 relative">
+            <div id="plannerViewport" class="relative"></div>
           </div>
         </div>
       </div>
@@ -641,7 +703,7 @@
               <label for="scalePassingGradeInput" class="block text-xs font-bold text-slate-800">Passing Grade (%)</label>
               <span class="text-[11px] text-slate-500">Grades below this threshold automatically receive 0.0 GPA.</span>
             </div>
-            <input id="scalePassingGradeInput" type="number" min="0" max="100" step="0.1" class="w-24 border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-bold text-right bg-white" />
+            <input id="scalePassingGradeInput" type="number" min="0" max="100" step="0.01" class="w-24 border border-slate-300 rounded-lg px-3 py-1.5 text-sm font-bold text-right bg-white" />
           </div>
 
           <div class="border border-slate-200 rounded-xl overflow-hidden">
@@ -763,6 +825,62 @@
       </div>
     </div>
   </div>
+  <!-- Modal 6: Create / Rename Draft Schedule Plan -->
+<div id="planNameModal" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+  <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full overflow-hidden">
+    <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+      <h3 id="planNameModalTitle" class="text-base font-bold text-slate-900">New Schedule Plan</h3>
+      <button type="button" data-close-modal="planNameModal" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <form id="planNameForm" class="p-5 space-y-4">
+      <input type="hidden" id="planNameModalMode" value="create" />
+      <div>
+        <label for="planNameInput" class="block text-xs font-bold text-slate-700 mb-1">Plan Name</label>
+        <input id="planNameInput" type="text" required placeholder="e.g., Plan A — Morning Focus" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button type="button" data-close-modal="planNameModal" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Cancel</button>
+        <button type="submit" class="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs cursor-pointer">Save Plan</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+  <!-- Modal 7: Implement Plan to Official Term Schedule Confirmation -->
+  <div id="implementPlanModal" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full overflow-hidden">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 class="text-base font-bold text-slate-900">Implement Plan to Official Term Schedule</h3>
+        <button type="button" data-close-modal="implementPlanModal" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <div id="implementPlanSummaryBox" class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 space-y-1"></div>
+  
+        <p class="text-xs text-slate-600">
+          Your draft plan will remain saved in <strong>Schedule Planner</strong>. Each implemented class will be initialized with your default grading scale and an empty assessments list.
+        </p>
+  
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+          <button id="confirmImplementReplaceBtn" type="button" class="flex flex-col items-start p-3.5 rounded-xl border-2 border-rose-200 bg-rose-50/60 hover:bg-rose-50 text-left transition cursor-pointer">
+            <span class="text-xs font-extrabold text-rose-700">Replace Current Schedule</span>
+            <span class="text-[11px] text-rose-600 mt-0.5">Overwrites all existing classes in the active term.</span>
+          </button>
+          <button id="confirmImplementMergeBtn" type="button" class="flex flex-col items-start p-3.5 rounded-xl border-2 border-emerald-200 bg-emerald-50/60 hover:bg-emerald-50 text-left transition cursor-pointer">
+            <span class="text-xs font-extrabold text-emerald-700">Merge / Append Classes</span>
+            <span class="text-[11px] text-emerald-600 mt-0.5">Keeps existing term classes and adds these alongside them.</span>
+          </button>
+        </div>
+  
+        <div class="flex justify-end pt-2 border-t border-slate-100">
+          <button type="button" data-close-modal="implementPlanModal" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl cursor-pointer">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ======================================================================= -->
   <!-- APPLICATION JAVASCRIPT                                                  -->
@@ -821,9 +939,10 @@
           .replace(/'/g, '&#39;');
       }
 
-      function parseTimeToMinutes(timeStr) {
+      function parseTimeToMinutes(timeStr, isEndTime = false) {
         if (!timeStr || !timeStr.includes(':')) return 540;
         const [h, m] = timeStr.split(':').map(Number);
+        if (isEndTime && h === 0 && (m || 0) === 0) return 24 * 60;
         return (h * 60) + (m || 0);
       }
 
@@ -846,7 +965,7 @@
         return found ? found.emoji : '📚';
       }
 
-      function showToast(message, type = 'info') {
+      function showToast(message, type = 'info', action = null) {
         const container = document.getElementById('toastContainer');
         const toast = document.createElement('div');
         const styles = {
@@ -856,12 +975,25 @@
         };
         toast.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs font-semibold flex items-center justify-between gap-3 transition-all duration-200 ${styles[type] || styles.info}`;
         toast.innerHTML = `<span>${escapeHtml(message)}</span>`;
+      
+        if (action && action.label && typeof action.onClick === 'function') {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'px-2.5 py-1 rounded-lg bg-white/20 hover:bg-white/30 text-white font-bold shrink-0 cursor-pointer';
+          btn.textContent = action.label;
+          btn.addEventListener('click', () => {
+            action.onClick();
+            toast.remove();
+          });
+          toast.appendChild(btn);
+        }
+      
         container.appendChild(toast);
         setTimeout(() => {
           toast.style.opacity = '0';
           toast.style.transform = 'translateY(6px)';
           setTimeout(() => toast.remove(), 220);
-        }, 2800);
+        }, action ? 4500 : 2800);
       }
 
       /* --------------------------------------------------------------------- */
@@ -1187,6 +1319,17 @@
             ...getDefaultCalendarSettings().visibleFields,
             ...(parsed.calendarSettings.visibleFields || {})
           };
+          
+          parsed.years.forEach(yr => {
+            if (!Array.isArray(yr.terms) || yr.terms.length === 0) {
+              yr.terms = [{ id: uid('term'), name: 'Term 1', classes: [] }];
+            }
+            yr.terms.forEach(tm => {
+              if (!Array.isArray(tm.classes)) tm.classes = [];
+              if (!Array.isArray(tm.plannedSchedules)) tm.plannedSchedules = [];
+            });
+          });
+          
           return parsed;
         } catch (err) {
           console.error('Failed to load state from localStorage:', err);
@@ -1225,6 +1368,32 @@
           state.selectedTermId = tm.id;
         }
         return tm || null;
+      }
+
+      let classModalTarget = 'term'; // 'term' | 'planner'
+      
+      function ensureTermPlannerData(term) {
+        if (!term) return null;
+        if (!Array.isArray(term.plannedSchedules)) {
+          term.plannedSchedules = [];
+        }
+        if (term.plannedSchedules.length === 0) {
+          term.plannedSchedules.push({
+            id: uid('plan'),
+            name: 'Plan A (Draft)',
+            classes: []
+          });
+        }
+        if (!term.selectedPlanId || !term.plannedSchedules.some(p => p.id === term.selectedPlanId)) {
+          term.selectedPlanId = term.plannedSchedules[0].id;
+        }
+        return term;
+      }
+      
+      function getActivePlan() {
+        const term = ensureTermPlannerData(getActiveTerm());
+        if (!term) return null;
+        return term.plannedSchedules.find(p => p.id === term.selectedPlanId) || term.plannedSchedules[0];
       }
 
       /* --------------------------------------------------------------------- */
@@ -1273,12 +1442,14 @@
         let totalUnits = 0;
         let totalQualityPoints = 0;
         let lowestCourseGpa = null;
-
+      
         const rows = classes.map(cls => {
           const units = Math.max(0, Number(cls.units) || 0);
           const gradeInfo = computeClassGradeInfo(cls);
-          const qp = gradeInfo.gpa * units;
-          if (units > 0) {
+          const isGraded = gradeInfo.hasAssessments && units > 0;
+          const qp = isGraded ? gradeInfo.gpa * units : 0;
+      
+          if (isGraded) {
             totalUnits += units;
             totalQualityPoints += qp;
             if (lowestCourseGpa === null || gradeInfo.gpa < lowestCourseGpa) {
@@ -1288,11 +1459,12 @@
           return {
             cls,
             units,
+            isGraded,
             ...gradeInfo,
             qualityPoints: qp
           };
         });
-
+      
         const termGpa = totalUnits > 0 ? totalQualityPoints / totalUnits : 0;
         return {
           rows,
@@ -1420,6 +1592,7 @@
         else if (activeTab === 'termGpa') renderTermGpaTab();
         else if (activeTab === 'cgpa') renderCgpaTab();
         else if (activeTab === 'goal') renderGoalTab();
+        else if (activeTab === 'planner') renderPlannerTab();
       }
 
       /* --------------------------------------------------------------------- */
@@ -1433,7 +1606,7 @@
         let maxMin = 0;
         classes.forEach(cls => {
           const s = parseTimeToMinutes(cls.startTime);
-          const e = parseTimeToMinutes(cls.endTime);
+          const e = parseTimeToMinutes(cls.endTime, true);
           if (s < minMin) minMin = s;
           if (e > maxMin) maxMin = e;
         });
@@ -1512,7 +1685,8 @@
           el.style.background = `linear-gradient(135deg, ${cfg.bgGradStart || '#eef2ff'}, ${cfg.bgGradEnd || '#e0e7ff'})`;
         } else if (cfg.bgMode === 'image' && cfg.bgImage) {
           const alpha = (Number(cfg.bgOverlay) || 0) / 100;
-          el.style.backgroundImage = `linear-gradient(rgba(255,255,255,${alpha}), rgba(255,255,255,${alpha})), url("${cfg.bgImage}")`;
+          const safeUrl = String(cfg.bgImage).replace(/"/g, '\\"');
+          el.style.backgroundImage = `linear-gradient(rgba(255,255,255,${alpha}), rgba(255,255,255,${alpha})), url("${safeUrl}")`;
           el.style.backgroundSize = 'cover';
           el.style.backgroundPosition = 'center';
         } else {
@@ -1520,16 +1694,23 @@
         }
       }
 
+      function getHexLuminance(hexStr) {
+        const hex = (hexStr || '').replace('#', '');
+        if (hex.length !== 6) return 255;
+        const r = parseInt(hex.slice(0, 2), 16);
+        const g = parseInt(hex.slice(2, 4), 16);
+        const b = parseInt(hex.slice(4, 6), 16);
+        return r * 0.299 + g * 0.587 + b * 0.114;
+      }
+
       function isDarkSurface() {
         const cfg = state.calendarSettings;
         if (cfg.bgMode === 'solid') {
-          const hex = (cfg.bgSolid || '#ffffff').replace('#', '');
-          if (hex.length === 6) {
-            const r = parseInt(hex.slice(0, 2), 16);
-            const g = parseInt(hex.slice(2, 4), 16);
-            const b = parseInt(hex.slice(4, 6), 16);
-            return (r * 0.299 + g * 0.587 + b * 0.114) < 128;
-          }
+          return getHexLuminance(cfg.bgSolid || '#ffffff') < 128;
+        }
+        if (cfg.bgMode === 'gradient') {
+          const avgLum = (getHexLuminance(cfg.bgGradStart) + getHexLuminance(cfg.bgGradEnd)) / 2;
+          return avgLum < 128;
         }
         return false;
       }
@@ -1665,6 +1846,52 @@
         }
       }
 
+      function computeDayEventLayout(dayClasses) {
+        const sorted = [...dayClasses].sort((a, b) =>
+          parseTimeToMinutes(a.startTime) - parseTimeToMinutes(b.startTime) ||
+          parseTimeToMinutes(b.endTime, true) - parseTimeToMinutes(a.endTime, true)
+        );
+
+        const positioned = [];
+        let cluster = [];
+        let clusterEnd = -1;
+
+        const flushCluster = () => {
+          if (cluster.length === 0) return;
+          const laneEnds = [];
+          cluster.forEach(item => {
+            let lane = laneEnds.findIndex(end => end <= item.start);
+            if (lane === -1) {
+              lane = laneEnds.length;
+              laneEnds.push(item.end);
+            } else {
+              laneEnds[lane] = item.end;
+            }
+            item.lane = lane;
+          });
+          const laneCount = laneEnds.length;
+          cluster.forEach(item => {
+            item.laneCount = laneCount;
+            positioned.push(item);
+          });
+          cluster = [];
+          clusterEnd = -1;
+        };
+
+        sorted.forEach(cls => {
+          const start = parseTimeToMinutes(cls.startTime);
+          const end = parseTimeToMinutes(cls.endTime, true);
+          if (cluster.length > 0 && start >= clusterEnd) {
+            flushCluster();
+          }
+          cluster.push({ cls, start, end, lane: 0, laneCount: 1 });
+          if (end > clusterEnd) clusterEnd = end;
+        });
+        flushCluster();
+
+        return positioned;
+      }
+
       function renderTimeGridView(viewport, daysList, classes, bounds, dark, borderCol, textCol, mutedCol) {
         const rowHeight = Number(state.calendarSettings.rowHeight) || 50;
         const totalHours = bounds.endHour - bounds.startHour;
@@ -1686,18 +1913,19 @@
         }
 
         let columnsOverlayHtml = daysList.map(day => {
-          const dayClasses = classes.filter(c => c.days.includes(day));
-          const blocksHtml = dayClasses.map(cls => {
-            const cStart = parseTimeToMinutes(cls.startTime);
-            const cEnd = parseTimeToMinutes(cls.endTime);
-            const topPx = ((cStart - startMin) / 60) * rowHeight;
-            const heightPx = Math.max(24, ((cEnd - cStart) / 60) * rowHeight);
+          const laidOut = computeDayEventLayout(classes.filter(c => c.days.includes(day)));
+          const blocksHtml = laidOut.map(({ cls, start, end, lane, laneCount }) => {
+            const topPx = ((start - startMin) / 60) * rowHeight;
+            const heightPx = Math.max(24, ((end - start) / 60) * rowHeight);
+            const widthPct = 100 / laneCount;
+            const leftPct = lane * widthPct;
+            const hasConflict = laneCount > 1;
 
             return `
               <div data-edit-class="${escapeHtml(cls.id)}"
-                   style="top:${topPx}px; height:${heightPx}px; background-color:${escapeHtml(cls.color)};"
-                   class="absolute left-1 right-1 rounded-xl px-2 py-1.5 text-white shadow-sm hover:brightness-110 transition cursor-pointer overflow-hidden flex flex-col justify-start border border-white/25 select-none">
-                ${renderClassBlockInnerHtml(cls, heightPx < 48)}
+                   style="top:${topPx}px; height:${heightPx}px; left:calc(${leftPct}% + 3px); width:calc(${widthPct}% - 6px); background-color:${escapeHtml(cls.color)};"
+                   class="absolute rounded-xl px-2 py-1.5 text-white shadow-sm hover:brightness-110 transition cursor-pointer overflow-hidden flex flex-col justify-start border ${hasConflict ? 'border-rose-300 ring-2 ring-rose-500/70' : 'border-white/25'} select-none">
+                ${renderClassBlockInnerHtml(cls, heightPx < 48 || laneCount > 1)}
               </div>
             `;
           }).join('');
@@ -1773,6 +2001,113 @@
             ${cellsHtml}
           </div>
         `;
+      }
+      /* --------------------------------------------------------------------- */
+      /* TAB 6: SCHEDULE PLANNER & CONFLICT DETECTION                          */
+      /* --------------------------------------------------------------------- */
+      function detectScheduleConflicts(classes) {
+        const conflicts = [];
+        for (let i = 0; i < classes.length; i++) {
+          for (let j = i + 1; j < classes.length; j++) {
+            const a = classes[i];
+            const b = classes[j];
+            const aStart = parseTimeToMinutes(a.startTime);
+            const aEnd = parseTimeToMinutes(a.endTime, true);
+            const bStart = parseTimeToMinutes(b.startTime);
+            const bEnd = parseTimeToMinutes(b.endTime, true);
+      
+            if (aStart < bEnd && bStart < aEnd) {
+              const sharedDays = DAYS_ORDER.filter(d => a.days.includes(d) && b.days.includes(d));
+              sharedDays.forEach(day => {
+                conflicts.push({ day, classA: a, classB: b });
+              });
+            }
+          }
+        }
+        return conflicts;
+      }
+      
+      function renderPlannerTab() {
+        const year = getActiveYear();
+        const term = ensureTermPlannerData(getActiveTerm());
+        if (!term) return;
+      
+        const activePlan = getActivePlan();
+        const classes = activePlan ? activePlan.classes : [];
+        const cfg = state.calendarSettings;
+      
+        // Populate Plan Selector
+        const planSelect = document.getElementById('plannerPlanSelect');
+        planSelect.innerHTML = term.plannedSchedules.map(p =>
+          `<option value="${escapeHtml(p.id)}" ${p.id === activePlan.id ? 'selected' : ''}>${escapeHtml(p.name)} (${p.classes.length})</option>`
+        ).join('');
+      
+        document.getElementById('plannerDeletePlanBtn').disabled = term.plannedSchedules.length <= 1;
+        document.getElementById('plannerDeletePlanBtn').classList.toggle('opacity-40', term.plannedSchedules.length <= 1);
+      
+        // Compute Summary & Time Conflicts
+        const totalUnits = classes.reduce((sum, c) => sum + (Math.max(0, Number(c.units) || 0)), 0);
+        const conflicts = detectScheduleConflicts(classes);
+      
+        const conflictHtml = conflicts.length > 0
+          ? `<div class="inline-flex flex-wrap items-center gap-1.5 px-3 py-1 rounded-xl bg-rose-50 border border-rose-200 text-rose-700 text-xs font-bold">
+               <span>⚠️ ${conflicts.length} Time Conflict${conflicts.length > 1 ? 's' : ''}:</span>
+               <span class="font-semibold">${conflicts.map(c => `${escapeHtml(c.classA.code)} & ${escapeHtml(c.classB.code)} (${c.day})`).join(', ')}</span>
+             </div>`
+          : `<div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-bold">
+               <span>✓ No Time Conflicts</span>
+             </div>`;
+      
+        document.getElementById('plannerSummaryStrip').innerHTML = `
+          <div class="flex flex-wrap items-center gap-4 text-xs">
+            <span class="text-slate-500">Draft Mode: <strong class="text-indigo-700">Isolated from Grades &amp; GPA</strong></span>
+            <span class="text-slate-600">Planned Classes: <strong class="text-slate-900">${classes.length}</strong></span>
+            <span class="text-slate-600">Total Planned Units: <strong class="text-slate-900">${totalUnits.toFixed(1).replace(/\.0$/, '')}</strong></span>
+          </div>
+          <div>${conflictHtml}</div>
+        `;
+      
+        // Quick Class Pills
+        const strip = document.getElementById('plannerClassStrip');
+        if (classes.length === 0) {
+          strip.innerHTML = `<div class="text-xs text-slate-500 py-1">No classes in <strong>${escapeHtml(activePlan.name)}</strong> yet. Click <strong>+ Add Planned Class</strong> or <strong>Import Current Term Schedule</strong>.</div>`;
+        } else {
+          strip.innerHTML = classes.map(cls => `
+            <button type="button" data-edit-planned-class="${escapeHtml(cls.id)}" class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl bg-white border border-slate-200 hover:border-indigo-300 shadow-2xs text-xs font-semibold text-slate-800 shrink-0 transition cursor-pointer">
+              <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${escapeHtml(cls.color)}"></span>
+              <span>${getIconEmoji(cls.icon)}</span>
+              <span>${escapeHtml(cls.code)}</span>
+              <span class="text-slate-400 font-normal">(${escapeHtml(cls.days.join('/'))})</span>
+            </button>
+          `).join('');
+        }
+      
+        // Render Timetable Grid (reuses Tab 1 styling & grid helpers)
+        const bounds = computeDynamicTimeBounds(classes);
+        const hasWeekendClasses = classes.some(c => c.days.includes('Sat') || c.days.includes('Sun'));
+        const activeDays = (cfg.showWeekends || hasWeekendClasses)
+          ? DAYS_ORDER
+          : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
+      
+        document.getElementById('plannerSubHeader').innerHTML = `
+          <div class="flex items-center gap-2 text-xs font-bold text-slate-700">
+            <span>${escapeHtml(year?.name || '')} • ${escapeHtml(term.name)} — ${escapeHtml(activePlan.name)}</span>
+            <span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px]">Draft Preview</span>
+          </div>
+          <div class="text-xs font-medium text-slate-500">
+            Dynamic Range: <strong class="text-slate-700">${formatHourLabel(bounds.startHour)} – ${formatHourLabel(bounds.endHour)}</strong>
+          </div>
+        `;
+      
+        const wrapper = document.getElementById('plannerCanvasWrapper');
+        const viewport = document.getElementById('plannerViewport');
+        applyCalendarSurfaceStyle(wrapper);
+        const dark = isDarkSurface();
+        const borderCol = dark ? 'border-slate-700/80' : 'border-slate-200/80';
+        const textCol = dark ? 'text-slate-100' : 'text-slate-800';
+        const mutedCol = dark ? 'text-slate-400' : 'text-slate-500';
+      
+        renderTimeGridView(viewport, activeDays, classes, bounds, dark, borderCol, textCol, mutedCol);
       }
 
       /* --------------------------------------------------------------------- */
@@ -1944,14 +2279,13 @@
           ctx.textAlign = 'left';
           const startMin = bounds.startHour * 60;
           daysList.forEach((day, dIdx) => {
-            const dayClasses = classes.filter(c => c.days.includes(day));
-            dayClasses.forEach(cls => {
-              const cStart = parseTimeToMinutes(cls.startTime);
-              const cEnd = parseTimeToMinutes(cls.endTime);
-              const bx = gridLeft + dIdx * colW + 6;
-              const bw = colW - 12;
-              const by = bodyTop + ((cStart - startMin) / 60) * hourH + 3;
-              const bh = Math.max(36, ((cEnd - cStart) / 60) * hourH - 6);
+            const laidOut = computeDayEventLayout(classes.filter(c => c.days.includes(day)));
+            laidOut.forEach(({ cls, start, end, lane, laneCount }) => {
+              const slotW = (colW - 12) / laneCount;
+              const bx = gridLeft + dIdx * colW + 6 + lane * slotW;
+              const bw = slotW - (laneCount > 1 ? 4 : 0);
+              const by = bodyTop + ((start - startMin) / 60) * hourH + 3;
+              const bh = Math.max(30, ((end - start) / 60) * hourH - 6);
 
               drawRoundedRect(ctx, bx, by, bw, bh, 14);
               ctx.fillStyle = cls.color;
@@ -2069,7 +2403,9 @@
               ctx.fillText(String(dayNum), cx + 10, cy + 22);
 
               const weekdayShort = monthDaysHeader[c];
-              const dayClasses = classes.filter(cl => cl.days.includes(weekdayShort));
+              const dayClasses = classes
+                .filter(cl => cl.days.includes(weekdayShort))
+                .sort((a, b) => parseTimeToMinutes(a.startTime) - parseTimeToMinutes(b.startTime));
               let pillY = cy + 30;
               dayClasses.forEach(cls => {
                 if (pillY + 22 <= cy + cellH - 4) {
@@ -2161,14 +2497,13 @@
         ctx.textAlign = 'left';
         const startMin = bounds.startHour * 60;
         daysList.forEach((day, dIdx) => {
-          const dayClasses = classes.filter(c => c.days.includes(day));
-          dayClasses.forEach(cls => {
-            const cStart = parseTimeToMinutes(cls.startTime);
-            const cEnd = parseTimeToMinutes(cls.endTime);
-            const bx = gridLeft + dIdx * colW + 6;
-            const bw = colW - 12;
-            const by = bodyTop + ((cStart - startMin) / 60) * rowH + 3;
-            const bh = Math.max(30, ((cEnd - cStart) / 60) * rowH - 6);
+            const laidOut = computeDayEventLayout(classes.filter(c => c.days.includes(day)));
+            laidOut.forEach(({ cls, start, end, lane, laneCount }) => {
+              const slotW = (colW - 12) / laneCount;
+              const bx = gridLeft + dIdx * colW + 6 + lane * slotW;
+              const bw = slotW - (laneCount > 1 ? 4 : 0);
+              const by = bodyTop + ((start - startMin) / 60) * rowH + 3;
+              const bh = Math.max(30, ((end - start) / 60) * rowH - 6);
 
             drawRoundedRect(ctx, bx, by, bw, bh, 12);
             ctx.fillStyle = cls.color;
@@ -2296,10 +2631,10 @@
               <tr class="border-b border-slate-100 last:border-b-0 hover:bg-slate-50/70">
                 <td class="py-2 px-3 text-xs font-semibold text-slate-800">${escapeHtml(a.name)}</td>
                 <td class="py-2 px-2 text-right text-xs text-slate-600">
-                  <input type="number" min="0" max="100" step="0.1" value="${Number(a.weight)}" data-assess-edit="weight" data-class-id="${escapeHtml(cls.id)}" data-assess-id="${escapeHtml(a.id)}" class="w-16 text-right border border-slate-200 rounded-md px-1.5 py-0.5 text-xs font-semibold bg-white" />%
+                  <input type="number" min="0" max="100" step="0.01" value="${Number(a.weight)}" data-assess-edit="weight" data-class-id="${escapeHtml(cls.id)}" data-assess-id="${escapeHtml(a.id)}" class="w-16 text-right border border-slate-200 rounded-md px-1.5 py-0.5 text-xs font-semibold bg-white" />%
                 </td>
                 <td class="py-2 px-2 text-right text-xs text-slate-600">
-                  <input type="number" min="0" max="150" step="0.1" value="${Number(a.score)}" data-assess-edit="score" data-class-id="${escapeHtml(cls.id)}" data-assess-id="${escapeHtml(a.id)}" class="w-16 text-right border border-slate-200 rounded-md px-1.5 py-0.5 text-xs font-semibold bg-white" />%
+                  <input type="number" min="0" max="150" step="0.01" value="${Number(a.score)}" data-assess-edit="score" data-class-id="${escapeHtml(cls.id)}" data-assess-id="${escapeHtml(a.id)}" class="w-16 text-right border border-slate-200 rounded-md px-1.5 py-0.5 text-xs font-semibold bg-white" />%
                 </td>
                 <td class="py-2 px-3 text-right text-xs font-bold text-indigo-600">+${contrib.toFixed(2)}%</td>
                 <td class="py-2 px-2 text-right">
@@ -2360,8 +2695,8 @@
               <div class="p-3.5 bg-slate-50/70 border-t border-slate-100 space-y-2.5">
                 <form data-add-assess-form="${escapeHtml(cls.id)}" class="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
                   <input type="text" name="name" required placeholder="Assessment name (e.g., Quiz 1)" class="flex-1 min-w-[130px] bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                  <input type="number" name="weight" required min="0.1" max="100" step="0.1" placeholder="Wt %" class="w-20 bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs text-right focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                  <input type="number" name="score" required min="0" max="150" step="0.1" placeholder="Score %" class="w-20 bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs text-right focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input type="number" name="weight" required min="0.1" max="100" step="0.01" placeholder="Wt %" class="w-20 bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs text-right focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input type="number" name="score" required min="0" max="150" step="0.01" placeholder="Score %" class="w-20 bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs text-right focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                   <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer shrink-0">+ Add</button>
                 </form>
 
@@ -2455,11 +2790,12 @@
                 </div>
               </div>
             </td>
-            <td class="py-3 px-4 text-right font-semibold text-slate-700">${r.currentPercentage.toFixed(2)}%</td>
+            <td class="py-3 px-4 text-right font-semibold text-slate-700">${r.hasAssessments ? `${r.currentPercentage.toFixed(2)}%` : '—'}</td>
             <td class="py-3 px-4 text-center">
-              <span class="inline-block px-2.5 py-0.5 rounded-lg font-extrabold text-xs ${r.gpa >= 2.0 ? 'bg-indigo-50 text-indigo-700' : 'bg-rose-50 text-rose-700'}">
-                ${r.gpa.toFixed(1)}
-              </span>
+              ${r.hasAssessments
+                ? `<span class="inline-block px-2.5 py-0.5 rounded-lg font-extrabold text-xs ${r.gpa >= 2.0 ? 'bg-indigo-50 text-indigo-700' : 'bg-rose-50 text-rose-700'}">${r.gpa.toFixed(1)}</span>`
+                : `<span class="inline-block px-2.5 py-0.5 rounded-lg font-semibold text-xs bg-slate-100 text-slate-500">Ungraded</span>`
+              }
             </td>
             <td class="py-3 px-4 text-center">
               <input type="number" min="0" max="20" step="0.5" value="${r.units}" data-term-units-input="${escapeHtml(r.cls.id)}" class="w-20 text-center border border-slate-300 rounded-lg px-2 py-1 text-sm font-bold text-slate-900 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -2553,10 +2889,24 @@
           curCgpaEl.value = stats.cgpa.toFixed(3);
         }
 
-        const completedUnits = Math.max(0, Number(curUnitsEl.value) || 0);
-        const currentCgpa = Math.min(4, Math.max(0, Number(curCgpaEl.value) || 0));
+        let completedUnits;
+        let currentCgpa;
+        if (!customToggle.checked) {
+          completedUnits = stats.grandUnits;
+          currentCgpa = stats.cgpa;
+          if (syncFromActual) {
+            curUnitsEl.value = completedUnits;
+            curCgpaEl.value = currentCgpa.toFixed(3);
+          }
+        } else {
+          completedUnits = Math.max(0, Number(curUnitsEl.value) || 0);
+          currentCgpa = Math.min(4, Math.max(0, Number(curCgpaEl.value) || 0));
+        }
+
         const remainingUnits = Math.max(0.5, Number(document.getElementById('goalRemainingUnitsInput').value) || 0.5);
-        const targetCgpa = Math.min(4, Math.max(0, Number(document.getElementById('goalTargetCgpaInput').value) || 0));
+        const targetInputEl = document.getElementById('goalTargetCgpaInput');
+        const targetCgpa = Math.min(4, Math.max(0, Number(targetInputEl.value) || 0));
+        if (Number(targetInputEl.value) > 4) targetInputEl.value = '4.00';
 
         document.getElementById('goalSliderReadout').textContent = targetCgpa.toFixed(3);
 
@@ -2652,17 +3002,21 @@
         document.getElementById('classIconGrid').dataset.selectedIcon = iconId;
       }
 
-      function openClassModal(classId = null) {
+      function openClassModal(classId = null, target = 'term') {
+        classModalTarget = target;
         const term = getActiveTerm();
         if (!term) {
           showToast('Please create an Academic Year and Term first.', 'error');
           return;
         }
+        const sourceList = target === 'planner' ? (getActivePlan()?.classes || []) : term.classes;
         const delBtn = document.getElementById('deleteClassModalBtn');
+      
         if (classId) {
-          const cls = term.classes.find(c => c.id === classId);
+          const cls = sourceList.find(c => c.id === classId);
           if (!cls) return;
-          document.getElementById('classModalTitle').textContent = `Edit Class — ${cls.code}`;
+          document.getElementById('classModalTitle').textContent =
+            `${target === 'planner' ? 'Edit Planned Class' : 'Edit Class'} — ${cls.code}`;
           document.getElementById('classIdInput').value = cls.id;
           document.getElementById('classCodeInput').value = cls.code;
           document.getElementById('classNameInput').value = cls.name;
@@ -2676,13 +3030,14 @@
           setClassModalSelectedIcon(cls.icon || 'book');
           delBtn.classList.remove('hidden');
         } else {
-          document.getElementById('classModalTitle').textContent = 'Add New Class';
+          document.getElementById('classModalTitle').textContent =
+            target === 'planner' ? 'Add Planned Class' : 'Add New Class';
           document.getElementById('classIdInput').value = '';
           document.getElementById('classForm').reset();
           document.getElementById('classStartTimeInput').value = '09:00';
           document.getElementById('classEndTimeInput').value = '10:30';
           document.getElementById('classUnitsInput').value = '3';
-          document.getElementById('classColorInput').value = CLASS_SWATCHES[term.classes.length % CLASS_SWATCHES.length];
+          document.getElementById('classColorInput').value = CLASS_SWATCHES[sourceList.length % CLASS_SWATCHES.length];
           setClassModalSelectedDays(['Mon', 'Wed']);
           setClassModalSelectedIcon('book');
           delBtn.classList.add('hidden');
@@ -2755,7 +3110,7 @@
             <tr>
               <td class="py-2 px-3 font-extrabold text-indigo-700">${key}</td>
               <td class="py-2 px-3">
-                <input type="number" min="0" max="100" step="0.1" data-tier-cutoff="${key}" value="${val}" class="w-24 border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold bg-white" /> %
+                <input type="number" min="0" max="100" step="0.01" data-tier-cutoff="${key}" value="${val}" class="w-24 border border-slate-300 rounded-lg px-2 py-1 text-xs font-bold bg-white" /> %
               </td>
               <td class="py-2 px-3 text-right text-slate-500 font-medium">${val}% – ${upperText}</td>
             </tr>
@@ -2764,10 +3119,12 @@
       }
 
       function readScaleFromModalInputs() {
-        const passingGrade = Math.min(100, Math.max(0, Number(document.getElementById('scalePassingGradeInput').value) || 60));
+        const rawPass = parseFloat(document.getElementById('scalePassingGradeInput').value);
+        const passingGrade = Math.min(100, Math.max(0, Number.isNaN(rawPass) ? 60 : rawPass));
         const cutoffs = {};
         document.querySelectorAll('#scaleTiersTableBody input[data-tier-cutoff]').forEach(inp => {
-          cutoffs[inp.dataset.tierCutoff] = Math.min(100, Math.max(0, Number(inp.value) || 0));
+          const rawCutoff = parseFloat(inp.value);
+          cutoffs[inp.dataset.tierCutoff] = Math.min(100, Math.max(0, Number.isNaN(rawCutoff) ? 0 : rawCutoff));
         });
         return { passingGrade, cutoffs };
       }
@@ -2853,7 +3210,7 @@
         document.querySelectorAll('[data-close-modal]').forEach(btn => {
           btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
         });
-        ['classModal', 'yearsTermsModal', 'scaleModal', 'templatesManagerModal', 'honorsModal'].forEach(mid => {
+        ['classModal', 'yearsTermsModal', 'scaleModal', 'templatesManagerModal', 'honorsModal', 'planNameModal', 'implementPlanModal'].forEach(mid => {
           document.getElementById(mid).addEventListener('click', e => {
             if (e.target.id === mid) closeModal(mid);
           });
@@ -2971,7 +3328,9 @@
             for (let i = 0; i < cards.length; i++) {
               if (i === draggingYearIdx) continue;
               const rect = cards[i].getBoundingClientRect();
-              if (e.clientY >= rect.top && e.clientY <= rect.bottom) {
+              const midY = rect.top + rect.height / 2;
+              const crossed = (i < draggingYearIdx && e.clientY < midY) || (i > draggingYearIdx && e.clientY > midY);
+              if (crossed) {
                 const [moved] = state.years.splice(draggingYearIdx, 1);
                 state.years.splice(i, 0, moved);
                 draggingYearIdx = i;
@@ -2982,7 +3341,6 @@
               }
             }
           });
-          
           const endYearDrag = () => {
             if (draggingYearIdx === null) return;
             draggingYearIdx = null;
@@ -3044,6 +3402,8 @@
               state = {
                 ...createSeedState(),
                 ...imported,
+                templates: Array.isArray(imported.templates) ? imported.templates : getDefaultTemplates(),
+                honorRules: Array.isArray(imported.honorRules) ? imported.honorRules : getDefaultHonorRules(),
                 calendarSettings: {
                   ...getDefaultCalendarSettings(),
                   ...(imported.calendarSettings || {}),
@@ -3053,6 +3413,15 @@
                   }
                 }
               };
+              state.years.forEach(yr => {
+                if (!Array.isArray(yr.terms) || yr.terms.length === 0) {
+                  yr.terms = [{ id: uid('term'), name: 'Term 1', classes: [] }];
+                }
+                yr.terms.forEach(tm => {
+                  if (!Array.isArray(tm.classes)) tm.classes = [];
+                  if (!Array.isArray(tm.plannedSchedules)) tm.plannedSchedules = [];
+                });
+              });
               getActiveYear();
               getActiveTerm();
               saveState();
@@ -3069,6 +3438,9 @@
         });
 
         document.getElementById('resetDemoBtn').addEventListener('click', () => {
+          if (!window.confirm('Reset all academic years, classes, and grades to sample demo data? This cannot be undone.')) {
+            return;
+          }
           state = createSeedState();
           saveState();
           renderGlobalSelectors();
@@ -3272,7 +3644,7 @@
 
           const startTime = document.getElementById('classStartTimeInput').value;
           const endTime = document.getElementById('classEndTimeInput').value;
-          if (parseTimeToMinutes(endTime) <= parseTimeToMinutes(startTime)) {
+          if (parseTimeToMinutes(endTime, true) <= parseTimeToMinutes(startTime)) {
             showToast('End Time must be later than Start Time.', 'error');
             return;
           }
@@ -3291,22 +3663,38 @@
             icon: document.getElementById('classIconGrid').dataset.selectedIcon || 'book'
           };
 
-          if (existingId) {
-            const cls = term.classes.find(c => c.id === existingId);
-            if (cls) Object.assign(cls, payload);
-            showToast(`Updated ${payload.code}`, 'success');
+          if (classModalTarget === 'planner') {
+            const plan = getActivePlan();
+            if (!plan) return;
+            if (existingId) {
+              const cls = plan.classes.find(c => c.id === existingId);
+              if (cls) Object.assign(cls, payload);
+              showToast(`Updated planned class ${payload.code}`, 'success');
+            } else {
+              plan.classes.push({
+                id: uid('pcls'),
+                ...payload
+              });
+              showToast(`Added ${payload.code} to ${plan.name}`, 'success');
+            }
           } else {
-            const defaultTpl = state.templates[0] || getDefaultTemplates()[0];
-            term.classes.push({
-              id: uid('cls'),
-              ...payload,
-              scale: {
-                passingGrade: defaultTpl.passingGrade,
-                cutoffs: { ...defaultTpl.cutoffs }
-              },
-              assessments: []
-            });
-            showToast(`Added ${payload.code} to schedule`, 'success');
+            if (existingId) {
+              const cls = term.classes.find(c => c.id === existingId);
+              if (cls) Object.assign(cls, payload);
+              showToast(`Updated ${payload.code}`, 'success');
+            } else {
+              const defaultTpl = state.templates[0] || getDefaultTemplates()[0];
+              term.classes.push({
+                id: uid('cls'),
+                ...payload,
+                scale: {
+                  passingGrade: defaultTpl.passingGrade,
+                  cutoffs: { ...defaultTpl.cutoffs }
+                },
+                assessments: []
+              });
+              showToast(`Added ${payload.code} to schedule`, 'success');
+            }
           }
 
           saveState();
@@ -3317,13 +3705,22 @@
         document.getElementById('deleteClassModalBtn').addEventListener('click', () => {
           const term = getActiveTerm();
           const existingId = document.getElementById('classIdInput').value;
-          if (term && existingId) {
+          if (!term || !existingId) return;
+
+          if (classModalTarget === 'planner') {
+            const plan = getActivePlan();
+            if (plan) {
+              plan.classes = plan.classes.filter(c => c.id !== existingId);
+              showToast('Removed class from draft plan.', 'info');
+            }
+          } else {
             term.classes = term.classes.filter(c => c.id !== existingId);
-            saveState();
-            closeModal('classModal');
-            renderActiveTab();
             showToast('Class deleted from term.', 'info');
           }
+
+          saveState();
+          closeModal('classModal');
+          renderActiveTab();
         });
 
         // Tab 2: Grades & Assessments Delegated Events
@@ -3354,7 +3751,8 @@
           const cls = term?.classes.find(c => c.id === e.target.dataset.classId);
           const assess = cls?.assessments?.find(a => a.id === e.target.dataset.assessId);
           if (assess) {
-            assess[field] = Number(e.target.value) || 0;
+            const maxVal = field === 'weight' ? 100 : 150;
+            assess[field] = Math.min(maxVal, Math.max(0, Number(e.target.value) || 0));
             saveState();
             renderGradesTab();
           }
@@ -3405,6 +3803,19 @@
           showToast(`Applied "${tpl.name}" to all classes in ${term.name}!`, 'success');
         });
 
+        function validateAndNormalizeScale(scaleData) {
+          for (let i = 1; i < GPA_TIERS.length; i++) {
+            const higher = scaleData.cutoffs[GPA_TIERS[i - 1].toFixed(1)];
+            const lower = scaleData.cutoffs[GPA_TIERS[i].toFixed(1)];
+            if (lower > higher) {
+              showToast(`${GPA_TIERS[i].toFixed(1)} cutoff (${lower}%) cannot exceed ${GPA_TIERS[i - 1].toFixed(1)} (${higher}%).`, 'error');
+              return null;
+            }
+          }
+          scaleData.passingGrade = scaleData.cutoffs['1.0'];
+          return scaleData;
+        }
+        
         document.getElementById('saveAsTemplateBtn').addEventListener('click', () => {
           const nameInput = document.getElementById('newTemplateNameInput');
           const name = nameInput.value.trim();
@@ -3412,7 +3823,9 @@
             showToast('Please enter a name for the grading template.', 'error');
             return;
           }
-          const scaleData = readScaleFromModalInputs();
+          const scaleData = validateAndNormalizeScale(readScaleFromModalInputs());
+          if (!scaleData) return;
+        
           const newTpl = {
             id: uid('tpl'),
             name,
@@ -3427,16 +3840,40 @@
           document.getElementById('templateCountBadge').textContent = state.templates.length;
           showToast(`Saved template "${name}"`, 'success');
         });
-
+        
         document.getElementById('saveClassScaleBtn').addEventListener('click', () => {
           const term = getActiveTerm();
           const cls = term?.classes.find(c => c.id === editingScaleClassId);
           if (!cls) return;
-          cls.scale = readScaleFromModalInputs();
+          const scaleData = validateAndNormalizeScale(readScaleFromModalInputs());
+          if (!scaleData) return;
+        
+          cls.scale = scaleData;
           saveState();
           closeModal('scaleModal');
           renderGradesTab();
           showToast(`Updated grading scale for ${cls.code}`, 'success');
+        });
+
+        document.getElementById('scalePassingGradeInput').addEventListener('input', e => {
+          const raw = parseFloat(e.target.value);
+          if (Number.isNaN(raw)) return;
+          const clamped = Math.min(100, Math.max(0, raw));
+          const onePointZeroInput = document.querySelector('#scaleTiersTableBody input[data-tier-cutoff="1.0"]');
+          if (onePointZeroInput) {
+            onePointZeroInput.value = clamped;
+            renderScaleTierInputs(readScaleFromModalInputs());
+          }
+        });
+
+        document.getElementById('scaleTiersTableBody').addEventListener('change', e => {
+          if (!e.target.dataset.tierCutoff) return;
+          const currentScale = readScaleFromModalInputs();
+          if (e.target.dataset.tierCutoff === '1.0') {
+            currentScale.passingGrade = currentScale.cutoffs['1.0'];
+            document.getElementById('scalePassingGradeInput').value = currentScale.passingGrade;
+          }
+          renderScaleTierInputs(currentScale);
         });
 
         document.getElementById('openTemplatesManagerBtn').addEventListener('click', () => {
@@ -3488,15 +3925,20 @@
           e.preventDefault();
           const name = document.getElementById('newHonorName').value.trim();
           if (!name) return;
+        
+          const rawMin = parseFloat(document.getElementById('newHonorMinVal').value);
+          const rawMax = parseFloat(document.getElementById('newHonorMaxVal').value);
+          const rawCourseMin = parseFloat(document.getElementById('newHonorMinCourse').value);
+        
           state.honorRules.push({
             id: uid('hr'),
             name,
             color: document.getElementById('newHonorColor').value,
             minOp: document.getElementById('newHonorMinOp').value,
-            minVal: Number(document.getElementById('newHonorMinVal').value) || 0,
+            minVal: Number.isNaN(rawMin) ? 0 : rawMin,
             maxOp: document.getElementById('newHonorMaxOp').value,
-            maxVal: Number(document.getElementById('newHonorMaxVal').value) || 4.0,
-            minCourseGpa: Number(document.getElementById('newHonorMinCourse').value) || 0
+            maxVal: Number.isNaN(rawMax) ? 4.0 : rawMax,
+            minCourseGpa: Number.isNaN(rawCourseMin) ? 0 : rawCourseMin
           });
           document.getElementById('newHonorName').value = '';
           saveState();
@@ -3565,7 +4007,214 @@
           document.getElementById('goalTargetCgpaInput').value = Number(e.target.value).toFixed(2);
           renderGoalTab(false);
         });
+        // Tab 6: Schedule Planner Listeners
+        document.getElementById('plannerPlanSelect').addEventListener('change', e => {
+          const term = ensureTermPlannerData(getActiveTerm());
+          if (term) {
+            term.selectedPlanId = e.target.value;
+            saveState();
+            renderPlannerTab();
+          }
+        });
+        
+        document.getElementById('plannerNewPlanBtn').addEventListener('click', () => {
+          const term = ensureTermPlannerData(getActiveTerm());
+          document.getElementById('planNameModalMode').value = 'create';
+          document.getElementById('planNameModalTitle').textContent = 'Create New Schedule Plan';
+          document.getElementById('planNameInput').value = `Plan ${String.fromCharCode(65 + (term.plannedSchedules.length % 26))}`;
+          openModal('planNameModal');
+        });
+        
+        document.getElementById('plannerRenamePlanBtn').addEventListener('click', () => {
+          const plan = getActivePlan();
+          if (!plan) return;
+          document.getElementById('planNameModalMode').value = 'rename';
+          document.getElementById('planNameModalTitle').textContent = 'Rename Schedule Plan';
+          document.getElementById('planNameInput').value = plan.name;
+          openModal('planNameModal');
+        });
+        
+        document.getElementById('planNameForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const term = ensureTermPlannerData(getActiveTerm());
+          const name = document.getElementById('planNameInput').value.trim();
+          if (!term || !name) return;
+        
+          const mode = document.getElementById('planNameModalMode').value;
+          if (mode === 'rename') {
+            const plan = getActivePlan();
+            if (plan) plan.name = name;
+            showToast(`Renamed plan to "${name}"`, 'success');
+          } else {
+            const newPlan = { id: uid('plan'), name, classes: [] };
+            term.plannedSchedules.push(newPlan);
+            term.selectedPlanId = newPlan.id;
+            showToast(`Created "${name}"`, 'success');
+          }
+        
+          saveState();
+          closeModal('planNameModal');
+          renderPlannerTab();
+        });
+        
+        document.getElementById('plannerDuplicatePlanBtn').addEventListener('click', () => {
+          const term = ensureTermPlannerData(getActiveTerm());
+          const plan = getActivePlan();
+          if (!term || !plan) return;
+        
+          const copy = {
+            id: uid('plan'),
+            name: `${plan.name} (Copy)`,
+            classes: plan.classes.map(c => ({
+              ...c,
+              id: uid('pcls'),
+              days: [...c.days]
+            }))
+          };
+          term.plannedSchedules.push(copy);
+          term.selectedPlanId = copy.id;
+          saveState();
+          renderPlannerTab();
+          showToast(`Duplicated "${plan.name}"`, 'success');
+        });
+        
+        document.getElementById('plannerImportTermBtn').addEventListener('click', () => {
+          const term = ensureTermPlannerData(getActiveTerm());
+          if (!term) return;
+        
+          const importedPlan = {
+            id: uid('plan'),
+            name: `Imported Term Copy (${term.plannedSchedules.length + 1})`,
+            classes: term.classes.map(c => ({
+              id: uid('pcls'),
+              code: c.code,
+              name: c.name,
+              days: [...c.days],
+              startTime: c.startTime,
+              endTime: c.endTime,
+              room: c.room || '',
+              professor: c.professor || '',
+              color: c.color,
+              icon: c.icon,
+              units: c.units ?? 3,
+              scale: c.scale ? { passingGrade: c.scale.passingGrade, cutoffs: { ...c.scale.cutoffs } } : null,
+              assessments: Array.isArray(c.assessments) ? c.assessments.map(a => ({ ...a })) : []
+            }))
+          };
+          term.plannedSchedules.push(importedPlan);
+          term.selectedPlanId = importedPlan.id;
+          saveState();
+          renderPlannerTab();
+          showToast(`Imported ${term.classes.length} class(es) into "${importedPlan.name}"`, 'success');
+        });
+        
+        document.getElementById('plannerDeletePlanBtn').addEventListener('click', () => {
+          const term = ensureTermPlannerData(getActiveTerm());
+          const plan = getActivePlan();
+          if (!term || !plan || term.plannedSchedules.length <= 1) return;
+        
+          term.plannedSchedules = term.plannedSchedules.filter(p => p.id !== plan.id);
+          term.selectedPlanId = term.plannedSchedules[0].id;
+          saveState();
+          renderPlannerTab();
+          showToast(`Deleted "${plan.name}"`, 'info');
+        });
+        
+        document.getElementById('plannerAddClassBtn').addEventListener('click', () => {
+          openClassModal(null, 'planner');
+        });
+        
+        // Edit planned class from either quick pills or timetable block
+        document.getElementById('tab-planner').addEventListener('click', e => {
+          const pillTarget = e.target.closest('[data-edit-planned-class]');
+          if (pillTarget) {
+            openClassModal(pillTarget.dataset.editPlannedClass, 'planner');
+            return;
+          }
+          const blockTarget = e.target.closest('#plannerViewport [data-edit-class]');
+          if (blockTarget) {
+            openClassModal(blockTarget.dataset.editClass, 'planner');
+          }
+        });
+        
+        // Open Implement Confirmation Modal
+        document.getElementById('plannerImplementBtn').addEventListener('click', () => {
+          const term = getActiveTerm();
+          const plan = getActivePlan();
+          if (!term || !plan) return;
+        
+          if (plan.classes.length === 0) {
+            showToast('Add at least one class to this draft plan before implementing.', 'error');
+            return;
+          }
+        
+          const totalUnits = plan.classes.reduce((sum, c) => sum + (Math.max(0, Number(c.units) || 0)), 0);
+          const conflicts = detectScheduleConflicts(plan.classes);
+        
+          document.getElementById('implementPlanSummaryBox').innerHTML = `
+            <div><strong>Selected Draft Plan:</strong> ${escapeHtml(plan.name)}</div>
+            <div><strong>Planned Classes:</strong> ${plan.classes.length} classes (${totalUnits.toFixed(1).replace(/\.0$/, '')} total units)</div>
+            <div><strong>Current Official Term Schedule:</strong> ${term.classes.length} existing class(es) in ${escapeHtml(term.name)}</div>
+            ${conflicts.length > 0 ? `<div class="text-rose-600 font-bold pt-1">⚠️ Note: This draft contains ${conflicts.length} time overlap(s).</div>` : ''}
+          `;
+        
+          openModal('implementPlanModal');
+        });
+        
+        function executeImplementPlan(mode) {
+        const term = getActiveTerm();
+        const plan = getActivePlan();
+        if (!term || !plan) return;
+      
+        const defaultTpl = state.templates[0] || getDefaultTemplates()[0];
+        const clonedOfficialClasses = plan.classes.map(c => ({
+          id: uid('cls'),
+          code: c.code,
+          name: c.name,
+          days: [...c.days],
+          startTime: c.startTime,
+          endTime: c.endTime,
+          room: c.room || '',
+          professor: c.professor || '',
+          color: c.color,
+          icon: c.icon,
+          units: Math.max(0, Number(c.units) || 0),
+          scale: c.scale
+            ? { passingGrade: c.scale.passingGrade, cutoffs: { ...c.scale.cutoffs } }
+            : { passingGrade: defaultTpl.passingGrade, cutoffs: { ...defaultTpl.cutoffs } },
+          assessments: Array.isArray(c.assessments) ? c.assessments.map(a => ({ ...a, id: uid('assess') })) : []
+        }));
+      
+        if (mode === 'replace') {
+          term.classes = clonedOfficialClasses;
+        } else {
+          term.classes = [...term.classes, ...clonedOfficialClasses];
+        }
+      
+        saveState();
+        closeModal('implementPlanModal');
+        renderPlannerTab();
+        showToast(
+          `${mode === 'replace' ? 'Replaced' : 'Merged into'} ${term.name} schedule with "${plan.name}".`,
+          'success',
+          {
+            label: 'View Schedule →',
+            onClick: () => switchTab('schedule')
+          }
+        );
       }
+
+        document.getElementById('confirmImplementReplaceBtn').addEventListener('click', () => {
+          executeImplementPlan('replace');
+        });
+
+        document.getElementById('confirmImplementMergeBtn').addEventListener('click', () => {
+          executeImplementPlan('merge');
+        });
+      }
+
+      /* --------------------------------------------------------------------- */
+      /* INITIALIZE APP
 
       /* --------------------------------------------------------------------- */
       /* INITIALIZE APP                                                        */
