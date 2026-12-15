@@ -187,6 +187,9 @@
                 <input type="checkbox" data-field="code" class="rounded text-indigo-600 focus:ring-indigo-500" /> Class Code
               </label>
               <label class="flex items-center gap-2 text-xs font-medium text-slate-700 bg-slate-50 px-2.5 py-2 rounded-lg border border-slate-200/80 cursor-pointer">
+                <input type="checkbox" data-field="section" class="rounded text-indigo-600 focus:ring-indigo-500" /> Section Code
+              </label>
+              <label class="flex items-center gap-2 text-xs font-medium text-slate-700 bg-slate-50 px-2.5 py-2 rounded-lg border border-slate-200/80 cursor-pointer">
                 <input type="checkbox" data-field="name" class="rounded text-indigo-600 focus:ring-indigo-500" /> Class Name
               </label>
               <label class="flex items-center gap-2 text-xs font-medium text-slate-700 bg-slate-50 px-2.5 py-2 rounded-lg border border-slate-200/80 cursor-pointer">
@@ -582,6 +585,10 @@
           <div>
             <label for="classCodeInput" class="block text-xs font-bold text-slate-700 mb-1">Class Code <span class="text-rose-500">*</span></label>
             <input id="classCodeInput" type="text" required placeholder="e.g., CS 101" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="classSectionInput" class="block text-xs font-bold text-slate-700 mb-1">Section <span class="text-slate-400 font-normal">(Opt.)</span></label>
+            <input id="classSectionInput" type="text" placeholder="e.g., S11" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
           </div>
           <div class="sm:col-span-2">
             <label for="classNameInput" class="block text-xs font-bold text-slate-700 mb-1">Class Name <span class="text-rose-500">*</span></label>
@@ -1059,6 +1066,7 @@
           visibleFields: {
             icon: true,
             code: true,
+            section: true,
             name: true,
             time: true,
             room: true,
@@ -1729,6 +1737,7 @@
         let topLineParts = [];
         if (f.icon) topLineParts.push(`<span class="shrink-0">${emoji}</span>`);
         if (f.code) topLineParts.push(`<span class="font-extrabold tracking-tight leading-none">${escapeHtml(cls.code)}</span>`);
+        if (f.section && cls.section) topLineParts.push(`<span class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-white/20 leading-none">${escapeHtml(cls.section)}</span>`);
         
         if (topLineParts.length > 0) {
           lines.push(`<div class="flex items-center gap-1 text-[11px] sm:text-xs leading-tight">${topLineParts.join(' ')}</div>`);
@@ -2316,6 +2325,7 @@
               const titleBits = [];
               if (f.icon) titleBits.push(getIconEmoji(cls.icon));
               if (f.code) titleBits.push(cls.code);
+              if (f.section && cls.section) titleBits.push(`[${cls.section}]`);
               if (titleBits.length > 0) {
                 ctx.font = `800 20px ${fontFam}`;
                 ctx.fillText(titleBits.join(' '), padX, ty);
@@ -2429,7 +2439,7 @@
                   ctx.fill();
                   ctx.fillStyle = '#ffffff';
                   ctx.font = `700 12px ${fontFam}`;
-                  const label = `${f.icon ? getIconEmoji(cls.icon) + ' ' : ''}${f.code ? cls.code : cls.name}`;
+                  const label = `${f.icon ? getIconEmoji(cls.icon) + ' ' : ''}${f.code ? cls.code : cls.name}${f.section && cls.section ? ' (' + cls.section + ')' : ''}`;
                   ctx.fillText(label.slice(0, 22), cx + 12, pillY + 15);
                   pillY += 26;
                 }
@@ -2534,6 +2544,7 @@
             const head = [];
             if (f.icon) head.push(getIconEmoji(cls.icon));
             if (f.code) head.push(cls.code);
+            if (f.section && cls.section) head.push(`[${cls.section}]`);
             if (head.length) {
               ctx.font = `800 16px ${fontFam}`;
               ctx.fillText(head.join(' '), padX, ty);
@@ -3034,6 +3045,7 @@
             `${target === 'planner' ? 'Edit Planned Class' : 'Edit Class'} — ${cls.code}`;
           document.getElementById('classIdInput').value = cls.id;
           document.getElementById('classCodeInput').value = cls.code;
+          document.getElementById('classSectionInput').value = cls.section || '';
           document.getElementById('classNameInput').value = cls.name;
           document.getElementById('classStartTimeInput').value = cls.startTime;
           document.getElementById('classEndTimeInput').value = cls.endTime;
@@ -3667,6 +3679,7 @@
           const existingId = document.getElementById('classIdInput').value;
           const payload = {
             code: document.getElementById('classCodeInput').value.trim(),
+            section: document.getElementById('classSectionInput').value.trim(),
             name: document.getElementById('classNameInput').value.trim(),
             days: selectedDays,
             startTime,
@@ -4148,6 +4161,7 @@
             classes: term.classes.map(c => ({
               id: uid('pcls'),
               code: c.code,
+              section: c.section || '',
               name: c.name,
               days: [...c.days],
               startTime: c.startTime,
@@ -4230,6 +4244,7 @@
         const clonedOfficialClasses = plan.classes.map(c => ({
           id: uid('cls'),
           code: c.code,
+          section: c.section || '',
           name: c.name,
           days: [...c.days],
           startTime: c.startTime,
