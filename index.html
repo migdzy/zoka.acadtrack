@@ -330,6 +330,10 @@
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
             <span>Manage Scale Templates (<span id="templateCountBadge">0</span>)</span>
           </button>
+          <button id="openAssessTemplatesBtn" type="button" class="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+            <span>Assessment Templates (<span id="assessTemplateCountBadge">0</span>)</span>
+          </button>
         </div>
       </div>
 
@@ -890,6 +894,32 @@
     </div>
   </div>
 
+  <!-- Modal 8: Assessment Templates Manager -->
+  <div id="assessmentTemplatesModal" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-xl w-full max-h-[90vh] overflow-y-auto">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Assessment Templates</h3>
+          <p class="text-xs text-slate-500">Use <code class="px-1 py-0.5 bg-slate-100 rounded text-indigo-700 font-bold">#</code> in a name (e.g., <strong>QUIZ #</strong>) to auto-number assessments as you add them.</p>
+        </div>
+        <button type="button" data-close-modal="assessmentTemplatesModal" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="p-5 space-y-4">
+        <form id="addAssessTemplateForm" class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3.5 space-y-2.5">
+          <label class="block text-xs font-bold text-emerald-950">+ Create New Assessment Template</label>
+          <div class="flex flex-wrap sm:flex-nowrap gap-2">
+            <input id="newAssessTplName" type="text" required placeholder="Name or format (e.g., QUIZ #)" class="flex-1 min-w-[160px] bg-white border border-emerald-200 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <input id="newAssessTplWeight" type="number" required min="0.1" max="100" step="0.01" placeholder="Weight %" class="w-28 bg-white border border-emerald-200 rounded-lg px-3 py-2 text-xs font-semibold text-right focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+            <button type="submit" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-4 py-2 rounded-lg cursor-pointer shrink-0">Save</button>
+          </div>
+        </form>
+        <div id="assessmentTemplatesList" class="space-y-2"></div>
+      </div>
+    </div>
+  </div>
+
   <!-- ======================================================================= -->
   <!-- APPLICATION JAVASCRIPT                                                  -->
   <!-- ======================================================================= -->
@@ -1007,6 +1037,15 @@
       /* --------------------------------------------------------------------- */
       /* DEFAULT DATA & GRADING ENGINE                                         */
       /* --------------------------------------------------------------------- */
+      function getDefaultAssessmentTemplates() {
+        return [
+          { id: 'atpl_quiz', name: 'QUIZ #', weight: 15 },
+          { id: 'atpl_midterm', name: 'Midterm Exam', weight: 30 },
+          { id: 'atpl_final', name: 'Final Exam', weight: 35 },
+          { id: 'atpl_project', name: 'Project #', weight: 25 }
+        ];
+      }
+      
       function getDefaultTemplates() {
         return [
           {
@@ -1300,6 +1339,7 @@
             }
           ],
           templates,
+          assessmentTemplates: getDefaultAssessmentTemplates(),
           honorRules: getDefaultHonorRules(),
           calendarSettings: getDefaultCalendarSettings()
         };
@@ -1322,6 +1362,7 @@
           }
           // Ensure defaults for optional nested properties
           parsed.templates = Array.isArray(parsed.templates) ? parsed.templates : getDefaultTemplates();
+          parsed.assessmentTemplates = Array.isArray(parsed.assessmentTemplates) ? parsed.assessmentTemplates : getDefaultAssessmentTemplates();
           parsed.honorRules = Array.isArray(parsed.honorRules) ? parsed.honorRules : getDefaultHonorRules();
           parsed.calendarSettings = { ...getDefaultCalendarSettings(), ...(parsed.calendarSettings || {}) };
           parsed.calendarSettings.visibleFields = {
@@ -1408,6 +1449,28 @@
       /* --------------------------------------------------------------------- */
       /* GRADE & GPA COMPUTATION FUNCTIONS                                     */
       /* --------------------------------------------------------------------- */
+      function resolveAssessmentName(rawName, existingAssessments = []) {
+        const trimmed = String(rawName || '').trim();
+        if (!trimmed.includes('#')) return trimmed;
+
+        const escaped = trimmed.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const patternStr = '^' + escaped.replace(/#+/, '(\\d+)') + '$';
+        const regex = new RegExp(patternStr, 'i');
+
+        let maxNum = 0;
+        existingAssessments.forEach(a => {
+          const match = String(a.name || '').trim().match(regex);
+          if (match) {
+            const num = parseInt(match[1], 10);
+            if (!Number.isNaN(num) && num > maxNum) {
+              maxNum = num;
+            }
+          }
+        });
+
+        return trimmed.replace(/#+/, String(maxNum + 1));
+      }
+      
       function computeClassGradeInfo(cls) {
         const assessments = Array.isArray(cls.assessments) ? cls.assessments : [];
         let totalWeight = 0;
@@ -2621,6 +2684,7 @@
       /* --------------------------------------------------------------------- */
       function renderGradesTab() {
         document.getElementById('templateCountBadge').textContent = state.templates.length;
+        document.getElementById('assessTemplateCountBadge').textContent = (state.assessmentTemplates || []).length;
         const term = getActiveTerm();
         const classes = term ? term.classes : [];
         const container = document.getElementById('gradesCardsContainer');
@@ -2634,6 +2698,8 @@
           `;
           return;
         }
+
+        const assessTemplates = state.assessmentTemplates || [];
 
         container.innerHTML = classes.map(cls => {
           const info = computeClassGradeInfo(cls);
@@ -2653,7 +2719,9 @@
             const contrib = ((Number(a.score) || 0) * (Number(a.weight) || 0)) / 100;
             return `
               <tr class="border-b border-slate-100 last:border-b-0 hover:bg-slate-50/70">
-                <td class="py-2 px-3 text-xs font-semibold text-slate-800">${escapeHtml(a.name)}</td>
+                <td class="py-2 px-2 text-xs font-semibold text-slate-800">
+                  <input type="text" value="${escapeHtml(a.name)}" data-assess-edit="name" data-class-id="${escapeHtml(cls.id)}" data-assess-id="${escapeHtml(a.id)}" class="w-full min-w-[110px] border border-transparent hover:border-slate-200 focus:border-indigo-400 focus:bg-white rounded-md px-2 py-1 text-xs font-semibold text-slate-800 bg-transparent focus:outline-none transition" />
+                </td>
                 <td class="py-2 px-2 text-right text-xs text-slate-600">
                   <input type="number" min="0" max="100" step="0.01" value="${Number(a.weight)}" data-assess-edit="weight" data-class-id="${escapeHtml(cls.id)}" data-assess-id="${escapeHtml(a.id)}" class="w-16 text-right border border-slate-200 rounded-md px-1.5 py-0.5 text-xs font-semibold bg-white" />%
                 </td>
@@ -2669,6 +2737,16 @@
               </tr>
             `;
           }).join('');
+
+          const templateBarHtml = assessTemplates.length > 0 ? `
+            <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 pb-2 border-b border-slate-200/70">
+              <select data-template-select="${escapeHtml(cls.id)}" class="flex-1 min-w-[140px] bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                ${assessTemplates.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)} (${Number(t.weight)}%)</option>`).join('')}
+              </select>
+              <input type="number" data-template-score="${escapeHtml(cls.id)}" min="0" max="150" step="0.01" placeholder="Score % (0)" class="w-24 bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs text-right focus:outline-none focus:ring-2 focus:ring-emerald-500" />
+              <button type="button" data-apply-assess-template="${escapeHtml(cls.id)}" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer shrink-0">+ Template</button>
+            </div>
+          ` : '';
 
           return `
             <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden flex flex-col justify-between">
@@ -2717,8 +2795,9 @@
 
               <!-- Add Assessment Inline Form + Configure Scale Footer -->
               <div class="p-3.5 bg-slate-50/70 border-t border-slate-100 space-y-2.5">
+                ${templateBarHtml}
                 <form data-add-assess-form="${escapeHtml(cls.id)}" class="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
-                  <input type="text" name="name" required placeholder="Assessment name (e.g., Quiz 1)" class="flex-1 min-w-[130px] bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input type="text" name="name" required placeholder="Name (e.g., QUIZ # or Exam)" class="flex-1 min-w-[130px] bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                   <input type="number" name="weight" required min="0.1" max="100" step="0.01" placeholder="Wt %" class="w-20 bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs text-right focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                   <input type="number" name="score" required min="0" max="150" step="0.01" placeholder="Score %" class="w-20 bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs text-right focus:outline-none focus:ring-2 focus:ring-indigo-500" />
                   <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer shrink-0">+ Add</button>
@@ -3235,7 +3314,7 @@
         document.querySelectorAll('[data-close-modal]').forEach(btn => {
           btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
         });
-        ['classModal', 'yearsTermsModal', 'scaleModal', 'templatesManagerModal', 'honorsModal', 'planNameModal', 'implementPlanModal'].forEach(mid => {
+        ['classModal', 'yearsTermsModal', 'scaleModal', 'templatesManagerModal', 'honorsModal', 'planNameModal', 'implementPlanModal', 'assessmentTemplatesModal'].forEach(mid => {
           document.getElementById(mid).addEventListener('click', e => {
             if (e.target.id === mid) closeModal(mid);
           });
@@ -3428,6 +3507,7 @@
                 ...createSeedState(),
                 ...imported,
                 templates: Array.isArray(imported.templates) ? imported.templates : getDefaultTemplates(),
+                assessmentTemplates: Array.isArray(imported.assessmentTemplates) ? imported.assessmentTemplates : getDefaultAssessmentTemplates(),
                 honorRules: Array.isArray(imported.honorRules) ? imported.honorRules : getDefaultHonorRules(),
                 calendarSettings: {
                   ...getDefaultCalendarSettings(),
@@ -3758,12 +3838,13 @@
           const cls = term?.classes.find(c => c.id === form.dataset.addAssessForm);
           if (!cls) return;
 
-          const name = form.elements.name.value.trim();
+          const rawName = form.elements.name.value.trim();
           const weight = Number(form.elements.weight.value);
           const score = Number(form.elements.score.value);
-          if (!name || Number.isNaN(weight) || Number.isNaN(score)) return;
+          if (!rawName || Number.isNaN(weight) || Number.isNaN(score)) return;
 
           cls.assessments = cls.assessments || [];
+          const name = resolveAssessmentName(rawName, cls.assessments);
           cls.assessments.push({ id: uid('assess'), name, weight, score });
           saveState();
           renderGradesTab();
@@ -3777,14 +3858,53 @@
           const cls = term?.classes.find(c => c.id === e.target.dataset.classId);
           const assess = cls?.assessments?.find(a => a.id === e.target.dataset.assessId);
           if (assess) {
-            const maxVal = field === 'weight' ? 100 : 150;
-            assess[field] = Math.min(maxVal, Math.max(0, Number(e.target.value) || 0));
+            if (field === 'name') {
+              const trimmed = e.target.value.trim();
+              if (!trimmed) {
+                renderGradesTab();
+                showToast('Assessment name cannot be empty.', 'error');
+                return;
+              }
+              assess.name = trimmed;
+            } else {
+              const maxVal = field === 'weight' ? 100 : 150;
+              assess[field] = Math.min(maxVal, Math.max(0, Number(e.target.value) || 0));
+            }
             saveState();
             renderGradesTab();
           }
         });
 
         document.getElementById('gradesCardsContainer').addEventListener('click', e => {
+          const applyTplBtn = e.target.closest('[data-apply-assess-template]');
+          if (applyTplBtn) {
+            const classId = applyTplBtn.dataset.applyAssessTemplate;
+            const term = getActiveTerm();
+            const cls = term?.classes.find(c => c.id === classId);
+            if (!cls) return;
+
+            const selectEl = document.querySelector(`[data-template-select="${classId}"]`);
+            const scoreEl = document.querySelector(`[data-template-score="${classId}"]`);
+            const tpl = (state.assessmentTemplates || []).find(t => t.id === selectEl?.value);
+            if (!tpl) return;
+
+            cls.assessments = cls.assessments || [];
+            const finalName = resolveAssessmentName(tpl.name, cls.assessments);
+            const rawScore = scoreEl && scoreEl.value !== '' ? Number(scoreEl.value) : 0;
+            const score = Math.min(150, Math.max(0, Number.isNaN(rawScore) ? 0 : rawScore));
+
+            cls.assessments.push({
+              id: uid('assess'),
+              name: finalName,
+              weight: Number(tpl.weight) || 0,
+              score
+            });
+            saveState();
+            renderGradesTab();
+            showToast(`Added "${finalName}" (${tpl.weight}%) to ${cls.code}`, 'success');
+            return;
+          }
+
           const delBtn = e.target.closest('[data-delete-assess]');
           if (delBtn) {
             const term = getActiveTerm();
@@ -3801,6 +3921,84 @@
           const scaleBtn = e.target.closest('[data-configure-scale]');
           if (scaleBtn) {
             openScaleModal(scaleBtn.dataset.configureScale);
+          }
+        });
+
+        // Assessment Templates Modal Logic
+        function renderAssessmentTemplatesModal() {
+          const listEl = document.getElementById('assessmentTemplatesList');
+          const templates = state.assessmentTemplates || [];
+          if (templates.length === 0) {
+            listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No assessment templates yet. Create one above!</p>`;
+            return;
+          }
+          listEl.innerHTML = templates.map(tpl => `
+            <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+              <input type="text" value="${escapeHtml(tpl.name)}" data-edit-assess-tpl-name="${escapeHtml(tpl.id)}" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900" />
+              <div class="flex items-center gap-1 shrink-0">
+                <input type="number" min="0.1" max="100" step="0.01" value="${Number(tpl.weight)}" data-edit-assess-tpl-weight="${escapeHtml(tpl.id)}" class="w-20 text-right bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-900" />
+                <span class="text-xs font-bold text-slate-500">%</span>
+              </div>
+              <button type="button" data-delete-assess-tpl="${escapeHtml(tpl.id)}" class="text-xs font-bold text-rose-600 hover:bg-rose-100 px-2.5 py-1.5 rounded-lg cursor-pointer shrink-0">Delete</button>
+            </div>
+          `).join('');
+        }
+
+        document.getElementById('openAssessTemplatesBtn').addEventListener('click', () => {
+          renderAssessmentTemplatesModal();
+          openModal('assessmentTemplatesModal');
+        });
+
+        document.getElementById('addAssessTemplateForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const nameInput = document.getElementById('newAssessTplName');
+          const weightInput = document.getElementById('newAssessTplWeight');
+          const name = nameInput.value.trim();
+          const weight = Math.min(100, Math.max(0.1, Number(weightInput.value) || 0));
+          if (!name) return;
+
+          state.assessmentTemplates = state.assessmentTemplates || [];
+          state.assessmentTemplates.push({ id: uid('atpl'), name, weight });
+          nameInput.value = '';
+          weightInput.value = '';
+          saveState();
+          renderAssessmentTemplatesModal();
+          renderGradesTab();
+          showToast(`Saved assessment template "${name}"`, 'success');
+        });
+
+        document.getElementById('assessmentTemplatesList').addEventListener('change', e => {
+          const nameId = e.target.dataset.editAssessTplName;
+          if (nameId) {
+            const tpl = (state.assessmentTemplates || []).find(t => t.id === nameId);
+            if (tpl && e.target.value.trim()) {
+              tpl.name = e.target.value.trim();
+              saveState();
+              renderGradesTab();
+              showToast('Template updated.', 'success');
+            }
+            return;
+          }
+          const weightId = e.target.dataset.editAssessTplWeight;
+          if (weightId) {
+            const tpl = (state.assessmentTemplates || []).find(t => t.id === weightId);
+            if (tpl) {
+              tpl.weight = Math.min(100, Math.max(0.1, Number(e.target.value) || 0));
+              saveState();
+              renderGradesTab();
+              showToast('Template weight updated.', 'success');
+            }
+          }
+        });
+
+        document.getElementById('assessmentTemplatesList').addEventListener('click', e => {
+          const delId = e.target.closest('[data-delete-assess-tpl]')?.dataset.deleteAssessTpl;
+          if (delId) {
+            state.assessmentTemplates = (state.assessmentTemplates || []).filter(t => t.id !== delId);
+            saveState();
+            renderAssessmentTemplatesModal();
+            renderGradesTab();
+            showToast('Assessment template deleted.', 'info');
           }
         });
 
