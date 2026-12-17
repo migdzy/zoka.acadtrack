@@ -2199,16 +2199,38 @@
       /* HIGH-DPI HTML5 CANVAS IMAGE EXPORT (CURRENT VIEW & 9:16 PORTRAIT)     */
       /* --------------------------------------------------------------------- */
       function wrapCanvasText(ctx, text, maxWidth) {
-        const words = String(text || '').split(' ');
+        const words = String(text || '').split(/\s+/).filter(Boolean);
         const lines = [];
         let current = '';
+
+        const pushBrokenWord = (word) => {
+          let chunk = '';
+          for (const char of Array.from(word)) {
+            const testChunk = chunk + char;
+            if (ctx.measureText(testChunk).width <= maxWidth || !chunk) {
+              chunk = testChunk;
+            } else {
+              lines.push(chunk);
+              chunk = char;
+            }
+          }
+          return chunk;
+        };
+
         for (const word of words) {
           const test = current ? `${current} ${word}` : word;
           if (ctx.measureText(test).width <= maxWidth) {
             current = test;
           } else {
-            if (current) lines.push(current);
-            current = word;
+            if (current) {
+              lines.push(current);
+              current = '';
+            }
+            if (ctx.measureText(word).width <= maxWidth) {
+              current = word;
+            } else {
+              current = pushBrokenWord(word);
+            }
           }
         }
         if (current) lines.push(current);
@@ -2296,11 +2318,11 @@
           // Top Header Banner
           ctx.fillStyle = primaryText;
           ctx.font = `800 44px ${fontFam}`;
-          ctx.fillText('CLASS SCHEDULE', 60, 105);
+          ctx.fillText('CLASS SCHEDULE', 40, 105);
 
           ctx.fillStyle = secondaryText;
           ctx.font = `600 28px ${fontFam}`;
-          ctx.fillText(`${year ? year.name : ''} • ${term ? term.name : ''}`, 60, 150);
+          ctx.fillText(`${year ? year.name : ''} • ${term ? term.name : ''}`, 40, 150);
 
           const hasWeekendClasses = classes.some(c => c.days.includes('Sat') || c.days.includes('Sun'));
           const daysList = (cfg.showWeekends || hasWeekendClasses)
@@ -2308,9 +2330,12 @@
             : ['Mon', 'Tue', 'Wed', 'Thu', 'Fri'];
           const bounds = computeDynamicTimeBounds(classes);
 
+          const frameX = 28;
+          const frameW = W - 56;
           const gridTop = 210;
-          const gridLeft = 135;
-          const gridRight = W - 50;
+          const timeColW = 122;
+          const gridLeft = frameX + timeColW;
+          const gridRight = frameX + frameW;
           const gridBottom = H - 90;
           const gridW = gridRight - gridLeft;
           const gridH = gridBottom - gridTop;
@@ -2321,16 +2346,15 @@
           const hourH = bodyH / totalHours;
           const colW = gridW / daysList.length;
 
-          // Outer frame
-          drawRoundedRect(ctx, 45, gridTop, W - 90, gridH, 24);
+          // Outer frame background + grid lines clipped inside rounded corners
+          ctx.save();
+          drawRoundedRect(ctx, frameX, gridTop, frameW, gridH, 24);
           ctx.fillStyle = dark ? 'rgba(15,23,42,0.55)' : 'rgba(255,255,255,0.68)';
           ctx.fill();
-          ctx.strokeStyle = gridStroke;
-          ctx.lineWidth = 2;
-          ctx.stroke();
+          ctx.clip();
 
-          // Day Headers
-          ctx.font = `700 24px ${fontFam}`;
+          // Day Headers & Vertical Lines
+          ctx.font = `700 ${daysList.length > 5 ? 20 : 24}px ${fontFam}`;
           ctx.textAlign = 'center';
           daysList.forEach((d, idx) => {
             const cx = gridLeft + idx * colW + colW / 2;
@@ -2340,24 +2364,40 @@
             ctx.moveTo(gridLeft + idx * colW, gridTop);
             ctx.lineTo(gridLeft + idx * colW, gridBottom);
             ctx.strokeStyle = gridStroke;
+            ctx.lineWidth = 1.5;
             ctx.stroke();
           });
 
-          // Horizontal Hour Lines & Labels
-          ctx.textAlign = 'right';
-          ctx.font = `600 19px ${fontFam}`;
-          for (let h = bounds.startHour; h <= bounds.endHour; h++) {
+          // Horizontal Hour Lines
+          for (let h = bounds.startHour; h < bounds.endHour; h++) {
             const y = bodyTop + (h - bounds.startHour) * hourH;
             ctx.beginPath();
-            ctx.moveTo(45, y);
+            ctx.moveTo(frameX, y);
             ctx.lineTo(gridRight, y);
             ctx.strokeStyle = gridStroke;
+            ctx.lineWidth = 1.5;
             ctx.stroke();
+          }
+          ctx.restore();
 
-            if (h < bounds.endHour) {
-              ctx.fillStyle = secondaryText;
-              ctx.fillText(formatHourLabel(h), gridLeft - 14, y + 24);
-            }
+          // Outer frame border stroke drawn cleanly on top
+          drawRoundedRect(ctx, frameX, gridTop, frameW, gridH, 24);
+          ctx.strokeStyle = gridStroke;
+          ctx.lineWidth = 2;
+          ctx.stroke();
+
+          // Time Labels (always kept inside the left border)
+          ctx.textAlign = 'right';
+          ctx.font = `600 ${daysList.length > 5 ? 15 : 17}px ${fontFam}`;
+          ctx.fillStyle = secondaryText;
+          for (let h = bounds.startHour; h < bounds.endHour; h++) {
+            const y = bodyTop + (h - bounds.startHour) * hourH;
+            ctx.fillText(
+              formatHourLabel(h),
+              gridLeft - 12,
+              y + Math.min(24, hourH * 0.65),
+              timeColW - 22
+            );
           }
 
           // Draw Class Blocks
@@ -2366,9 +2406,10 @@
           daysList.forEach((day, dIdx) => {
             const laidOut = computeDayEventLayout(classes.filter(c => c.days.includes(day)));
             laidOut.forEach(({ cls, start, end, lane, laneCount }) => {
-              const slotW = (colW - 12) / laneCount;
-              const bx = gridLeft + dIdx * colW + 6 + lane * slotW;
-              const bw = slotW - (laneCount > 1 ? 4 : 0);
+              const gap = laneCount > 1 ? 4 : 0;
+              const slotW = (colW - 10) / laneCount;
+              const bx = gridLeft + dIdx * colW + 5 + lane * slotW;
+              const bw = slotW - gap;
               const by = bodyTop + ((start - startMin) / 60) * hourH + 3;
               const bh = Math.max(30, ((end - start) / 60) * hourH - 6);
 
@@ -2379,43 +2420,62 @@
               ctx.save();
               ctx.clip();
               ctx.fillStyle = '#ffffff';
-              let ty = by + 24;
-              const padX = bx + 10;
-              const innerW = bw - 20;
+              ctx.textBaseline = 'top';
+
+              const pad = bw < 110 ? 6 : 9;
+              const padX = bx + pad;
+              const innerW = bw - pad * 2;
+              const bottomLimit = by + bh - 6;
+              let ty = by + pad;
+
+              // Gently shrink text if columns are narrow (e.g., 7-day view or overlapping classes)
+              const scale = Math.max(0.68, Math.min(1, bw / 162));
+              const titleSize = Math.round(17 * scale);
+              const titleLH = titleSize + 4;
+              const nameSize = Math.round(15 * scale);
+              const nameLH = nameSize + 4;
+              const metaSize = Math.round(14 * scale);
+              const metaLH = metaSize + 4;
+
+              const drawWrappedLines = (text, fontStr, lineH, maxLines = 4) => {
+                if (ty + lineH > bottomLimit) return;
+                ctx.font = fontStr;
+                const lines = wrapCanvasText(ctx, text, innerW).slice(0, maxLines);
+                for (const line of lines) {
+                  if (ty + lineH > bottomLimit) break;
+                  ctx.fillText(line, padX, ty);
+                  ty += lineH;
+                }
+              };
 
               const titleBits = [];
               if (f.icon) titleBits.push(getIconEmoji(cls.icon));
               if (f.code) titleBits.push(cls.code);
               if (f.section && cls.section) titleBits.push(`[${cls.section}]`);
               if (titleBits.length > 0) {
-                ctx.font = `800 20px ${fontFam}`;
-                ctx.fillText(titleBits.join(' '), padX, ty);
-                ty += 22;
+                drawWrappedLines(titleBits.join(' '), `800 ${titleSize}px ${fontFam}`, titleLH, 3);
+                ty += 2;
               }
-              if (f.name && ty < by + bh - 6) {
-                ctx.font = `600 17px ${fontFam}`;
-                const wrapped = wrapCanvasText(ctx, cls.name, innerW).slice(0, 2);
-                wrapped.forEach(line => {
-                  if (ty < by + bh - 4) {
-                    ctx.fillText(line, padX, ty);
-                    ty += 19;
-                  }
-                });
+              if (f.name && cls.name) {
+                drawWrappedLines(cls.name, `600 ${nameSize}px ${fontFam}`, nameLH, 3);
+                ty += 2;
               }
-              if (f.time && ty < by + bh - 4) {
-                ctx.font = `500 15px ${fontFam}`;
-                ctx.fillText(`${formatTime12h(cls.startTime)}-${formatTime12h(cls.endTime)}`, padX, ty);
-                ty += 18;
+              if (f.time) {
+                ctx.font = `500 ${metaSize}px ${fontFam}`;
+                const startLbl = formatTime12h(cls.startTime);
+                const endLbl = formatTime12h(cls.endTime);
+                const fullTime = `${startLbl} - ${endLbl}`;
+                const compactTime = `${startLbl.replace(' AM', 'a').replace(' PM', 'p')} - ${endLbl.replace(' AM', 'a').replace(' PM', 'p')}`;
+                const timeText = ctx.measureText(fullTime).width <= innerW ? fullTime : compactTime;
+                drawWrappedLines(timeText, `500 ${metaSize}px ${fontFam}`, metaLH, 2);
               }
-              if (f.room && cls.room && ty < by + bh - 4) {
-                ctx.font = `500 15px ${fontFam}`;
-                ctx.fillText(`📍 ${cls.room}`, padX, ty);
-                ty += 18;
+              if (f.room && cls.room) {
+                drawWrappedLines(`📍 ${cls.room}`, `500 ${metaSize}px ${fontFam}`, metaLH, 2);
               }
-              if (f.professor && cls.professor && ty < by + bh - 4) {
-                ctx.font = `500 15px ${fontFam}`;
-                ctx.fillText(`👤 ${cls.professor}`, padX, ty);
+              if (f.professor && cls.professor) {
+                drawWrappedLines(`👤 ${cls.professor}`, `500 ${metaSize}px ${fontFam}`, metaLH, 3);
               }
+
               ctx.restore();
             });
           });
