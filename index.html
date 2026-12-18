@@ -14,12 +14,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <script>
     tailwind.config = {
+      darkMode: 'class',
       theme: {
         extend: {
           fontFamily: {
             sans: ['Inter', 'system-ui', 'sans-serif'],
             mono: ['JetBrains Mono', 'monospace'],
             poppins: ['Poppins', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 2px 12px -2px rgba(15, 23, 42, 0.06), 0 1px 4px -1px rgba(15, 23, 42, 0.04)',
+            card: '0 4px 20px -4px rgba(15, 23, 42, 0.08)',
           }
         }
       }
@@ -33,6 +38,59 @@
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .roadmap-item.dragging { opacity: 0.45; transform: scale(0.98); }
+    .roadmap-item.drag-over { border-top: 2.5px solid var(--subject-color, #6366f1); }
+    .timer-ring-progress { transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease; }
+    @keyframes slideUpFade {
+      from { opacity: 0; transform: translate(-50%, 12px); }
+      to { opacity: 1; transform: translate(-50%, 0); }
+    }
+    .toast-enter { animation: slideUpFade 0.22s ease-out forwards; }
+    #studyWorkspaceRoot.zen-mode #focus-sidebar { display: none !important; }
+    #studyWorkspaceRoot.zen-mode #focus-main-grid {
+      grid-template-columns: 1fr !important;
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    #studyWorkspaceRoot.zen-mode #main-content { padding-top: 1.5rem; }
+
+    body[data-accent="indigo"] { --app-accent: #4f46e5; --app-accent-hover: #4338ca; --app-accent-soft: #eef2ff; --app-accent-light: #e0e7ff; --app-accent-border: #c7d2fe; --app-accent-text: #4338ca; }
+    body[data-accent="blue"] { --app-accent: #2563eb; --app-accent-hover: #1d4ed8; --app-accent-soft: #eff6ff; --app-accent-light: #dbeafe; --app-accent-border: #bfdbfe; --app-accent-text: #1d4ed8; }
+    body[data-accent="teal"] { --app-accent: #0d9488; --app-accent-hover: #0f766e; --app-accent-soft: #f0fdfa; --app-accent-light: #ccfbf1; --app-accent-border: #99f6e4; --app-accent-text: #0f766e; }
+    body[data-accent="rose"] { --app-accent: #e11d48; --app-accent-hover: #be123c; --app-accent-soft: #fff1f2; --app-accent-light: #ffe4e6; --app-accent-border: #fecdd3; --app-accent-text: #be123c; }
+    body[data-accent="amber"] { --app-accent: #d97706; --app-accent-hover: #b45309; --app-accent-soft: #fffbeb; --app-accent-light: #fef3c7; --app-accent-border: #fde68a; --app-accent-text: #b45309; }
+
+    body[data-accent] [class~="bg-indigo-500"],
+    body[data-accent] [class~="bg-indigo-600"] { background-color: var(--app-accent) !important; }
+    body[data-accent] [class~="bg-indigo-700"],
+    body[data-accent] [class~="hover:bg-indigo-700"]:hover { background-color: var(--app-accent-hover) !important; }
+    body[data-accent] [class~="hover:bg-indigo-50"]:hover { background-color: var(--app-accent-soft) !important; }
+    body[data-accent] [class~="text-indigo-600"],
+    body[data-accent] [class~="text-indigo-700"],
+    body[data-accent] [class~="text-indigo-800"],
+    body[data-accent] [class~="text-indigo-900"],
+    body[data-accent] [class~="text-indigo-950"],
+    body[data-accent] [class~="text-indigo-500"],
+    body[data-accent] [class~="hover:text-indigo-600"]:hover,
+    body[data-accent] [class~="hover:text-indigo-700"]:hover,
+    body[data-accent] [class~="hover:text-indigo-800"]:hover,
+    body[data-accent] [class~="hover:text-indigo-900"]:hover { color: var(--app-accent-text) !important; }
+    body[data-accent] [class~="bg-indigo-50"] { background-color: var(--app-accent-soft) !important; }
+    body[data-accent] [class~="bg-indigo-100"],
+    body[data-accent] [class~="hover:bg-indigo-100"]:hover { background-color: var(--app-accent-light) !important; }
+    body[data-accent] [class~="border-indigo-200"],
+    body[data-accent] [class~="border-indigo-300"] { border-color: var(--app-accent-border) !important; }
+    body[data-accent] [class~="hover:border-indigo-200"]:hover,
+    body[data-accent] [class~="hover:border-indigo-300"]:hover,
+    body[data-accent] [class~="focus:border-indigo-300"]:focus,
+    body[data-accent] [class~="focus:border-indigo-400"]:focus { border-color: var(--app-accent-border) !important; }
+    body[data-accent] [class~="border-indigo-600"] { border-color: var(--app-accent) !important; }
+    body[data-accent] [class~="focus:ring-indigo-500"]:focus { --tw-ring-color: var(--app-accent); }
+    body[data-accent] [class~="ring-indigo-500"] { --tw-ring-color: var(--app-accent); }
+    body[data-accent] [class~="from-indigo-600"] { --tw-gradient-from: var(--app-accent); }
+    body[data-accent] .settings-accent-choice[aria-pressed="true"] { border-color: var(--app-accent) !important; box-shadow: 0 0 0 1px var(--app-accent); }
+
   </style>
 </head>
 <body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
@@ -45,7 +103,86 @@
     <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
       <!-- Brand & Auto-save Indicator -->
       <div class="flex items-center gap-3">
-        <img src="cutout.png" alt="App Logo" class="w-9 h-9 rounded-xl object-cover shadow-sm" />
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" width="1000" height="1000" role="img" aria-label="AcadTrack logo" class="w-9 h-9 rounded-xl shadow-sm">
+          <rect width="1000" height="1000" fill="var(--app-accent, #4f46e5)" />
+          <path fill="#FFFFFF" fill-rule="evenodd" d="
+            M 351 87
+            L 670 123
+            L 854 384
+            L 794 379
+            L 794 442
+            A 21 21 0 0 1 795 478
+            Q 804 510 806 552
+            L 762 552
+            Q 764 510 773 478
+            A 21 21 0 0 1 774 442
+            L 774 377
+            L 703 371
+            L 657 450
+            L 657 678
+            A 80 80 0 0 1 596 756
+            L 671 847
+            Q 681 863 664 863
+            L 608 863
+            Q 604 863 602 860
+            L 577 821
+            L 303 821
+            L 278 860
+            Q 276 863 272 863
+            L 216 863
+            Q 199 863 209 847
+            L 284 756
+            A 80 80 0 0 1 223 678
+            L 223 399
+            A 114 114 0 0 1 337 285
+            L 395 285
+            L 434 219
+            C 446 199 457 193 470 198
+            L 594 244
+            A 8.5 8.5 0 0 0 600 228
+            L 476 182
+            C 457 175 440 179 426 196
+            Z
+
+            M 356 323
+            H 524
+            A 14 14 0 0 1 538 337
+            V 352
+            A 14 14 0 0 1 524 366
+            H 356
+            A 14 14 0 0 1 342 352
+            V 337
+            A 14 14 0 0 1 356 323
+            Z
+
+            M 322 400
+            H 558
+            A 46 46 0 0 1 604 446
+            V 545
+            A 46 46 0 0 1 558 591
+            H 322
+            A 46 46 0 0 1 276 545
+            V 446
+            A 46 46 0 0 1 322 400
+            Z
+
+            M 278 672
+            A 33 33 0 1 0 344 672
+            A 33 33 0 1 0 278 672
+            Z
+
+            M 536 672
+            A 33 33 0 1 0 602 672
+            A 33 33 0 1 0 536 672
+            Z
+
+            M 344 758
+            H 536
+            L 561 796
+            H 319
+            Z
+          " />
+        </svg>
         <div>
           <div class="flex items-center gap-2">
             <h1 class="font-bold text-slate-900 text-base sm:text-lg tracking-tight leading-none">AcadTrack</h1>
@@ -74,7 +211,7 @@
       </div>
 
       <!-- JSON Backup / Restore & Demo Controls -->
-      <div class="flex items-center gap-1.5 order-2 lg:order-3">
+      <div class="relative flex items-center gap-1.5 order-2 lg:order-3">
         <button id="exportJsonBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-lg shadow-2xs transition cursor-pointer" title="Download full JSON backup">
           <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
           <span class="hidden sm:inline">Export JSON</span>
@@ -86,10 +223,30 @@
           <span class="sm:hidden">Import</span>
           <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
         </label>
-        <button id="resetDemoBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-slate-500 hover:text-rose-600 bg-white hover:bg-rose-50 border border-slate-200 px-2.5 py-1.5 rounded-lg transition cursor-pointer" title="Reset to Demo Data or Clear">
-          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
-          <span class="hidden md:inline">Demo Data</span>
-        </button>
+        <div class="relative">
+          <button id="settingsBtn" type="button" aria-label="Settings" aria-controls="settingsPanel" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 text-slate-600 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg transition cursor-pointer" title="Settings">
+            <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          </button>
+          <div id="settingsPanel" role="dialog" aria-labelledby="settingsPanelTitle" class="hidden absolute right-0 top-full z-50 mt-2 w-72 max-w-[calc(100vw-1.5rem)] rounded-2xl border border-slate-200 bg-white p-4 shadow-xl">
+            <h2 id="settingsPanelTitle" class="text-sm font-bold text-slate-900">Settings</h2>
+            <div class="space-y-2">
+              <p class="text-xs font-semibold text-slate-600">App color</p>
+              <div class="grid grid-cols-3 gap-2" role="group" aria-label="App color theme">
+                <button type="button" data-accent-choice="indigo" aria-pressed="false" class="settings-accent-choice inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><span class="h-3 w-3 rounded-full" style="background-color:#4f46e5"></span>Indigo</button>
+                <button type="button" data-accent-choice="blue" aria-pressed="false" class="settings-accent-choice inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><span class="h-3 w-3 rounded-full" style="background-color:#2563eb"></span>Blue</button>
+                <button type="button" data-accent-choice="teal" aria-pressed="false" class="settings-accent-choice inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><span class="h-3 w-3 rounded-full" style="background-color:#0d9488"></span>Teal</button>
+                <button type="button" data-accent-choice="rose" aria-pressed="false" class="settings-accent-choice inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><span class="h-3 w-3 rounded-full" style="background-color:#e11d48"></span>Rose</button>
+                <button type="button" data-accent-choice="amber" aria-pressed="false" class="settings-accent-choice inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><span class="h-3 w-3 rounded-full" style="background-color:#d97706"></span>Amber</button>
+              </div>
+            </div>
+            <div class="border-t border-slate-200 pt-3">
+              <button id="resetDemoBtn" type="button" class="inline-flex w-full items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-rose-200 hover:bg-rose-50 hover:text-rose-600" title="Reset to Demo Data">
+                <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+                Reset demo data
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
 
@@ -107,6 +264,10 @@
         <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
         <span>Tasks</span>
         <span id="navTasksBadge" class="hidden text-[10px] font-extrabold px-1.5 py-0.5 rounded-full bg-indigo-100 text-indigo-700 leading-none">0</span>
+      </button>
+      <button type="button" data-group="study" class="nav-group flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-bold border-b-2 border-transparent text-slate-500 hover:text-slate-800 whitespace-nowrap transition cursor-pointer">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span>Study</span>
       </button>
     </nav>
 
@@ -153,6 +314,25 @@
         <button type="button" data-tab="events" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900 whitespace-nowrap transition cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
           <span>Events</span>
+        </button>
+      </div>
+      <div id="subnav-study" class="subnav-group hidden max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-tab="study" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900 whitespace-nowrap transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Sessions &amp; Setup</span>
+        </button>
+        <button type="button" data-tab="study-focus" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900 whitespace-nowrap transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span>Active Focus</span>
+          <span id="nav-active-dot" class="hidden w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+        </button>
+        <button type="button" data-tab="study-timers" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900 whitespace-nowrap transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3M5 3L2 6m20 0l-3-3M6.38 18.7A8 8 0 1117.62 18.7L19 21H5l1.38-2.3z"/></svg>
+          <span>Custom Timers</span>
+        </button>
+        <button type="button" data-tab="study-history" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900 whitespace-nowrap transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>History &amp; Stats</span>
         </button>
       </div>
     </div>
@@ -803,6 +983,171 @@
 
       <div id="eventsListContainer" class="space-y-2.5"></div>
     </section>
+
+    <div id="studyWorkspaceRoot" class="hidden space-y-4">
+        <div id="main-content" class="max-w-7xl w-full mx-auto px-0 sm:px-1 py-2">
+          <section id="tab-study" class="tab-panel hidden space-y-4">
+    <div id="studyModuleRoot" class="view-section">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <!-- Left Sidebar: Saved Sessions -->
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-4">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-semibold text-slate-900 dark:text-white">Study Sessions</h2>
+              <button id="btn-new-session" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition flex items-center gap-1 shadow-sm">
+                <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                New Session
+              </button>
+            </div>
+
+            <!-- Filter Pills -->
+            <div class="space-y-2 mb-3">
+              <div id="filter-subjects" class="flex flex-wrap gap-1.5"></div>
+              <div id="filter-statuses" class="flex flex-wrap gap-1.5">
+                <button data-status="all" class="status-filter-pill px-2.5 py-1 rounded-full text-[11px] font-medium transition">All Status</button>
+                <button data-status="Not Started" class="status-filter-pill px-2.5 py-1 rounded-full text-[11px] font-medium transition">Not Started</button>
+                <button data-status="In Progress" class="status-filter-pill px-2.5 py-1 rounded-full text-[11px] font-medium transition">In Progress</button>
+                <button data-status="Completed" class="status-filter-pill px-2.5 py-1 rounded-full text-[11px] font-medium transition">Completed</button>
+              </div>
+            </div>
+
+            <!-- Session Cards List -->
+            <div id="sessions-list" class="space-y-2.5 max-h-[600px] overflow-y-auto pr-1"></div>
+          </div>
+        </aside>
+
+        <!-- Main Editor Panel: Selected Session & Roadmap -->
+        <div class="lg:col-span-8 space-y-5" id="session-editor-panel">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </div>
+          </section>
+
+    <!-- VIEW 2: ACTIVE FOCUS -->
+          <section id="tab-study-focus" class="tab-panel hidden space-y-4">
+    <section id="view-focus" class="view-section hidden">
+      <div id="focus-container">
+        <!-- Rendered dynamically -->
+      </div>
+    </section>
+          </section>
+
+    <!-- VIEW 3: CUSTOM TIMERS (MULTI-TIMER HUB) -->
+          <section id="tab-study-timers" class="tab-panel hidden space-y-4">
+    <section id="view-timers" class="view-section hidden space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-5">
+        <div>
+          <h2 class="text-lg font-bold text-slate-900 dark:text-white">Multi-Timer Hub</h2>
+          <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400">Run parallel standalone timers or push them straight into your current study roadmap.</p>
+        </div>
+        <div class="flex flex-wrap gap-1.5">
+          <button data-preset="5" data-label="Short Break" class="timer-preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">+ 5m Break</button>
+          <button data-preset="10" data-label="Active Recall Sprint" class="timer-preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">+ 10m Recall</button>
+          <button data-preset="15" data-label="Focus Sprint" class="timer-preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">+ 15m Sprint</button>
+          <button data-preset="25" data-label="Pomodoro Block" class="timer-preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">+ 25m Pomodoro</button>
+          <button data-preset="50" data-label="Deep Work" class="timer-preset-btn px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 transition">+ 50m Deep Work</button>
+        </div>
+      </div>
+
+      <!-- Create Custom Timer Form -->
+      <form id="form-add-custom-timer" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-4 flex flex-col sm:flex-row gap-3 items-end">
+        <div class="flex-1 w-full">
+          <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Timer Label</label>
+          <input id="custom-timer-label" type="text" required placeholder="e.g., 10m Formula Sheet Sprint" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+        </div>
+        <div class="w-full sm:w-32">
+          <label class="block text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider mb-1">Minutes</label>
+          <input id="custom-timer-mins" type="number" min="1" max="240" value="15" required class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-sm font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+        </div>
+        <button type="submit" class="w-full sm:w-auto px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-semibold transition shadow-sm whitespace-nowrap">
+          Create Timer
+        </button>
+      </form>
+
+      <!-- Active Timers Grid -->
+      <div id="custom-timers-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4"></div>
+    </section>
+          </section>
+
+    <!-- VIEW 4: HISTORY & STATS -->
+          <section id="tab-study-history" class="tab-panel hidden space-y-4">
+    <section id="view-history" class="view-section hidden space-y-6">
+      <!-- KPI Cards -->
+      <div id="history-kpis" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
+
+      <!-- Subject Breakdown + Log Controls -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-5">
+          <h3 class="text-sm font-bold text-slate-900 dark:text-white mb-1">Study Time by Class</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mb-4">Minutes logged for this term's classes.</p>
+          <div id="subject-stats-bars" class="space-y-4"></div>
+        </div>
+
+        <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-5">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Session Log</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Completed study sessions &amp; reflections.</p>
+            </div>
+            <div class="flex items-center gap-2">
+              <input id="history-search" type="text" placeholder="Search logs..." class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/40 w-44" />
+              <select id="history-subject-filter" class="px-2.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs focus:outline-none"></select>
+            </div>
+          </div>
+          <div id="history-log-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+          </section>
+        </div>
+  <!-- Modal: End & Log Session Wrap-Up -->
+  <div id="modal-wrapup" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-md w-full overflow-hidden">
+      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100 dark:border-slate-800">
+        <div>
+          <h3 class="font-bold text-base text-slate-900 dark:text-white">End &amp; Log Session</h3>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Record your progress and reflection to History.</p>
+        </div>
+        <button data-close-modal="modal-wrapup" class="p-1.5 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500">
+          <svg class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="form-wrapup" class="p-5 space-y-4">
+        <div id="wrapup-summary" class="grid grid-cols-2 gap-3 bg-slate-50 dark:bg-slate-800/60 p-3.5 rounded-xl border border-slate-200/70 dark:border-slate-700"></div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-2">Focus Rating</label>
+          <div id="wrapup-stars" class="flex items-center gap-2"></div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Reflection / Key Takeaway</label>
+          <textarea id="wrapup-note" rows="3" placeholder="What went well? What needs another review?" class="w-full px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/40"></textarea>
+        </div>
+        <div class="flex gap-2.5 pt-1">
+          <button type="button" data-close-modal="modal-wrapup" class="flex-1 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">Cancel</button>
+          <button type="submit" class="flex-1 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Save to History</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Custom Confirmation Dialog (replaces browser confirm()) -->
+  <div id="modal-confirm" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl max-w-sm w-full p-5 space-y-4">
+      <div>
+        <h3 id="confirm-title" class="font-bold text-sm text-slate-900 dark:text-white">Are you sure?</h3>
+        <p id="confirm-message" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+      </div>
+      <div class="flex gap-2 justify-end">
+        <button id="btn-confirm-cancel" class="px-3.5 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">Cancel</button>
+        <button id="btn-confirm-ok" class="px-3.5 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold transition">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] pointer-events-none"></div>
+    </div>
   </main>
 
   <!-- ======================================================================= -->
@@ -1403,6 +1748,1508 @@
   </div>
 
   <!-- ======================================================================= -->
+  <!-- Integrated Study Sessions Module -->
+  <script>
+// === 1. STATE & DEFAULTS ===
+    const STORAGE_KEY = 'acadtrack_study_sessions_v1';
+
+    const TOPIC_TYPES = ['Review', 'Reading', 'Practice Problems', 'Active Recall', 'Break'];
+
+    const uid = (prefix = 'id') => `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+
+    function createDefaultState() {
+      return {
+        activeTab: 'setup',
+        selectedSessionId: 'sess_1',
+        filterClassId: 'all',
+        filterStatus: 'all',
+        soundEnabled: true,
+        autoAdvance: true,
+        subjects: [
+          { id: 'subj_engphs1', code: 'ENGPHS1', name: 'Engineering Physics', color: '#6366f1' },
+          { id: 'subj_mether1', code: 'METHER1', name: 'Thermodynamics / Thermal Engineering', color: '#10b981' },
+          { id: 'subj_gened',   code: 'GENED',   name: 'General Review', color: '#f59e0b' }
+        ],
+        sessions: [
+          {
+            id: 'sess_1',
+            title: "Kinematics & Newton's Laws Exam Prep",
+            subjectId: 'subj_engphs1',
+            term: 'Term 1, AY 2026-2027',
+            goal: 'Master projectile motion derivations and complete 5 textbook free-body diagram problems.',
+            timerMode: 'topic', // 'topic' | 'pomodoro' | 'stopwatch'
+            status: 'In Progress',
+            scratchpad: 'Remember: at peak height, vy = 0. Check g = 9.81 m/s² vs 9.8 m/s² in problem sheet.',
+            loggedMinutes: 15,
+            topics: [
+              { id: 't_101', title: 'Formula Recap', type: 'Review', duration: 15, completed: true, notes: 'Verify kinematic equations for constant acceleration.\nWrite down F = ma vector form.' },
+              { id: 't_102', title: 'Projectile Motion Derivations', type: 'Reading', duration: 25, completed: false, notes: 'Derive range equation R = v₀² sin(2θ) / g and max height formula.' },
+              { id: 't_103', title: 'Break', type: 'Break', duration: 5, completed: false, notes: 'Hydrate and stretch away from the screen.' },
+              { id: 't_104', title: 'Practice Set #1–5', type: 'Practice Problems', duration: 30, completed: false, notes: 'Draw clean FBDs before setting up ΣFx and ΣFy equations.' },
+              { id: 't_105', title: 'Flashcard Self-Quiz', type: 'Active Recall', duration: 15, completed: false, notes: 'Test friction coefficient definitions and inclined plane components.' }
+            ]
+          },
+          {
+            id: 'sess_2',
+            title: 'First Law & Closed Systems Walkthrough',
+            subjectId: 'subj_mether1',
+            term: 'Term 1, AY 2026-2027',
+            goal: 'Gain full confidence in sign conventions for heat (Q) and work (W) in piston-cylinder devices.',
+            timerMode: 'topic',
+            status: 'Not Started',
+            scratchpad: '',
+            loggedMinutes: 0,
+            topics: [
+              { id: 't_201', title: 'Core Definitions & Sign Conventions', type: 'Review', duration: 20, completed: false, notes: 'Heat IN (+), Work OUT (+). Review internal energy ΔU.' },
+              { id: 't_202', title: 'Energy Balance Diagrams', type: 'Practice Problems', duration: 25, completed: false, notes: 'Work through 3 polytropic process examples.' },
+              { id: 't_203', title: 'Break', type: 'Break', duration: 10, completed: false, notes: 'Quick walk.' },
+              { id: 't_204', title: 'Past Quiz Error Review', type: 'Active Recall', duration: 20, completed: false, notes: 'Re-solve missed boundary work integral question without notes.' }
+            ]
+          },
+          {
+            id: 'sess_3',
+            title: 'Weekend Literature Review Sprint',
+            subjectId: 'subj_gened',
+            term: 'Term 1, AY 2026-2027',
+            goal: 'Synthesize 3 peer-reviewed articles into bulleted thesis notes.',
+            timerMode: 'pomodoro',
+            status: 'Not Started',
+            scratchpad: '',
+            loggedMinutes: 0,
+            topics: [
+              { id: 't_301', title: 'Skim Abstracts & Conclusions', type: 'Reading', duration: 20, completed: false, notes: 'Highlight main methodologies.' },
+              { id: 't_302', title: 'Draft Synthesis Matrix', type: 'Practice Problems', duration: 25, completed: false, notes: 'Compare sample sizes and findings.' },
+              { id: 't_303', title: 'Oral Summary Check', type: 'Active Recall', duration: 15, completed: false, notes: 'Explain core argument out loud in 3 minutes.' }
+            ]
+          }
+        ],
+        customTimers: [
+          { id: 'ct_1', label: 'Problem Drill', durationSec: 15 * 60, remainingSec: 15 * 60, running: false, targetEndMs: null },
+          { id: 'ct_2', label: 'Eye Rest Break', durationSec: 5 * 60, remainingSec: 5 * 60, running: false, targetEndMs: null }
+        ],
+        history: [
+          {
+            id: 'log_1',
+            date: '2026-12-17T19:30:00',
+            sessionTitle: 'Vectors & Equilibrium Drill',
+            subjectId: 'subj_engphs1',
+            plannedMinutes: 60,
+            actualMinutes: 64,
+            topicsCompleted: 4,
+            topicsTotal: 4,
+            focusRating: 5,
+            note: 'Resolved 3D force vector components accurately on the first try.'
+          },
+          {
+            id: 'log_2',
+            date: '2026-12-16T14:15:00',
+            sessionTitle: 'Steam Tables Interpolation Lab',
+            subjectId: 'subj_mether1',
+            plannedMinutes: 45,
+            actualMinutes: 42,
+            topicsCompleted: 3,
+            topicsTotal: 3,
+            focusRating: 4,
+            note: 'Linear interpolation is much faster now; need to double-check superheated vapor tables.'
+          },
+          {
+            id: 'log_3',
+            date: '2026-12-15T10:00:00',
+            sessionTitle: 'Readings: Ethics in Modern Tech',
+            subjectId: 'subj_gened',
+            plannedMinutes: 40,
+            actualMinutes: 38,
+            topicsCompleted: 2,
+            topicsTotal: 3,
+            focusRating: 4,
+            note: 'Finished Chapters 1 & 2 summaries. Left Chapter 3 outline for weekend sprint.'
+          }
+        ]
+      };
+    }
+
+    let state = loadState();
+
+    // Active Focus transient runtime state (drift-free Date.now() math)
+    let focusRunner = {
+      sessionId: null,
+      topicIndex: 0,
+      mode: 'topic', // 'topic' | 'pomodoro' | 'stopwatch'
+      running: false,
+      targetEndMs: null,
+      remainingSec: 25 * 60,
+      totalSec: 25 * 60,
+      stopwatchStartMs: null,
+      stopwatchElapsedSec: 0,
+      sessionAccumulatedSec: 0,
+      lastTickStartMs: null
+    };
+
+    let wrapupRating = 4;
+    let confirmCallback = null;
+    let draggedTopicIndex = null;
+
+    // === 2. STORAGE & JSON BACKUP ===
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        if (!parsed.subjects || !parsed.sessions) return createDefaultState();
+        return { ...createDefaultState(), ...parsed };
+      } catch {
+        return createDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (err) {
+        console.warn('Could not save state to localStorage:', err);
+      }
+    }
+
+    window.getStudyDataSnapshot = () => JSON.parse(JSON.stringify(state));
+    window.importStudyData = imported => {
+      if (!imported || !Array.isArray(imported.subjects) || !Array.isArray(imported.sessions)) {
+        throw new Error('Invalid Study backup structure.');
+      }
+      state = { ...createDefaultState(), ...imported };
+      focusRunner.sessionId = null;
+      focusRunner.running = false;
+      focusRunner.targetEndMs = null;
+      focusRunner.lastTickStartMs = null;
+      saveState();
+      renderAll();
+    };
+
+    // === 3. LEGACY HISTORY CATEGORIES ===
+    function getLegacySubject(subjectId) {
+      return state.subjects.find(s => s.id === subjectId) || { id: 'none', code: 'GEN', name: 'Unassigned', color: '#64748b' };
+    }
+
+    function getStudyContext() {
+      return typeof window.getAcadTrackStudyContext === 'function'
+        ? window.getAcadTrackStudyContext()
+        : null;
+    }
+
+    function getTermForSession(session, context = getStudyContext()) {
+      return context?.terms.find(term => term.yearId === session.yearId && term.termId === session.termId) || null;
+    }
+
+    function getActiveTermSessions(context = getStudyContext()) {
+      if (!context?.yearId || !context.termId) return [];
+      return state.sessions.filter(session => session.yearId === context.yearId && session.termId === context.termId);
+    }
+
+    function getActiveClasses(context = getStudyContext()) {
+      return context?.terms.find(term => term.yearId === context.yearId && term.termId === context.termId)?.classes || [];
+    }
+
+    function getSessionClass(session, context = getStudyContext()) {
+      const term = getTermForSession(session, context);
+      return term?.classes.find(cls => cls.id === session.classId) || {
+        id: '',
+        code: 'Unassigned',
+        name: 'No class assigned',
+        color: '#64748b'
+      };
+    }
+
+    function getHistoryCategories(context = getStudyContext()) {
+      return getActiveClasses(context);
+    }
+
+    function getHistorySubject(entry, context = getStudyContext()) {
+      const id = entry.classId || entry.subjectId;
+      const classes = context?.terms.flatMap(term => term.classes) || [];
+      return classes.find(category => category.id === id) ||
+        (state.subjects || []).find(subject => subject.id === id) || {
+        id: id || 'unassigned',
+        code: entry.subjectCode || 'GEN',
+        name: entry.subjectName || 'Unassigned',
+        color: entry.subjectColor || '#64748b'
+      };
+    }
+
+    function syncStudyTermData() {
+      const context = getStudyContext();
+      if (!context) return null;
+
+      const terms = context.terms || [];
+      const activeTerm = terms.find(term => term.yearId === context.yearId && term.termId === context.termId);
+      let changed = false;
+
+      state.sessions.forEach(session => {
+        if (!session.yearId || !session.termId) {
+          const legacyTerm = String(session.term || '').trim().toLowerCase();
+          const assignedTerm = terms.find(term => term.termLabel.toLowerCase() === legacyTerm) ||
+            terms.find(term => term.yearId === context.yearId && term.termName.toLowerCase() === legacyTerm) ||
+            activeTerm;
+          if (assignedTerm) {
+            session.yearId = assignedTerm.yearId;
+            session.termId = assignedTerm.termId;
+            session.term = assignedTerm.termLabel;
+            changed = true;
+          }
+        }
+
+        if (typeof session.classId !== 'string') {
+          const term = getTermForSession(session, context);
+          const legacySubject = (state.subjects || []).find(subject => subject.id === session.subjectId);
+          const classMatch = term?.classes.find(cls =>
+            legacySubject && cls.code.trim().toLowerCase() === legacySubject.code.trim().toLowerCase()
+          );
+          session.classId = classMatch?.id || '';
+          changed = true;
+        } else if (session.classId && !getTermForSession(session, context)?.classes.some(cls => cls.id === session.classId)) {
+          session.classId = '';
+          changed = true;
+        }
+      });
+
+      const validFilters = new Set(['all', 'unassigned', ...getActiveClasses(context).map(cls => cls.id)]);
+      if (!validFilters.has(state.filterClassId)) {
+        state.filterClassId = 'all';
+        changed = true;
+      }
+
+      const activeSessions = getActiveTermSessions(context);
+      if (focusRunner.sessionId && focusRunner.running && !activeSessions.some(session => session.id === focusRunner.sessionId)) {
+        toggleFocusTimer();
+      }
+      if (!activeSessions.some(session => session.id === state.selectedSessionId)) {
+        state.selectedSessionId = activeSessions[0]?.id || null;
+        changed = true;
+      }
+
+      if (changed) saveState();
+      return context;
+    }
+
+    function getSelectedSession() {
+      return getActiveTermSessions().find(session => session.id === state.selectedSessionId) || getActiveTermSessions()[0] || null;
+    }
+
+    // === 4. ROADMAP & DRAG/DROP ===
+    function computeSessionMetrics(session) {
+      const totalTopics = session.topics.length;
+      const completedCount = session.topics.filter(t => t.completed).length;
+      const totalPlannedMin = session.topics.reduce((sum, t) => sum + (Number(t.duration) || 0), 0);
+      const remainingMin = session.topics.filter(t => !t.completed).reduce((sum, t) => sum + (Number(t.duration) || 0), 0);
+      const finishTime = new Date(Date.now() + remainingMin * 60000);
+      const finishStr = remainingMin > 0
+        ? finishTime.toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' })
+        : 'Done!';
+      return { totalTopics, completedCount, totalPlannedMin, remainingMin, finishStr };
+    }
+
+    function moveTopic(sessionId, fromIdx, toIdx) {
+      const sess = state.sessions.find(s => s.id === sessionId);
+      if (!sess || toIdx < 0 || toIdx >= sess.topics.length || fromIdx === toIdx) return;
+      const [moved] = sess.topics.splice(fromIdx, 1);
+      sess.topics.splice(toIdx, 0, moved);
+      saveState();
+      renderSetupView();
+      if (focusRunner.sessionId === sessionId) renderFocusView();
+    }
+
+    function toggleTopicComplete(sessionId, topicId) {
+      const sess = state.sessions.find(s => s.id === sessionId);
+      if (!sess) return;
+      const topic = sess.topics.find(t => t.id === topicId);
+      if (!topic) return;
+      topic.completed = !topic.completed;
+      const doneCount = sess.topics.filter(t => t.completed).length;
+      if (doneCount === 0) sess.status = 'Not Started';
+      else if (doneCount === sess.topics.length) sess.status = 'Completed';
+      else sess.status = 'In Progress';
+      saveState();
+      renderSetupView();
+      renderFocusView();
+    }
+
+    function addTopicToSession(sessionId, title, type, duration, notes = '') {
+      const sess = state.sessions.find(s => s.id === sessionId);
+      if (!sess) return;
+      sess.topics.push({
+        id: uid('top'),
+        title: title.trim() || 'Untitled Topic',
+        type: type || 'Review',
+        duration: Math.max(1, parseInt(duration, 10) || 15),
+        completed: false,
+        notes: notes.trim()
+      });
+      if (sess.status === 'Completed') sess.status = 'In Progress';
+      saveState();
+      renderSetupView();
+      showToast(`Added "${title.trim()}" to roadmap.`);
+    }
+
+    function deleteTopicFromSession(sessionId, topicId) {
+      const sess = state.sessions.find(s => s.id === sessionId);
+      if (!sess) return;
+      sess.topics = sess.topics.filter(t => t.id !== topicId);
+      saveState();
+      renderSetupView();
+      if (focusRunner.sessionId === sessionId) renderFocusView();
+    }
+
+    function updateTopicField(sessionId, topicId, field, value) {
+      const sess = state.sessions.find(s => s.id === sessionId);
+      if (!sess) return;
+      const topic = sess.topics.find(t => t.id === topicId);
+      if (!topic) return;
+      topic[field] = field === 'duration' ? Math.max(1, parseInt(value, 10) || 1) : value;
+      saveState();
+      renderSetupView();
+    }
+
+    function handleTopicDragStart(e, index) {
+      draggedTopicIndex = index;
+      e.currentTarget.classList.add('dragging');
+      e.dataTransfer.effectAllowed = 'move';
+    }
+
+    function handleTopicDragOver(e) {
+      e.preventDefault();
+      e.dataTransfer.dropEffect = 'move';
+      e.currentTarget.classList.add('drag-over');
+    }
+
+    function handleTopicDragLeave(e) {
+      e.currentTarget.classList.remove('drag-over');
+    }
+
+    function handleTopicDrop(e, sessionId, targetIndex) {
+      e.preventDefault();
+      e.currentTarget.classList.remove('drag-over');
+      if (draggedTopicIndex !== null && draggedTopicIndex !== targetIndex) {
+        moveTopic(sessionId, draggedTopicIndex, targetIndex);
+      }
+      draggedTopicIndex = null;
+    }
+
+    function handleTopicDragEnd(e) {
+      e.currentTarget.classList.remove('dragging');
+      document.querySelectorAll('.drag-over').forEach(el => el.classList.remove('drag-over'));
+    }
+
+    // === 5. TIMER & AUDIO ENGINE ===
+    function playChime() {
+      if (!state.soundEnabled) return;
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + i * 0.14);
+          gain.gain.setValueAtTime(0.001, now + i * 0.14);
+          gain.gain.exponentialRampToValueAtTime(0.14, now + i * 0.14 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.14 + 0.7);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + i * 0.14);
+          osc.stop(now + i * 0.14 + 0.75);
+        });
+      } catch (err) {
+        console.warn('Web Audio API unavailable:', err);
+      }
+    }
+
+    function formatClock(totalSeconds) {
+      const s = Math.max(0, Math.floor(totalSeconds));
+      const hrs = Math.floor(s / 3600);
+      const mins = Math.floor((s % 3600) / 60);
+      const secs = s % 60;
+      const mm = String(mins).padStart(2, '0');
+      const ss = String(secs).padStart(2, '0');
+      return hrs > 0 ? `${hrs}:${mm}:${ss}` : `${mm}:${ss}`;
+    }
+
+    function startSessionInFocus(sessionId, startTopicIndex = null, autoPlay = false) {
+      const sess = state.sessions.find(s => s.id === sessionId);
+      if (!sess) return;
+      if (!getActiveTermSessions().some(activeSession => activeSession.id === sessionId)) {
+        showToast('This session belongs to a different academic term.', true);
+        return;
+      }
+      state.selectedSessionId = sessionId;
+      let idx = startTopicIndex;
+      if (idx === null) {
+        const firstIncomplete = sess.topics.findIndex(t => !t.completed);
+        idx = firstIncomplete >= 0 ? firstIncomplete : 0;
+      }
+      focusRunner.sessionId = sessionId;
+      focusRunner.topicIndex = idx;
+      focusRunner.mode = sess.timerMode || 'topic';
+      focusRunner.running = false;
+      focusRunner.targetEndMs = null;
+      focusRunner.stopwatchElapsedSec = 0;
+      focusRunner.stopwatchStartMs = null;
+
+      const activeTopic = sess.topics[idx];
+      const baseMins = focusRunner.mode === 'pomodoro' ? 25 : (activeTopic ? activeTopic.duration : 25);
+      focusRunner.totalSec = baseMins * 60;
+      focusRunner.remainingSec = baseMins * 60;
+
+      if (sess.status === 'Not Started') sess.status = 'In Progress';
+      saveState();
+      switchTab('focus');
+      if (autoPlay) toggleFocusTimer();
+    }
+
+    function toggleFocusTimer() {
+      if (focusRunner.running) {
+        // Pause
+        if (focusRunner.mode === 'stopwatch') {
+          focusRunner.stopwatchElapsedSec = Math.floor((Date.now() - focusRunner.stopwatchStartMs) / 1000);
+        } else {
+          focusRunner.remainingSec = Math.max(0, Math.ceil((focusRunner.targetEndMs - Date.now()) / 1000));
+        }
+        if (focusRunner.lastTickStartMs) {
+          focusRunner.sessionAccumulatedSec += Math.floor((Date.now() - focusRunner.lastTickStartMs) / 1000);
+          focusRunner.lastTickStartMs = null;
+        }
+        focusRunner.running = false;
+      } else {
+        // Play
+        focusRunner.lastTickStartMs = Date.now();
+        if (focusRunner.mode === 'stopwatch') {
+          focusRunner.stopwatchStartMs = Date.now() - focusRunner.stopwatchElapsedSec * 1000;
+        } else {
+          if (focusRunner.remainingSec <= 0) focusRunner.remainingSec = focusRunner.totalSec;
+          focusRunner.targetEndMs = Date.now() + focusRunner.remainingSec * 1000;
+        }
+        focusRunner.running = true;
+      }
+      updateActiveNavDot();
+      renderFocusView();
+    }
+
+    function resetFocusTopicTimer() {
+      focusRunner.running = false;
+      focusRunner.lastTickStartMs = null;
+      const sess = state.sessions.find(s => s.id === focusRunner.sessionId);
+      const topic = sess && sess.topics[focusRunner.topicIndex];
+      const mins = focusRunner.mode === 'pomodoro' ? 25 : (topic ? topic.duration : 25);
+      focusRunner.totalSec = mins * 60;
+      focusRunner.remainingSec = mins * 60;
+      focusRunner.stopwatchElapsedSec = 0;
+      updateActiveNavDot();
+      renderFocusView();
+    }
+
+    function adjustFocusTimer(deltaSeconds) {
+      if (focusRunner.mode === 'stopwatch') return;
+      focusRunner.remainingSec = Math.max(10, focusRunner.remainingSec + deltaSeconds);
+      if (focusRunner.remainingSec > focusRunner.totalSec) focusRunner.totalSec = focusRunner.remainingSec;
+      if (focusRunner.running) {
+        focusRunner.targetEndMs = Date.now() + focusRunner.remainingSec * 1000;
+      }
+      renderFocusView();
+    }
+
+    function switchFocusMode(newMode) {
+      focusRunner.running = false;
+      focusRunner.lastTickStartMs = null;
+      focusRunner.mode = newMode;
+      const sess = state.sessions.find(s => s.id === focusRunner.sessionId);
+      if (sess) { sess.timerMode = newMode; saveState(); }
+      resetFocusTopicTimer();
+    }
+
+    function completeAndAdvanceTopic() {
+      const sess = state.sessions.find(s => s.id === focusRunner.sessionId);
+      if (!sess) return;
+      const current = sess.topics[focusRunner.topicIndex];
+      if (current) current.completed = true;
+
+      const nextIdx = sess.topics.findIndex((t, i) => i > focusRunner.topicIndex && !t.completed);
+      if (nextIdx >= 0) {
+        startSessionInFocus(sess.id, nextIdx, state.autoAdvance && focusRunner.running);
+      } else {
+        const anyIncomplete = sess.topics.findIndex(t => !t.completed);
+        if (anyIncomplete >= 0) {
+          startSessionInFocus(sess.id, anyIncomplete, false);
+        } else {
+          sess.status = 'Completed';
+          focusRunner.running = false;
+          saveState();
+          updateActiveNavDot();
+          renderFocusView();
+          showToast('All roadmap topics completed! Ready to log session.');
+        }
+      }
+    }
+
+    function updateActiveNavDot() {
+      const dot = document.getElementById('nav-active-dot');
+      if (dot) dot.classList.toggle('hidden', !focusRunner.running);
+    }
+
+    // Master 1-second tick loop (uses Date.now() to prevent drift)
+    setInterval(() => {
+      // 1. Active Focus tick
+      if (focusRunner.running) {
+        if (focusRunner.mode === 'stopwatch') {
+          focusRunner.stopwatchElapsedSec = Math.floor((Date.now() - focusRunner.stopwatchStartMs) / 1000);
+          updateFocusReadoutDOM();
+        } else {
+          const left = Math.ceil((focusRunner.targetEndMs - Date.now()) / 1000);
+          focusRunner.remainingSec = Math.max(0, left);
+          updateFocusReadoutDOM();
+          if (left <= 0) {
+            playChime();
+            showToast('Topic timer finished!');
+            if (state.autoAdvance) {
+              completeAndAdvanceTopic();
+            } else {
+              focusRunner.running = false;
+              updateActiveNavDot();
+              renderFocusView();
+            }
+          }
+        }
+      }
+
+      // 2. Custom multi-timers tick
+      let anyTimerChanged = false;
+      state.customTimers.forEach(ct => {
+        if (ct.running && ct.targetEndMs) {
+          const left = Math.max(0, Math.ceil((ct.targetEndMs - Date.now()) / 1000));
+          ct.remainingSec = left;
+          anyTimerChanged = true;
+          if (left <= 0) {
+            ct.running = false;
+            ct.targetEndMs = null;
+            playChime();
+            showToast(`Timer finished: ${ct.label}`);
+          }
+        }
+      });
+      if (anyTimerChanged && state.activeTab === 'timers') {
+        renderCustomTimersView();
+      }
+    }, 350);
+
+    function updateFocusReadoutDOM() {
+      const readout = document.getElementById('focus-clock-readout');
+      const ring = document.getElementById('focus-ring-progress');
+      if (!readout) return;
+      const secs = focusRunner.mode === 'stopwatch' ? focusRunner.stopwatchElapsedSec : focusRunner.remainingSec;
+      readout.textContent = formatClock(secs);
+      if (ring && focusRunner.mode !== 'stopwatch') {
+        const circumference = 2 * Math.PI * 112;
+        const pct = focusRunner.totalSec > 0 ? focusRunner.remainingSec / focusRunner.totalSec : 0;
+        ring.style.strokeDashoffset = circumference * (1 - pct);
+      }
+    }
+
+    // === 6. CUSTOM MULTI-TIMERS ===
+    function addCustomTimer(label, mins) {
+      const sec = Math.max(1, parseInt(mins, 10) || 15) * 60;
+      state.customTimers.unshift({
+        id: uid('ct'),
+        label: label.trim() || 'Custom Timer',
+        durationSec: sec,
+        remainingSec: sec,
+        running: false,
+        targetEndMs: null
+      });
+      saveState();
+      renderCustomTimersView();
+      showToast(`Created "${label}" (${mins}m).`);
+    }
+
+    function toggleCustomTimer(id) {
+      const ct = state.customTimers.find(t => t.id === id);
+      if (!ct) return;
+      if (ct.running) {
+        ct.remainingSec = Math.max(0, Math.ceil((ct.targetEndMs - Date.now()) / 1000));
+        ct.running = false;
+        ct.targetEndMs = null;
+      } else {
+        if (ct.remainingSec <= 0) ct.remainingSec = ct.durationSec;
+        ct.targetEndMs = Date.now() + ct.remainingSec * 1000;
+        ct.running = true;
+      }
+      saveState();
+      renderCustomTimersView();
+    }
+
+    function resetCustomTimer(id) {
+      const ct = state.customTimers.find(t => t.id === id);
+      if (!ct) return;
+      ct.running = false;
+      ct.targetEndMs = null;
+      ct.remainingSec = ct.durationSec;
+      saveState();
+      renderCustomTimersView();
+    }
+
+    function adjustCustomTimer(id, deltaSec) {
+      const ct = state.customTimers.find(t => t.id === id);
+      if (!ct) return;
+      ct.remainingSec = Math.max(10, ct.remainingSec + deltaSec);
+      if (ct.remainingSec > ct.durationSec) ct.durationSec = ct.remainingSec;
+      if (ct.running) ct.targetEndMs = Date.now() + ct.remainingSec * 1000;
+      saveState();
+      renderCustomTimersView();
+    }
+
+    function deleteCustomTimer(id) {
+      state.customTimers = state.customTimers.filter(t => t.id !== id);
+      saveState();
+      renderCustomTimersView();
+    }
+
+    function pushTimerToRoadmap(id) {
+      const ct = state.customTimers.find(t => t.id === id);
+      const sess = getSelectedSession();
+      if (!ct || !sess) {
+        showToast('No active session selected.', true);
+        return;
+      }
+      const mins = Math.max(1, Math.round(ct.durationSec / 60));
+      addTopicToSession(sess.id, ct.label, ct.label.toLowerCase().includes('break') ? 'Break' : 'Active Recall', mins, 'Added from Multi-Timer Hub.');
+    }
+
+    // === 7. HISTORY & RENDERERS ===
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    function switchTab(tab, syncHost = true) {
+      state.activeTab = tab;
+      document.getElementById('studyWorkspaceRoot').classList.remove('zen-mode');
+      saveState();
+      document.querySelectorAll('.view-section').forEach(sec => sec.classList.add('hidden'));
+      const target = document.getElementById(tab === 'setup' ? 'studyModuleRoot' : `view-${tab}`);
+      if (target) target.classList.remove('hidden');
+
+      if (syncHost && typeof window.switchStudyHostTab === 'function') {
+        window.switchStudyHostTab(tab === 'setup' ? 'study' : `study-${tab}`);
+      }
+
+      if (tab === 'setup') renderSetupView();
+      if (tab === 'focus') {
+        if (!focusRunner.sessionId && state.selectedSessionId) {
+          startSessionInFocus(state.selectedSessionId, null, false);
+          return;
+        }
+        renderFocusView();
+      }
+      if (tab === 'timers') renderCustomTimersView();
+      if (tab === 'history') renderHistoryView();
+    }
+
+    function renderSetupView() {
+      const context = syncStudyTermData();
+      if (!context) {
+        document.getElementById('filter-subjects').innerHTML = '';
+        document.getElementById('sessions-list').innerHTML = `<div class="text-center py-8 text-xs text-rose-500">Academic term data is unavailable.</div>`;
+        document.getElementById('session-editor-panel').innerHTML = '';
+        return;
+      }
+      const classes = getActiveClasses(context);
+      const termSessions = getActiveTermSessions(context);
+      const filterEl = document.getElementById('filter-subjects');
+      const filterOptions = [
+        { id: 'all', code: 'All Classes', color: '#0f172a' },
+        ...classes,
+        ...(termSessions.some(session => !session.classId) ? [{ id: 'unassigned', code: 'Unassigned', color: '#64748b' }] : [])
+      ];
+      filterEl.innerHTML = filterOptions.map(option => {
+        const active = state.filterClassId === option.id;
+        return `
+          <button onclick="setClassFilter('${escapeHtml(option.id)}')" class="px-2.5 py-1 rounded-full text-[11px] font-semibold transition flex items-center gap-1.5 ${active ? 'text-white shadow-sm' : 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300'}" style="${active ? `background:${option.color}` : ''}">
+            ${option.id === 'all' ? '' : `<span class="w-1.5 h-1.5 rounded-full" style="background:${active ? '#fff' : escapeHtml(option.color)}"></span>`}
+            ${escapeHtml(option.code)}
+          </button>
+        `;
+      }).join('');
+
+      document.querySelectorAll('.status-filter-pill').forEach(btn => {
+        const active = btn.dataset.status === state.filterStatus;
+        btn.className = `status-filter-pill px-2.5 py-1 rounded-full text-[11px] font-medium transition ${
+          active
+            ? 'bg-indigo-100 text-indigo-700 dark:bg-indigo-500/20 dark:text-indigo-300'
+            : 'bg-slate-100/80 text-slate-500 dark:bg-slate-800/60 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200'
+        }`;
+      });
+
+      // 2. Sessions list
+      const filtered = termSessions.filter(s => {
+        const matchClass = state.filterClassId === 'all' ||
+          (state.filterClassId === 'unassigned' ? !s.classId : s.classId === state.filterClassId);
+        const matchStat = state.filterStatus === 'all' || s.status === state.filterStatus;
+        return matchClass && matchStat;
+      });
+
+      const listEl = document.getElementById('sessions-list');
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No study sessions match these filters in this term.</div>`;
+      } else {
+        listEl.innerHTML = filtered.map(s => {
+          const subj = getSessionClass(s, context);
+          const m = computeSessionMetrics(s);
+          const isSelected = s.id === state.selectedSessionId;
+          const badgeClass = s.status === 'Completed'
+            ? 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300'
+            : s.status === 'In Progress'
+              ? 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'
+              : 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400';
+
+          return `
+            <div onclick="selectSession('${s.id}')" class="group relative p-3.5 rounded-2xl border cursor-pointer transition-all ${
+              isSelected
+                ? 'bg-slate-50/90 dark:bg-slate-800/70 border-slate-300 dark:border-slate-600 shadow-sm'
+                : 'bg-white dark:bg-slate-900 border-slate-200/70 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700'
+            }" style="border-left: 4px solid ${subj.color}">
+              <div class="flex items-start justify-between gap-2 mb-1.5">
+                <div class="flex items-center gap-1.5 min-w-0">
+                  <span class="w-2 h-2 rounded-full shrink-0" style="background:${subj.color}"></span>
+                  <span class="text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400">${escapeHtml(subj.code)}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold shrink-0 ${badgeClass}">${escapeHtml(s.status)}</span>
+              </div>
+              <h3 class="text-sm font-semibold text-slate-900 dark:text-white leading-snug mb-2">${escapeHtml(s.title)}</h3>
+              <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
+                <span>${m.completedCount}/${m.totalTopics} topics &middot; <span class="font-mono">${m.totalPlannedMin}m</span></span>
+                <div class="flex items-center gap-1" onclick="event.stopPropagation()">
+                  <button onclick="startSessionInFocus('${s.id}', null, true)" title="Quick Start" class="px-2 py-1 rounded-lg bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-[10px] font-semibold hover:opacity-90 transition">Start</button>
+                  <button onclick="duplicateSession('${s.id}')" title="Duplicate" class="p-1 rounded-lg hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                  </button>
+                  <button onclick="deleteSession('${s.id}')" title="Delete" class="p-1 rounded-lg hover:bg-rose-100 dark:hover:bg-rose-950/60 hover:text-rose-600 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // 3. Main Editor Panel
+      const editorEl = document.getElementById('session-editor-panel');
+      const sess = getSelectedSession();
+      if (!sess) {
+        editorEl.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-12 text-center text-sm text-slate-400">Select or create a study session to configure its roadmap.</div>`;
+        return;
+      }
+
+      const subj = getSessionClass(sess, context);
+      const metrics = computeSessionMetrics(sess);
+      const pct = metrics.totalTopics > 0 ? Math.round((metrics.completedCount / metrics.totalTopics) * 100) : 0;
+
+      // Build cumulative offsets for roadmap
+      let cumulativeMin = 0;
+      const roadmapHtml = sess.topics.map((topic, idx) => {
+        const startMin = cumulativeMin;
+        const endMin = cumulativeMin + (Number(topic.duration) || 0);
+        cumulativeMin = endMin;
+
+        const typeColors = {
+          'Review': 'bg-indigo-50 text-indigo-700 dark:bg-indigo-500/15 dark:text-indigo-300',
+          'Reading': 'bg-sky-50 text-sky-700 dark:bg-sky-500/15 dark:text-sky-300',
+          'Practice Problems': 'bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300',
+          'Active Recall': 'bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300',
+          'Break': 'bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300'
+        };
+
+        return `
+          <div class="roadmap-item relative flex gap-3 sm:gap-4 group" style="--subject-color:${subj.color}"
+               draggable="true"
+               ondragstart="handleTopicDragStart(event, ${idx})"
+               ondragover="handleTopicDragOver(event)"
+               ondragleave="handleTopicDragLeave(event)"
+               ondrop="handleTopicDrop(event, '${sess.id}', ${idx})"
+               ondragend="handleTopicDragEnd(event)">
+            <!-- Timeline Node & Line -->
+            <div class="flex flex-col items-center pt-1 shrink-0 w-8">
+              <div class="w-7 h-7 rounded-full flex items-center justify-center text-xs font-bold border-2 transition ${
+                topic.completed
+                  ? 'text-white border-transparent'
+                  : 'bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300'
+              }" style="${topic.completed ? `background:${subj.color}` : `border-color:${subj.color}`}">
+                ${topic.completed ? '✓' : idx + 1}
+              </div>
+              ${idx < sess.topics.length - 1 ? `<div class="w-0.5 flex-1 my-1 bg-slate-200 dark:bg-slate-700 min-h-[24px]"></div>` : ''}
+            </div>
+
+            <!-- Card -->
+            <div class="flex-1 mb-3 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 hover:border-slate-300 dark:hover:border-slate-700 shadow-sm transition">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                <div class="flex items-center gap-2 min-w-0 flex-1">
+                  <!-- Drag handle -->
+                  <span title="Drag to reorder" class="cursor-grab active:cursor-grabbing text-slate-300 hover:text-slate-500 dark:text-slate-600 dark:hover:text-slate-400">
+                    <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 8h16M4 16h16"/></svg>
+                  </span>
+                  <input type="checkbox" ${topic.completed ? 'checked' : ''} onchange="toggleTopicComplete('${sess.id}', '${topic.id}')" class="w-4 h-4 rounded accent-indigo-600 cursor-pointer shrink-0" />
+                  <input type="text" value="${escapeHtml(topic.title)}" onchange="updateTopicField('${sess.id}', '${topic.id}', 'title', this.value)"
+                         class="flex-1 min-w-[140px] bg-transparent font-semibold text-sm text-slate-900 dark:text-white focus:outline-none focus:ring-1 focus:ring-indigo-500/40 rounded px-1 ${topic.completed ? 'line-through text-slate-400 dark:text-slate-500' : ''}" />
+                </div>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold ${typeColors[topic.type] || typeColors['Review']}">${escapeHtml(topic.type)}</span>
+                  <span class="text-[11px] font-mono text-slate-400">${startMin}–${endMin}m</span>
+                  <input type="number" min="1" max="180" value="${topic.duration}" onchange="updateTopicField('${sess.id}', '${topic.id}', 'duration', this.value)"
+                         class="w-12 px-1.5 py-0.5 rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 text-xs font-mono text-center" />
+                  <span class="text-[10px] text-slate-400">m</span>
+                </div>
+              </div>
+
+              <!-- Notes / Subtasks -->
+              <textarea rows="1" placeholder="Add notes, formulas, or subtasks..." onchange="updateTopicField('${sess.id}', '${topic.id}', 'notes', this.value)"
+                        class="w-full text-xs text-slate-600 dark:text-slate-400 bg-slate-50/70 dark:bg-slate-800/50 rounded-xl px-2.5 py-1.5 border border-transparent focus:border-slate-200 dark:focus:border-slate-700 focus:outline-none resize-y">${escapeHtml(topic.notes)}</textarea>
+
+              <!-- Actions row -->
+              <div class="flex items-center justify-between mt-2 pt-2 border-t border-slate-100 dark:border-slate-800/80">
+                <div class="flex items-center gap-1">
+                  <button onclick="moveTopic('${sess.id}', ${idx}, ${idx - 1})" ${idx === 0 ? 'disabled' : ''} title="Move Up" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7"/></svg>
+                  </button>
+                  <button onclick="moveTopic('${sess.id}', ${idx}, ${idx + 1})" ${idx === sess.topics.length - 1 ? 'disabled' : ''} title="Move Down" class="p-1 rounded-lg text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 disabled:opacity-30">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+                  </button>
+                </div>
+                <div class="flex items-center gap-1.5">
+                  <button onclick="startSessionInFocus('${sess.id}', ${idx}, true)" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-white transition hover:opacity-90 flex items-center gap-1" style="background:${subj.color}">
+                    <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                    Start Topic
+                  </button>
+                  <button onclick="deleteTopicFromSession('${sess.id}', '${topic.id}')" title="Delete Topic" class="p-1 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      editorEl.innerHTML = `
+        <!-- Session Metadata Card -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-5 space-y-4" style="border-top: 4px solid ${subj.color}">
+          <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
+            <div class="flex-1 space-y-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <select aria-label="Session class" onchange="updateSessionClass('${sess.id}', this.value)" class="max-w-full px-2.5 py-1 rounded-full text-[11px] font-bold text-white focus:outline-none cursor-pointer" style="background:${subj.color}">
+                  <option value="" ${!sess.classId ? 'selected' : ''} class="bg-white text-slate-900">Unassigned class</option>
+                  ${classes.map(cls => `<option value="${escapeHtml(cls.id)}" ${cls.id === sess.classId ? 'selected' : ''} class="bg-white text-slate-900">${escapeHtml(cls.code)} — ${escapeHtml(cls.name)}</option>`).join('')}
+                </select>
+                <select aria-label="Session term" onchange="updateSessionTerm('${sess.id}', this.value)" class="max-w-full px-2.5 py-1 rounded-full text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 focus:outline-none cursor-pointer">
+                  ${context.terms.map(term => {
+                    const value = `${term.yearId}|${term.termId}`;
+                    const selected = term.yearId === sess.yearId && term.termId === sess.termId;
+                    return `<option value="${escapeHtml(value)}" ${selected ? 'selected' : ''} class="bg-white text-slate-900">${escapeHtml(term.yearName)} — ${escapeHtml(term.termName)}</option>`;
+                  }).join('')}
+                </select>
+              </div>
+              <input type="text" value="${escapeHtml(sess.title)}" onchange="updateSessionField('${sess.id}', 'title', this.value)" class="w-full text-xl sm:text-2xl font-bold tracking-tight text-slate-900 dark:text-white bg-transparent focus:outline-none focus:ring-2 focus:ring-indigo-500/20 rounded-lg" />
+              <input type="text" value="${escapeHtml(sess.goal)}" onchange="updateSessionField('${sess.id}', 'goal', this.value)" placeholder="Session goal or outcome..." class="w-full text-xs sm:text-sm text-slate-500 dark:text-slate-400 bg-transparent focus:outline-none" />
+            </div>
+
+            <div class="flex sm:flex-col gap-2 shrink-0">
+              <button onclick="startSessionInFocus('${sess.id}', null, true)" class="flex-1 sm:flex-none px-5 py-2.5 rounded-xl text-white text-xs sm:text-sm font-semibold shadow-sm hover:opacity-95 transition flex items-center justify-center gap-2" style="background:${subj.color}">
+                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M6.3 2.841A1.5 1.5 0 004 4.11V15.89a1.5 1.5 0 002.3 1.269l9.344-5.89a1.5 1.5 0 000-2.538L6.3 2.84z"/></svg>
+                ${sess.status === 'In Progress' ? 'Resume Session' : 'Start Study Session'}
+              </button>
+              <button onclick="resetSessionProgress('${sess.id}')" class="px-3 py-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 transition">
+                Reset Progress
+              </button>
+            </div>
+          </div>
+
+          <!-- Computed Summary Strip -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-slate-100 dark:border-slate-800">
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Progress</div>
+              <div class="text-sm font-bold text-slate-900 dark:text-white mt-0.5">${metrics.completedCount} / ${metrics.totalTopics} <span class="text-xs font-normal text-slate-400">(${pct}%)</span></div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Planned Time</div>
+              <div class="text-sm font-bold font-mono text-slate-900 dark:text-white mt-0.5">${metrics.totalPlannedMin} min</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Est. Finish</div>
+              <div class="text-sm font-bold font-mono text-slate-900 dark:text-white mt-0.5">${metrics.finishStr}</div>
+            </div>
+            <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <div class="text-[10px] font-semibold uppercase tracking-wider text-slate-400">Timer Mode</div>
+              <select onchange="updateSessionField('${sess.id}', 'timerMode', this.value)" class="w-full mt-0.5 text-xs font-semibold bg-transparent text-slate-900 dark:text-white focus:outline-none">
+                <option value="topic" ${sess.timerMode === 'topic' ? 'selected' : ''} class="text-slate-900">Topic Countdown</option>
+                <option value="pomodoro" ${sess.timerMode === 'pomodoro' ? 'selected' : ''} class="text-slate-900">Pomodoro 25-5</option>
+                <option value="stopwatch" ${sess.timerMode === 'stopwatch' ? 'selected' : ''} class="text-slate-900">Open Stopwatch</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Study Roadmap Builder -->
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900 dark:text-white">Study Roadmap</h3>
+              <p class="text-xs text-slate-500 dark:text-slate-400">Drag items or use arrows to sequence your study session. Cumulative offsets update automatically.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5">
+              <button onclick="addTopicToSession('${sess.id}', 'Short Break', 'Break', 5, 'Step away from screen.')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-amber-50 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300 hover:opacity-80 transition">+ 5m Break</button>
+              <button onclick="addTopicToSession('${sess.id}', 'Active Recall Check', 'Active Recall', 15, 'Close notes and quiz yourself.')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-300 hover:opacity-80 transition">+ 15m Recall</button>
+              <button onclick="addTopicToSession('${sess.id}', 'Problem Set Sprint', 'Practice Problems', 25, 'Focus on timed accuracy.')" class="px-2.5 py-1 rounded-full text-[11px] font-medium bg-emerald-50 text-emerald-700 dark:bg-emerald-500/15 dark:text-emerald-300 hover:opacity-80 transition">+ 25m Problems</button>
+            </div>
+          </div>
+
+          <div class="pt-1">${roadmapHtml || `<p class="text-xs text-slate-400 text-center py-6">No topics yet. Add your first topic below!</p>`}</div>
+
+          <!-- Inline Add Topic Form -->
+          <form onsubmit="handleInlineAddTopic(event, '${sess.id}')" class="pt-3 border-t border-slate-100 dark:border-slate-800 grid grid-cols-1 sm:grid-cols-12 gap-2.5">
+            <input id="inline-topic-title" type="text" required placeholder="New topic title..." class="sm:col-span-5 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500/40" />
+            <select id="inline-topic-type" class="sm:col-span-3 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs focus:outline-none">
+              ${TOPIC_TYPES.map(t => `<option value="${t}">${t}</option>`).join('')}
+            </select>
+            <input id="inline-topic-mins" type="number" min="1" max="180" value="20" required class="sm:col-span-2 px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/60 text-xs font-mono text-center focus:outline-none" />
+            <button type="submit" class="sm:col-span-2 py-2 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition">+ Add</button>
+          </form>
+        </div>
+      `;
+    }
+
+    function renderFocusView() {
+      const container = document.getElementById('focus-container');
+      const activeSessions = getActiveTermSessions();
+      const sess = activeSessions.find(s => s.id === focusRunner.sessionId) ||
+        (focusRunner.sessionId ? null : getSelectedSession());
+      if (!sess) {
+        container.innerHTML = `<div class="bg-white dark:bg-slate-900 rounded-2xl p-12 text-center text-sm text-slate-400">No session available to run in this term. Select or create one in Sessions &amp; Setup.</div>`;
+        return;
+      }
+      const subj = getSessionClass(sess);
+      const topic = sess.topics[focusRunner.topicIndex] || { title: 'Open Study Block', type: 'Review', notes: '', duration: 25 };
+      const secs = focusRunner.mode === 'stopwatch' ? focusRunner.stopwatchElapsedSec : focusRunner.remainingSec;
+      const circumference = 2 * Math.PI * 112;
+      const pct = focusRunner.mode === 'stopwatch' ? 1 : (focusRunner.totalSec > 0 ? focusRunner.remainingSec / focusRunner.totalSec : 0);
+      const dashOffset = circumference * (1 - pct);
+      const isZen = document.getElementById('studyWorkspaceRoot').classList.contains('zen-mode');
+
+      container.innerHTML = `
+        <div id="focus-main-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <!-- Center Stage Timer -->
+          <div class="lg:col-span-8 bg-white dark:bg-slate-900 rounded-3xl border border-slate-200/80 dark:border-slate-800 shadow-card p-6 sm:p-8 flex flex-col items-center text-center relative">
+            <div class="w-full flex items-center justify-between gap-2 mb-6">
+              <div class="flex items-center gap-2">
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold text-white" style="background:${subj.color}">${escapeHtml(subj.code)}</span>
+                <span class="text-xs font-medium text-slate-500 dark:text-slate-400 truncate max-w-[180px] sm:max-w-xs">${escapeHtml(sess.title)}</span>
+              </div>
+              <div class="flex items-center gap-1.5">
+                <button onclick="playChime()" title="Test Chime" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">Test Chime</button>
+                <button onclick="toggleSound()" title="Mute / Unmute" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition">
+                  ${state.soundEnabled
+                    ? `<svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.536 8.464a5 5 0 010 7.072m2.828-9.9a9 9 0 010 12.728M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15z"/></svg>`
+                    : `<svg class="w-4 h-4 text-rose-500" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M5.586 15H4a1 1 0 01-1-1v-4a1 1 0 011-1h1.586l4.707-4.707C10.923 3.663 12 4.109 12 5v14c0 .891-1.077 1.337-1.707.707L5.586 15zM17 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2"/></svg>`}
+                </button>
+                <button onclick="toggleZenMode()" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:opacity-90 transition">
+                  ${isZen ? 'Exit Zen' : 'Zen Focus'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Mode Switcher -->
+            <div class="inline-flex bg-slate-100 dark:bg-slate-800 p-1 rounded-xl mb-6">
+              ${['topic', 'pomodoro', 'stopwatch'].map(m => `
+                <button onclick="switchFocusMode('${m}')" class="px-3 py-1 rounded-lg text-xs font-semibold transition ${
+                  focusRunner.mode === m
+                    ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-white shadow-sm'
+                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
+                }">${m === 'topic' ? 'Topic Timer' : m === 'pomodoro' ? 'Pomodoro 25-5' : 'Stopwatch'}</button>
+              `).join('')}
+            </div>
+
+            <!-- Active Topic Title -->
+            <div class="mb-4 max-w-md">
+              <span class="inline-flex px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 mb-2">${escapeHtml(topic.type)} &middot; Step ${focusRunner.topicIndex + 1} of ${sess.topics.length}</span>
+              <h2 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">${escapeHtml(topic.title)}</h2>
+              ${topic.notes ? `<p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1.5 whitespace-pre-line">${escapeHtml(topic.notes)}</p>` : ''}
+            </div>
+
+            <!-- Circular SVG Progress Ring -->
+            <div class="relative w-64 h-64 flex items-center justify-center my-4">
+              <svg class="w-full h-full -rotate-90" viewBox="0 0 260 260">
+                <circle cx="130" cy="130" r="112" stroke-width="10" class="stroke-slate-100 dark:stroke-slate-800 fill-none" />
+                <circle id="focus-ring-progress" cx="130" cy="130" r="112" stroke-width="10" stroke-linecap="round"
+                        class="timer-ring-progress fill-none"
+                        style="stroke:${subj.color}; stroke-dasharray:${circumference}; stroke-dashoffset:${dashOffset};" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <div id="focus-clock-readout" class="font-mono text-5xl font-bold tracking-tight tabular-nums text-slate-900 dark:text-white">${formatClock(secs)}</div>
+                <span class="text-xs font-medium text-slate-400 mt-1">${focusRunner.running ? 'Focusing…' : 'Paused'}</span>
+              </div>
+            </div>
+
+            <!-- Controls -->
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mt-4">
+              <button onclick="resetFocusTopicTimer()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">Reset</button>
+              ${focusRunner.mode !== 'stopwatch' ? `<button onclick="adjustFocusTimer(-60)" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">-1m</button>` : ''}
+              <button onclick="toggleFocusTimer()" class="px-8 py-3 rounded-2xl text-white text-sm font-bold shadow-md hover:opacity-95 transition flex items-center gap-2" style="background:${subj.color}">
+                ${focusRunner.running ? 'Pause' : 'Start Focus'}
+              </button>
+              ${focusRunner.mode !== 'stopwatch' ? `<button onclick="adjustFocusTimer(300)" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono font-semibold hover:bg-slate-50 dark:hover:bg-slate-800 transition">+5m</button>` : ''}
+              <button onclick="completeAndAdvanceTopic()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold transition">Complete &amp; Next →</button>
+            </div>
+
+            <label class="mt-5 inline-flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 cursor-pointer">
+              <input type="checkbox" ${state.autoAdvance ? 'checked' : ''} onchange="toggleAutoAdvance(this.checked)" class="rounded accent-indigo-600" />
+              Auto-advance to next topic when timer ends
+            </label>
+          </div>
+
+          <!-- Side Panel: Mini Roadmap & Scratchpad -->
+          <aside id="focus-sidebar" class="lg:col-span-4 space-y-5">
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-4 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Live Roadmap</h3>
+                <span class="text-[11px] font-mono text-slate-500">${sess.topics.filter(t => t.completed).length}/${sess.topics.length} done</span>
+              </div>
+              <div class="space-y-1.5 max-h-64 overflow-y-auto pr-1">
+                ${sess.topics.map((t, i) => `
+                  <button onclick="startSessionInFocus('${sess.id}', ${i}, false)" class="w-full text-left px-3 py-2 rounded-xl flex items-center justify-between gap-2 text-xs transition ${
+                    i === focusRunner.topicIndex
+                      ? 'bg-slate-100 dark:bg-slate-800 font-semibold text-slate-900 dark:text-white ring-1 ring-slate-300 dark:ring-slate-600'
+                      : 'hover:bg-slate-50 dark:hover:bg-slate-800/50 text-slate-600 dark:text-slate-400'
+                  }">
+                    <div class="flex items-center gap-2 min-w-0">
+                      <span class="w-4 h-4 rounded-full text-[10px] flex items-center justify-center shrink-0 ${t.completed ? 'bg-emerald-500 text-white' : 'border border-slate-300 dark:border-slate-600'}">${t.completed ? '✓' : i + 1}</span>
+                      <span class="truncate ${t.completed ? 'line-through opacity-60' : ''}">${escapeHtml(t.title)}</span>
+                    </div>
+                    <span class="font-mono text-[10px] shrink-0">${t.duration}m</span>
+                  </button>
+                `).join('')}
+              </div>
+              <button onclick="openWrapupModal()" class="w-full py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-semibold hover:opacity-90 transition">
+                End &amp; Log Session
+              </button>
+            </div>
+
+            <!-- Auto-saved Scratchpad -->
+            <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-4 space-y-2">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-slate-900 dark:text-white">Scratchpad</h3>
+                <span class="text-[10px] text-slate-400">Auto-saved</span>
+              </div>
+              <textarea rows="5" placeholder="Jot down formulas, distractions, or parking-lot thoughts..." oninput="updateSessionScratchpad('${sess.id}', this.value)"
+                        class="w-full text-xs p-3 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200/70 dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500/30">${escapeHtml(sess.scratchpad)}</textarea>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderCustomTimersView() {
+      const grid = document.getElementById('custom-timers-grid');
+      if (state.customTimers.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 text-xs text-slate-400">No custom timers yet. Use a preset or create one above!</div>`;
+        return;
+      }
+      grid.innerHTML = state.customTimers.map(ct => {
+        const pct = ct.durationSec > 0 ? Math.max(0, Math.min(100, (ct.remainingSec / ct.durationSec) * 100)) : 0;
+        return `
+          <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-5 space-y-4">
+            <div class="flex items-start justify-between gap-2">
+              <div>
+                <h3 class="font-bold text-sm text-slate-900 dark:text-white">${escapeHtml(ct.label)}</h3>
+                <span class="text-[11px] font-mono text-slate-400">${Math.round(ct.durationSec / 60)} min total</span>
+              </div>
+              <button onclick="deleteCustomTimer('${ct.id}')" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition">
+                <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+              </button>
+            </div>
+            <div class="font-mono text-4xl font-bold tabular-nums text-center text-slate-900 dark:text-white">${formatClock(ct.remainingSec)}</div>
+            <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+              <div class="h-full rounded-full bg-indigo-500 transition-all duration-300" style="width:${pct}%"></div>
+            </div>
+            <div class="flex items-center justify-center gap-1.5">
+              <button onclick="toggleCustomTimer('${ct.id}')" class="flex-1 py-2 rounded-xl text-xs font-semibold text-white transition ${ct.running ? 'bg-amber-500 hover:bg-amber-600' : 'bg-indigo-600 hover:bg-indigo-700'}">${ct.running ? 'Pause' : 'Start'}</button>
+              <button onclick="resetCustomTimer('${ct.id}')" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-medium hover:bg-slate-50 dark:hover:bg-slate-800 transition">Reset</button>
+              <button onclick="adjustCustomTimer('${ct.id}', 60)" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono hover:bg-slate-50 dark:hover:bg-slate-800 transition">+1m</button>
+              <button onclick="adjustCustomTimer('${ct.id}', 300)" class="px-2.5 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-mono hover:bg-slate-50 dark:hover:bg-slate-800 transition">+5m</button>
+            </div>
+            <button onclick="pushTimerToRoadmap('${ct.id}')" class="w-full py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-[11px] font-semibold text-slate-700 dark:text-slate-300 transition">
+              + Add to Current Roadmap
+            </button>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderHistoryView() {
+      const context = getStudyContext();
+      const termHistory = state.history.filter(entry =>
+        entry.yearId === context?.yearId && entry.termId === context?.termId
+      );
+      const totalSessions = state.history.length;
+      const totalMins = state.history.reduce((s, h) => s + (Number(h.actualMinutes) || 0), 0);
+      const totalTopicsDone = state.history.reduce((s, h) => s + (Number(h.topicsCompleted) || 0), 0);
+      const avgRating = totalSessions > 0 ? (state.history.reduce((s, h) => s + (Number(h.focusRating) || 0), 0) / totalSessions).toFixed(1) : '0.0';
+
+      document.getElementById('history-kpis').innerHTML = [
+        { label: 'Sessions Completed', val: totalSessions, sub: 'Logged all-time' },
+        { label: 'Study Time Logged', val: `${Math.floor(totalMins / 60)}h ${totalMins % 60}m`, sub: `${totalMins} minutes total` },
+        { label: 'Topics Completed', val: totalTopicsDone, sub: 'Across all roadmaps' },
+        { label: 'Avg Focus Rating', val: `${avgRating} / 5`, sub: 'Self-rated focus' }
+      ].map(k => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-soft p-4">
+          <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">${k.label}</div>
+          <div class="text-2xl font-bold font-mono text-slate-900 dark:text-white mt-1">${k.val}</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${k.sub}</div>
+        </div>
+      `).join('');
+
+      // Subject Breakdown Bars
+      const bySubj = getHistoryCategories(context).map(s => ({
+        ...s,
+        mins: termHistory.filter(h => (h.classId || h.subjectId) === s.id).reduce((sum, h) => sum + (Number(h.actualMinutes) || 0), 0)
+      }));
+      const maxMins = Math.max(1, ...bySubj.map(b => b.mins));
+
+      document.getElementById('subject-stats-bars').innerHTML = bySubj.map(b => `
+        <div class="space-y-1.5">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-semibold text-slate-800 dark:text-slate-200 flex items-center gap-2">
+              <span class="w-2.5 h-2.5 rounded-full" style="background:${b.color}"></span>
+              ${escapeHtml(b.code)} <span class="text-slate-400 font-normal hidden sm:inline">${escapeHtml(b.name)}</span>
+            </span>
+            <span class="font-mono font-semibold text-slate-600 dark:text-slate-300">${b.mins}m</span>
+          </div>
+          <div class="w-full h-2.5 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden">
+            <div class="h-full rounded-full transition-all duration-500" style="width:${(b.mins / maxMins) * 100}%; background:${b.color}"></div>
+          </div>
+        </div>
+      `).join('');
+
+      // Populate filter dropdown
+      const filterSelect = document.getElementById('history-subject-filter');
+      const currentFilter = filterSelect.value || 'all';
+      const historyCategories = getHistoryCategories(context);
+      const selectedFilter = historyCategories.some(category => category.id === currentFilter) ? currentFilter : 'all';
+      filterSelect.innerHTML = `<option value="all">All Classes</option>` +
+        historyCategories.map(s => `<option value="${s.id}" ${s.id === selectedFilter ? 'selected' : ''}>${escapeHtml(s.code)}</option>`).join('');
+
+      const q = (document.getElementById('history-search').value || '').toLowerCase();
+      const filteredLogs = state.history.filter(h => {
+        const matchSubj = selectedFilter === 'all' || (h.classId || h.subjectId) === selectedFilter;
+        const matchQ = !q || h.sessionTitle.toLowerCase().includes(q) || (h.note || '').toLowerCase().includes(q);
+        return matchSubj && matchQ;
+      });
+
+      const logEl = document.getElementById('history-log-list');
+      if (filteredLogs.length === 0) {
+        logEl.innerHTML = `<div class="text-center py-8 text-xs text-slate-400">No session logs match your search.</div>`;
+      } else {
+        logEl.innerHTML = filteredLogs.map(h => {
+          const subj = getHistorySubject(h);
+          const dateStr = new Date(h.date).toLocaleDateString([], { month: 'short', day: 'numeric', year: 'numeric' });
+          return `
+            <div class="p-3.5 rounded-2xl border border-slate-200/70 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/40 space-y-2">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-bold text-white" style="background:${subj.color}">${escapeHtml(subj.code)}</span>
+                  <h4 class="text-sm font-semibold text-slate-900 dark:text-white">${escapeHtml(h.sessionTitle)}</h4>
+                </div>
+                <div class="flex items-center gap-2 shrink-0">
+                  <span class="text-[11px] text-slate-400">${dateStr}</span>
+                  <button onclick="deleteLogEntry('${h.id}')" title="Delete Log" class="text-slate-400 hover:text-rose-500 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-500 dark:text-slate-400">
+                <span class="font-mono"><strong class="text-slate-800 dark:text-slate-200">${h.actualMinutes}m</strong> logged / ${h.plannedMinutes}m planned</span>
+                <span>${h.topicsCompleted}/${h.topicsTotal} topics</span>
+                <span class="text-amber-500">${'★'.repeat(h.focusRating)}${'☆'.repeat(5 - h.focusRating)}</span>
+              </div>
+              ${h.note ? `<p class="text-xs text-slate-600 dark:text-slate-400 italic">"${escapeHtml(h.note)}"</p>` : ''}
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    function renderAll(tab = state.activeTab, syncHost = false) {
+      syncStudyTermData();
+      switchTab(tab, syncHost);
+    }
+
+    window.renderStudyModule = (tab, syncHost = false) => renderAll(tab, syncHost);
+
+    // === ACTION HELPERS ===
+    function setClassFilter(id) { state.filterClassId = id; saveState(); renderSetupView(); }
+    function selectSession(id) {
+      if (!getActiveTermSessions().some(session => session.id === id)) return;
+      state.selectedSessionId = id;
+      saveState();
+      renderSetupView();
+    }
+    function updateSessionField(id, field, val) {
+      const s = state.sessions.find(x => x.id === id);
+      if (!s) return;
+      s[field] = val;
+      saveState();
+      renderSetupView();
+    }
+    function updateSessionClass(sessionId, classId) {
+      const session = state.sessions.find(item => item.id === sessionId);
+      const validClass = getActiveClasses().find(item => item.id === classId);
+      if (!session || !getActiveTermSessions().some(item => item.id === sessionId) || (classId && !validClass)) return;
+      session.classId = classId;
+      saveState();
+      renderSetupView();
+    }
+    function updateSessionTerm(sessionId, value) {
+      const session = state.sessions.find(item => item.id === sessionId);
+      if (!session || !getActiveTermSessions().some(item => item.id === sessionId)) return;
+      const [yearId, termId] = value.split('|');
+      const term = getStudyContext()?.terms.find(item => item.yearId === yearId && item.termId === termId);
+      if (!term) {
+        showToast('Choose a valid academic term.', true);
+        renderSetupView();
+        return;
+      }
+      session.yearId = term.yearId;
+      session.termId = term.termId;
+      session.term = term.termLabel;
+      if (session.classId && !term.classes.some(cls => cls.id === session.classId)) session.classId = '';
+      saveState();
+      renderSetupView();
+      showToast(`Session assigned to ${term.yearName} — ${term.termName}.`);
+    }
+    function updateSessionScratchpad(id, val) {
+      const s = state.sessions.find(x => x.id === id);
+      if (s) { s.scratchpad = val; saveState(); }
+    }
+    function handleInlineAddTopic(e, sessId) {
+      e.preventDefault();
+      const title = document.getElementById('inline-topic-title').value;
+      const type = document.getElementById('inline-topic-type').value;
+      const mins = document.getElementById('inline-topic-mins').value;
+      addTopicToSession(sessId, title, type, mins);
+    }
+    function duplicateSession(id) {
+      const orig = state.sessions.find(s => s.id === id);
+      if (!orig) return;
+      const copy = JSON.parse(JSON.stringify(orig));
+      copy.id = uid('sess');
+      copy.title = `${orig.title} (Copy)`;
+      copy.status = 'Not Started';
+      copy.topics.forEach(t => { t.id = uid('top'); t.completed = false; });
+      state.sessions.unshift(copy);
+      state.selectedSessionId = copy.id;
+      saveState();
+      renderSetupView();
+      showToast('Session duplicated.');
+    }
+    function deleteSession(id) {
+      openConfirm('Delete Study Session?', 'This removes the session and its roadmap permanently.', () => {
+        state.sessions = state.sessions.filter(s => s.id !== id);
+        if (state.selectedSessionId === id) state.selectedSessionId = getActiveTermSessions()[0]?.id || null;
+        saveState();
+        renderSetupView();
+        showToast('Session deleted.');
+      });
+    }
+    function resetSessionProgress(id) {
+      const s = state.sessions.find(x => x.id === id);
+      if (!s) return;
+      s.topics.forEach(t => t.completed = false);
+      s.status = 'Not Started';
+      saveState();
+      renderSetupView();
+      showToast('Session progress reset.');
+    }
+    function deleteLogEntry(id) {
+      state.history = state.history.filter(h => h.id !== id);
+      saveState();
+      renderHistoryView();
+      showToast('Log entry removed.');
+    }
+    function toggleZenMode() {
+      document.getElementById('studyWorkspaceRoot').classList.toggle('zen-mode');
+      renderFocusView();
+    }
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      saveState();
+      renderFocusView();
+    }
+    function toggleAutoAdvance(val) {
+      state.autoAdvance = val;
+      saveState();
+    }
+
+    // Modals
+    function openModal(id) {
+      const el = document.getElementById(id);
+      if (el) { el.classList.remove('hidden'); el.classList.add('flex'); }
+    }
+    function closeModal(id) {
+      const el = document.getElementById(id);
+      if (el) { el.classList.add('hidden'); el.classList.remove('flex'); }
+    }
+    function openConfirm(title, msg, onOk) {
+      document.getElementById('confirm-title').textContent = title;
+      document.getElementById('confirm-message').textContent = msg;
+      confirmCallback = onOk;
+      openModal('modal-confirm');
+    }
+    function openWrapupModal() {
+      const sess = state.sessions.find(s => s.id === focusRunner.sessionId) || getSelectedSession();
+      if (!sess) return;
+      const m = computeSessionMetrics(sess);
+      const elapsedMins = Math.max(1, Math.round((focusRunner.sessionAccumulatedSec + (focusRunner.lastTickStartMs ? (Date.now() - focusRunner.lastTickStartMs) / 1000 : 0)) / 60));
+      document.getElementById('wrapup-summary').innerHTML = `
+        <div><div class="text-[10px] uppercase font-semibold text-slate-400">Time Spent</div><div class="text-lg font-bold font-mono text-slate-900 dark:text-white">${elapsedMins}m <span class="text-xs font-normal text-slate-400">/ ${m.totalPlannedMin}m</span></div></div>
+        <div><div class="text-[10px] uppercase font-semibold text-slate-400">Topics Done</div><div class="text-lg font-bold font-mono text-slate-900 dark:text-white">${m.completedCount} / ${m.totalTopics}</div></div>
+      `;
+      renderWrapupStars();
+      openModal('modal-wrapup');
+    }
+    function renderWrapupStars() {
+      document.getElementById('wrapup-stars').innerHTML = [1, 2, 3, 4, 5].map(n => `
+        <button type="button" onclick="wrapupRating=${n}; renderWrapupStars()" class="text-2xl transition hover:scale-110 ${n <= wrapupRating ? 'text-amber-400' : 'text-slate-300 dark:text-slate-700'}">★</button>
+      `).join('');
+    }
+    function showToast(msg, isError = false) {
+      const c = document.getElementById('toast-container');
+      const div = document.createElement('div');
+      div.className = `toast-enter px-4 py-2 rounded-xl text-xs font-semibold shadow-lg text-white ${isError ? 'bg-rose-600' : 'bg-slate-900 dark:bg-white dark:text-slate-900'}`;
+      div.textContent = msg;
+      c.innerHTML = '';
+      c.appendChild(div);
+      setTimeout(() => { if (div.parentNode) div.remove(); }, 2800);
+    }
+
+    // === EVENT WIRING ===
+    document.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+
+      // Status filter pills
+      document.querySelectorAll('.status-filter-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.filterStatus = btn.dataset.status;
+          saveState();
+          renderSetupView();
+        });
+      });
+
+      // New Session
+      document.getElementById('btn-new-session').addEventListener('click', () => {
+        const context = syncStudyTermData();
+        const term = context?.terms.find(item => item.yearId === context.yearId && item.termId === context.termId);
+        if (!term) {
+          showToast('Choose an academic term before creating a study session.', true);
+          return;
+        }
+        const newSess = {
+          id: uid('sess'),
+          title: 'Untitled Study Session',
+          subjectId: '',
+          classId: '',
+          yearId: term.yearId,
+          termId: term.termId,
+          term: term.termLabel,
+          goal: '',
+          timerMode: 'topic',
+          status: 'Not Started',
+          scratchpad: '',
+          loggedMinutes: 0,
+          topics: [
+            { id: uid('top'), title: 'Warm-up Review', type: 'Review', duration: 15, completed: false, notes: '' }
+          ]
+        };
+        state.sessions.unshift(newSess);
+        state.selectedSessionId = newSess.id;
+        saveState();
+        renderSetupView();
+        showToast('Created new study session.');
+      });
+
+      // Custom Timers
+      document.getElementById('form-add-custom-timer').addEventListener('submit', (e) => {
+        e.preventDefault();
+        addCustomTimer(document.getElementById('custom-timer-label').value, document.getElementById('custom-timer-mins').value);
+        e.target.reset();
+        document.getElementById('custom-timer-mins').value = 15;
+      });
+      document.querySelectorAll('.timer-preset-btn').forEach(btn => {
+        btn.addEventListener('click', () => addCustomTimer(btn.dataset.label, btn.dataset.preset));
+      });
+
+      // History search & filter
+      document.getElementById('history-search').addEventListener('input', renderHistoryView);
+      document.getElementById('history-subject-filter').addEventListener('change', renderHistoryView);
+
+      // Wrap-up log submission
+      document.getElementById('form-wrapup').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const sess = state.sessions.find(s => s.id === focusRunner.sessionId) || getSelectedSession();
+        if (!sess) return;
+        const m = computeSessionMetrics(sess);
+        const actualMins = Math.max(1, Math.round((focusRunner.sessionAccumulatedSec + (focusRunner.lastTickStartMs ? (Date.now() - focusRunner.lastTickStartMs) / 1000 : 0)) / 60));
+        const sessionClass = sess.classId ? getSessionClass(sess) : getLegacySubject(sess.subjectId);
+        state.history.unshift({
+          id: uid('log'),
+          date: new Date().toISOString(),
+          sessionTitle: sess.title,
+          subjectId: sess.classId || sess.subjectId || '',
+          classId: sess.classId || '',
+          subjectCode: sessionClass.code,
+          subjectName: sessionClass.name,
+          subjectColor: sessionClass.color,
+          yearId: sess.yearId,
+          termId: sess.termId,
+          plannedMinutes: m.totalPlannedMin,
+          actualMinutes: actualMins,
+          topicsCompleted: m.completedCount,
+          topicsTotal: m.totalTopics,
+          focusRating: wrapupRating,
+          note: document.getElementById('wrapup-note').value.trim() || sess.scratchpad
+        });
+        focusRunner.running = false;
+        focusRunner.sessionAccumulatedSec = 0;
+        focusRunner.lastTickStartMs = null;
+        if (m.completedCount === m.totalTopics && m.totalTopics > 0) sess.status = 'Completed';
+        saveState();
+        updateActiveNavDot();
+        closeModal('modal-wrapup');
+        document.getElementById('wrapup-note').value = '';
+        switchTab('history');
+        showToast('Session logged to History!');
+      });
+
+      // Modal close buttons & Escape key
+      document.querySelectorAll('#studyWorkspaceRoot [data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
+      });
+      document.getElementById('btn-confirm-cancel').addEventListener('click', () => closeModal('modal-confirm'));
+      document.getElementById('btn-confirm-ok').addEventListener('click', () => {
+        if (confirmCallback) confirmCallback();
+        confirmCallback = null;
+        closeModal('modal-confirm');
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          ['modal-wrapup', 'modal-confirm'].forEach(closeModal);
+        }
+      });
+    });
+  </script>
+
   <!-- APPLICATION JAVASCRIPT                                                  -->
   <!-- ======================================================================= -->
   <script>
@@ -1630,6 +3477,14 @@
         };
       }
 
+      function normalizeAppSettings(rawSettings) {
+        const settings = rawSettings && typeof rawSettings === 'object' ? rawSettings : {};
+        const accents = ['indigo', 'blue', 'teal', 'rose', 'amber'];
+        return {
+          accent: accents.includes(settings.accent) ? settings.accent : 'indigo'
+        };
+      }
+
       function createSeedState() {
         const templates = getDefaultTemplates();
         const std = templates[0];
@@ -1641,6 +3496,7 @@
         });
 
         return {
+          appSettings: normalizeAppSettings(),
           selectedYearId: 'ay_2026_2027',
           selectedTermId: 'term_26_1',
           years: [
@@ -1724,6 +3580,7 @@
         const eventCategories = normalizeEventCategories(raw.eventCategories);
         const data = {
           ...raw,
+          appSettings: normalizeAppSettings(raw.appSettings),
           templates: Array.isArray(raw.templates) ? raw.templates : getDefaultTemplates(),
           assessmentTemplates: Array.isArray(raw.assessmentTemplates) ? raw.assessmentTemplates : getDefaultAssessmentTemplates(),
           honorRules: Array.isArray(raw.honorRules) ? raw.honorRules : getDefaultHonorRules(),
@@ -1778,6 +3635,14 @@
         }
       }
 
+      function applyAppearance() {
+        state.appSettings = normalizeAppSettings(state.appSettings);
+        document.body.dataset.accent = state.appSettings.accent;
+        document.querySelectorAll('[data-accent-choice]').forEach(button => {
+          button.setAttribute('aria-pressed', String(button.dataset.accentChoice === state.appSettings.accent));
+        });
+      }
+
       function getActiveYear() {
         let yr = state.years.find(y => y.id === state.selectedYearId);
         if (!yr && state.years.length > 0) {
@@ -1797,6 +3662,33 @@
         }
         return tm || null;
       }
+
+      window.getAcadTrackStudyContext = () => {
+        const activeYear = getActiveYear();
+        const activeTerm = getActiveTerm();
+        return {
+          yearId: activeYear?.id || '',
+          yearName: activeYear?.name || '',
+          termId: activeTerm?.id || '',
+          termName: activeTerm?.name || '',
+          termLabel: activeYear && activeTerm ? `${activeTerm.name}, AY ${activeYear.name}` : '',
+          terms: state.years.flatMap(year => year.terms.map(term => ({
+            yearId: year.id,
+            yearName: year.name,
+            termId: term.id,
+            termName: term.name,
+            termLabel: `${term.name}, AY ${year.name}`,
+            classes: term.classes.map(cls => ({
+              id: cls.id,
+              code: cls.code,
+              name: cls.name,
+              color: cls.color,
+              icon: cls.icon,
+              days: cls.days
+            }))
+          })))
+        };
+      };
 
       let classModalTarget = 'term'; // 'term' | 'planner'
       
@@ -2022,21 +3914,24 @@
    const TAB_GROUPS = {
         schedule: ['schedule', 'planner'],
         grades: ['grades', 'termGpa', 'cgpa', 'goal'],
-        tasks: ['tasks', 'events']
+        tasks: ['tasks', 'events'],
+        study: ['study', 'study-focus', 'study-timers', 'study-history']
       };
       const lastTabByGroup = {
         schedule: 'schedule',
         grades: 'grades',
-        tasks: 'tasks'
+        tasks: 'tasks',
+        study: 'study'
       };
 
       function getGroupForTab(tabName) {
         if (TAB_GROUPS.grades.includes(tabName)) return 'grades';
         if (TAB_GROUPS.tasks.includes(tabName)) return 'tasks';
+        if (TAB_GROUPS.study.includes(tabName)) return 'study';
         return 'schedule';
       }
 
-      function switchTab(tabName) {
+      function switchTab(tabName, shouldRender = true) {
         const groupName = getGroupForTab(tabName);
         activeTab = tabName;
         lastTabByGroup[groupName] = tabName;
@@ -2071,9 +3966,13 @@
         document.querySelectorAll('.tab-panel').forEach(panel => {
           panel.classList.toggle('hidden', panel.id !== `tab-${tabName}`);
         });
+        const studyWorkspace = document.getElementById('studyWorkspaceRoot');
+        if (studyWorkspace) studyWorkspace.classList.toggle('hidden', groupName !== 'study');
 
-        renderActiveTab();
+        if (shouldRender) renderActiveTab();
       }
+
+      window.switchStudyHostTab = tabName => switchTab(tabName, false);
 
       function renderActiveTab() {
         if (activeTab === 'schedule') renderScheduleTab();
@@ -2084,6 +3983,10 @@
         else if (activeTab === 'planner') renderPlannerTab();
         else if (activeTab === 'tasks') renderTasksTab();
         else if (activeTab === 'events') renderEventsTab();
+        else if (TAB_GROUPS.study.includes(activeTab) && typeof window.renderStudyModule === 'function') {
+          const studyView = activeTab === 'study' ? 'setup' : activeTab.slice('study-'.length);
+          window.renderStudyModule(studyView, false);
+        }
       }
 
       /* --------------------------------------------------------------------- */
@@ -3664,7 +5567,7 @@
           renderActiveTab();
         });
 
-        // Parent Group Tabs (Schedule / Grades)
+        // Parent Group Tabs
         document.querySelectorAll('.nav-group').forEach(btn => {
           btn.addEventListener('click', () => {
             const groupName = btn.dataset.group;
@@ -3680,6 +5583,7 @@
 
         // Close Modal Buttons & Backdrop Click
         document.querySelectorAll('[data-close-modal]').forEach(btn => {
+          if (btn.closest('#studyWorkspaceRoot')) return;
           btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
         });
         ['classModal', 'yearsTermsModal', 'scaleModal', 'templatesManagerModal', 'honorsModal', 'planNameModal', 'implementPlanModal', 'assessmentTemplatesModal', 'taskModal', 'eventModal', 'eventCategoriesModal'].forEach(mid => {
@@ -3847,7 +5751,12 @@
 
         // JSON Export / Import / Reset Demo
         document.getElementById('exportJsonBtn').addEventListener('click', () => {
-          const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+          if (typeof window.getStudyDataSnapshot !== 'function') {
+            showToast('Could not include Study data in the backup.', 'error');
+            return;
+          }
+          const backup = { ...state, studyData: window.getStudyDataSnapshot() };
+          const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
           const url = URL.createObjectURL(blob);
           const a = document.createElement('a');
           a.href = url;
@@ -3866,16 +5775,35 @@
        reader.onload = ev => {
          try {
            const imported = JSON.parse(ev.target.result);
-           if (!imported || !Array.isArray(imported.years) || imported.years.length === 0) {
+           const hasAcademicData = imported && Array.isArray(imported.years) && imported.years.length > 0;
+           const hasLegacyStudyData = imported && Array.isArray(imported.subjects) && Array.isArray(imported.sessions);
+           const hasStudyData = imported && Object.prototype.hasOwnProperty.call(imported, 'studyData');
+           if (hasStudyData && (!Array.isArray(imported.studyData?.subjects) || !Array.isArray(imported.studyData?.sessions))) {
+             throw new Error('Invalid Study data in backup.');
+           }
+           if (!hasAcademicData && hasLegacyStudyData) {
+             if (typeof window.importStudyData !== 'function') {
+               throw new Error('Study data importer is unavailable.');
+             }
+             window.importStudyData(imported);
+             showToast('Legacy Study backup restored successfully!', 'success');
+             return;
+           }
+           if (!hasAcademicData) {
              throw new Error('Invalid backup structure');
+           }
+           if (hasStudyData && typeof window.importStudyData !== 'function') {
+             throw new Error('Study data importer is unavailable.');
            }
            const calDefaults = getDefaultCalendarSettings();
            const rawCal = imported.calendarSettings && typeof imported.calendarSettings === 'object' ? imported.calendarSettings : {};
            const rawFields = rawCal.visibleFields && typeof rawCal.visibleFields === 'object' ? rawCal.visibleFields : {};
            const eventCategories = normalizeEventCategories(imported.eventCategories);
+           const { studyData: importedStudyData, ...academicBackup } = imported;
            const merged = {
              ...createSeedState(),
-             ...imported,
+             ...academicBackup,
+             appSettings: normalizeAppSettings(academicBackup.appSettings),
              templates: Array.isArray(imported.templates) ? imported.templates : getDefaultTemplates(),
              assessmentTemplates: Array.isArray(imported.assessmentTemplates) ? imported.assessmentTemplates : getDefaultAssessmentTemplates(),
              honorRules: Array.isArray(imported.honorRules) ? imported.honorRules : getDefaultHonorRules(),
@@ -3903,12 +5831,14 @@
              });
            });
            state = merged;
+           applyAppearance();
            getActiveYear();
            getActiveTerm();
            saveState();
+           if (hasStudyData) window.importStudyData(importedStudyData);
            renderGlobalSelectors();
            renderActiveTab();
-           showToast('Backup restored successfully!', 'success');
+           showToast(hasStudyData ? 'AcadTrack and Study backup restored successfully!' : 'Backup restored successfully!', 'success');
          } catch (err) {
            console.error('JSON import error:', err);
            showToast(`Import failed: ${err?.message || 'Invalid JSON backup file.'}`, 'error');
@@ -3919,11 +5849,40 @@
        reader.readAsText(file);
      });
 
+        const settingsBtn = document.getElementById('settingsBtn');
+        const settingsPanel = document.getElementById('settingsPanel');
+        const closeSettingsPanel = () => {
+          settingsPanel.classList.add('hidden');
+          settingsBtn.setAttribute('aria-expanded', 'false');
+        };
+        settingsBtn.addEventListener('click', () => {
+          const isOpen = !settingsPanel.classList.contains('hidden');
+          settingsPanel.classList.toggle('hidden', isOpen);
+          settingsBtn.setAttribute('aria-expanded', String(!isOpen));
+        });
+        document.addEventListener('click', event => {
+          if (!settingsPanel.contains(event.target) && !settingsBtn.contains(event.target)) closeSettingsPanel();
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key === 'Escape' && !settingsPanel.classList.contains('hidden')) {
+            closeSettingsPanel();
+            settingsBtn.focus();
+          }
+        });
+        document.querySelectorAll('[data-accent-choice]').forEach(button => {
+          button.addEventListener('click', () => {
+            state.appSettings.accent = button.dataset.accentChoice;
+            applyAppearance();
+            saveState();
+          });
+        });
         document.getElementById('resetDemoBtn').addEventListener('click', () => {
+          closeSettingsPanel();
           if (!window.confirm('Reset all academic years, classes, and grades to sample demo data? This cannot be undone.')) {
             return;
           }
           state = createSeedState();
+          applyAppearance();
           saveState();
           renderGlobalSelectors();
           renderActiveTab();
@@ -6499,6 +8458,7 @@
       /* --------------------------------------------------------------------- */
       function init() {
         initClassModalPickers();
+        applyAppearance();
         bindEvents();
         bindTaskEvents();
         bindEventListeners();
