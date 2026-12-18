@@ -185,30 +185,25 @@
             <span>Customize Calendar</span>
           </button>
 
-          <label class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200 transition cursor-pointer select-none">
-            <input id="showClassesOnCalToggle" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" checked />
-            <span>Show Classes</span>
-          </label>
-          <label class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200 transition cursor-pointer select-none">
-            <input id="showTasksOnCalToggle" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" checked />
-            <span>Show Tasks</span>
-          </label>
-          <label class="inline-flex items-center gap-1.5 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold px-3 py-2 rounded-xl border border-slate-200 transition cursor-pointer select-none">
-            <input id="showEventsOnCalToggle" type="checkbox" class="rounded text-indigo-600 focus:ring-indigo-500" checked />
-            <span>Show Events</span>
-          </label>
         </div>
 
         <!-- PNG Export Buttons -->
         <div class="flex flex-wrap items-center gap-2">
-          <button id="exportCurrentPngBtn" type="button" class="inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-2xs transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-            <span>Export PNG</span>
-          </button>
-          <button id="exportPortraitPngBtn" type="button" class="inline-flex items-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-2xs transition cursor-pointer" title="Export 9:16 Vertical Wallpaper optimized for mobile">
-            <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
-            <span>9:16 Mobile PNG</span>
-          </button>
+          <details id="calendarExportDropdown" class="relative">
+            <summary class="list-none inline-flex items-center gap-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold px-3 py-2 rounded-xl shadow-2xs transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              <span>Export PNG</span>
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 9l6 6 6-6"/></svg>
+            </summary>
+            <div class="absolute right-0 top-full z-30 mt-2 min-w-[190px] rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg">
+              <button id="exportCurrentPngBtn" type="button" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-emerald-50 hover:text-emerald-700">
+                <span>Current View PNG</span>
+              </button>
+              <button id="exportPortraitPngBtn" type="button" title="Export a 9:16 vertical wallpaper optimized for mobile" class="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-100">
+                <span>9:16 Mobile PNG</span>
+              </button>
+            </div>
+          </details>
         </div>
       </div>
 
@@ -624,7 +619,7 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 class="text-base sm:text-lg font-bold text-slate-900">To-Do List</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Track assignments, deadlines, and personal reminders. Tasks with due dates appear on your Schedule &amp; Calendar.</p>
+          <p class="text-xs sm:text-sm text-slate-500">Track assignments, deadlines, and personal reminders in one place.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="clearCompletedTasksBtn" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
@@ -680,10 +675,18 @@
         <select id="taskFilterClass" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 max-w-[180px]">
           <option value="all">All Classes</option>
         </select>
+        <label for="taskSortSelect" class="text-xs font-semibold text-slate-600">Sort:</label>
         <select id="taskSortSelect" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-          <option value="due">Sort: Due Soonest</option>
-          <option value="priority">Sort: Priority</option>
-          <option value="newest">Sort: Newest</option>
+          <option value="due">Due Soonest</option>
+          <option value="priority">Priority</option>
+          <option value="newest">Newest</option>
+        </select>
+        <label for="taskGroupSelect" class="text-xs font-semibold text-slate-600">Group:</label>
+        <select id="taskGroupSelect" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+          <option value="none">None</option>
+          <option value="class">Class</option>
+          <option value="dueDate">Due Date</option>
+          <option value="priority">Priority</option>
         </select>
       </div>
 
@@ -695,18 +698,63 @@
       <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs flex flex-wrap items-center justify-between gap-4">
         <div>
           <h2 class="text-base sm:text-lg font-bold text-slate-900">Events</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Add quizzes, exams, breaks, org meetings, and study sessions. Events appear on your Schedule &amp; Calendar.</p>
+          <p class="text-xs sm:text-sm text-slate-500">Add and browse quizzes, exams, breaks, org meetings, and study sessions.</p>
         </div>
         <div class="flex flex-wrap items-center gap-2">
           <button id="openEventCategoriesBtn" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
             <span>Manage Categories</span>
           </button>
+          <button id="toggleEventStatsSettingsBtn" type="button" aria-expanded="false" aria-controls="eventStatsSettingsPanel" class="inline-flex items-center gap-1.5 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
+            <span>Customize Stats</span>
+          </button>
           <button id="openAddEventBtn" type="button" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-xs transition cursor-pointer">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
             <span>New Event</span>
           </button>
         </div>
+      </div>
+      <div id="eventStatsSettingsPanel" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-slate-800">Summary counters</h3>
+            <p class="text-xs text-slate-500">Choose which summary cards to show.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" data-event-stat-toggle="total" class="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+              Total Events
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" data-event-stat-toggle="thisWeek" class="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+              This Week
+            </label>
+            <label class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 cursor-pointer">
+              <input type="checkbox" data-event-stat-toggle="weeklyRepeating" class="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+              Weekly Repeating
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 border-b border-slate-100">
+          <div>
+            <h3 class="text-sm sm:text-base font-bold text-slate-900">Event Calendar</h3>
+            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Select an event to edit it. Calendar follows the current event filters.</p>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="eventsCalendarPrevMonthBtn" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer" title="Previous month" aria-label="Previous month">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <input id="eventsCalendarMonthInput" type="month" class="bg-white border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer" aria-label="Event calendar month" />
+            <button type="button" id="eventsCalendarNextMonthBtn" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer" title="Next month" aria-label="Next month">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button type="button" id="eventsCalendarTodayBtn" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-xs font-semibold text-slate-700 cursor-pointer">Today</button>
+          </div>
+        </div>
+        <div id="eventsCalendarViewport"></div>
       </div>
 
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -719,14 +767,11 @@
           <p id="eventStatWeek" class="text-2xl font-extrabold text-amber-600 mt-0.5">0</p>
         </div>
         <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Quizzes &amp; Exams</p>
-          <p id="eventStatAssess" class="text-2xl font-extrabold text-rose-600 mt-0.5">0</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
           <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Weekly Repeating</p>
           <p id="eventStatWeekly" class="text-2xl font-extrabold text-teal-600 mt-0.5">0</p>
         </div>
       </div>
+      <div id="eventCategoryStatsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-2xs flex flex-wrap items-center gap-2">
         <input id="eventSearchInput" type="search" placeholder="Search events..." class="flex-1 min-w-[160px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -748,10 +793,11 @@
         <select id="eventFilterClass" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 max-w-[180px]">
           <option value="all">All Classes</option>
         </select>
+        <label for="eventSortSelect" class="text-xs font-semibold text-slate-600">Sort:</label>
         <select id="eventSortSelect" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-          <option value="soonest">Sort: Soonest</option>
-          <option value="category">Sort: Category</option>
-          <option value="newest">Sort: Newest</option>
+          <option value="soonest">Soonest</option>
+          <option value="category">Category</option>
+          <option value="newest">Newest</option>
         </select>
       </div>
 
@@ -1211,7 +1257,7 @@
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
         </button>
       </div>
-      <form id="eventForm" class="p-5 space-y-4">
+      <form id="eventForm" class="p-5 space-y-4" novalidate>
         <input type="hidden" id="eventIdInput" />
         <input type="hidden" id="eventScheduleTypeInput" value="once" />
 
@@ -1312,6 +1358,8 @@
           <textarea id="eventNotesInput" rows="2" placeholder="Coverage, agenda, or reminders..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
 
+        <p id="eventFormError" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-xl px-3 py-2" role="alert" aria-live="polite"></p>
+
         <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
           <button id="deleteEventModalBtn" type="button" class="hidden text-xs font-bold text-rose-600 hover:bg-rose-50 px-3 py-2 rounded-xl transition cursor-pointer">Delete Event</button>
           <div class="flex items-center gap-2 ml-auto">
@@ -1329,7 +1377,7 @@
       <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
         <div>
           <h3 class="text-base font-bold text-slate-900">Manage Event Categories</h3>
-          <p class="text-xs text-slate-500">Add, edit, or delete categories. Deleting a used category moves its events to another category.</p>
+          <p class="text-xs text-slate-500">Add, edit, or delete categories, or choose which categories show a counter. Deleting a used category moves its events to another category.</p>
         </div>
         <button type="button" data-close-modal="eventCategoriesModal" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -1551,8 +1599,6 @@
       function getDefaultCalendarSettings() {
         return {
           view: 'weekly',
-          selectedDay: 'Mon',
-          monthCursor: new Date().toISOString().slice(0, 7), // YYYY-MM
           showWeekends: false,
           visibleFields: {
             icon: true,
@@ -1571,11 +1617,16 @@
           bgOverlay: 25,
           fontFamily: "'Inter', sans-serif",
           widthPercent: 100,
-          rowHeight: 50,
-          dateCursor: getLocalDateStr(),
-          showClasses: true,
-          showTasks: true,
-          showEvents: true
+          rowHeight: 50
+        };
+      }
+
+      function normalizeEventStatVisibility(rawSettings) {
+        const settings = rawSettings && typeof rawSettings === 'object' ? rawSettings : {};
+        return {
+          total: settings.total !== false,
+          thisWeek: settings.thisWeek !== false,
+          weeklyRepeating: settings.weeklyRepeating !== false
         };
       }
 
@@ -1633,6 +1684,7 @@
           assessmentTemplates: getDefaultAssessmentTemplates(),
           honorRules: getDefaultHonorRules(),
           tasks: [],
+          eventStatVisibility: normalizeEventStatVisibility(),
           eventCategories: getDefaultEventCategories(),
           events: [],
           calendarSettings: getDefaultCalendarSettings()
@@ -1676,6 +1728,7 @@
           assessmentTemplates: Array.isArray(raw.assessmentTemplates) ? raw.assessmentTemplates : getDefaultAssessmentTemplates(),
           honorRules: Array.isArray(raw.honorRules) ? raw.honorRules : getDefaultHonorRules(),
           tasks: normalizeTasks(raw.tasks),
+          eventStatVisibility: normalizeEventStatVisibility(raw.eventStatVisibility),
           eventCategories,
           events: normalizeEvents(raw.events, eventCategories),
           calendarSettings: {
@@ -2072,13 +2125,6 @@
         });
 
         document.getElementById('showWeekendsToggle').checked = Boolean(cfg.showWeekends);
-        const showClassesEl = document.getElementById('showClassesOnCalToggle');
-        if (showClassesEl) showClassesEl.checked = cfg.showClasses !== false;
-        const showTasksEl = document.getElementById('showTasksOnCalToggle');
-        if (showTasksEl) showTasksEl.checked = cfg.showTasks !== false;
-        const showEventsEl = document.getElementById('showEventsOnCalToggle');
-        if (showEventsEl) showEventsEl.checked = cfg.showEvents !== false;
-
         // Background mode buttons
         document.querySelectorAll('.bg-mode-btn').forEach(btn => {
           const active = btn.dataset.bgmode === cfg.bgMode;
@@ -2215,8 +2261,7 @@
         const year = getActiveYear();
         const allClasses = term ? term.classes : [];
         const cfg = state.calendarSettings;
-        const showClasses = cfg.showClasses !== false;
-        const visibleClasses = showClasses ? allClasses : [];
+        const visibleClasses = allClasses;
 
         // Keep the quick class pills bar showing all classes so you can still click to edit them
         renderClassPillStrip(
@@ -2233,113 +2278,46 @@
 
         applyCalendarSurfaceStyle(wrapper);
         const { dark, borderCol, textCol, mutedCol } = getSurfaceTheme();
-        const calTasks = getCalendarTasksForActiveTerm();
         const todayStr = getLocalDateStr();
-        const dateCursor = /^\d{4}-\d{2}-\d{2}$/.test(cfg.dateCursor || '') ? cfg.dateCursor : todayStr;
-        const weekDates = getWeekDatesFor(dateCursor);
-        const activeDayKey = getWeekdayShortFromDate(dateCursor);
-        cfg.selectedDay = activeDayKey;
-
-        const tasksByDay = cfg.showTasks !== false ? buildTasksByDayMap(calTasks, weekDates) : null;
-        const calEvents = getCalendarEventsForActiveTerm();
-        const eventsByDay = cfg.showEvents !== false ? buildEventsByDayMap(calEvents, weekDates) : null;
-        const timedEventsForBounds = eventsByDay
-          ? (cfg.view === 'daily' ? [activeDayKey] : getVisibleDays(allClasses))
-              .flatMap(d => (eventsByDay[d] || []).filter(ev => !ev.allDay && ev.startTime && ev.endTime && (cfg.view === 'daily' || ev.scheduleType !== 'range')))
-          : [];
-        const calBounds = timedEventsForBounds.length > 0
-          ? computeDynamicTimeBounds([...visibleClasses, ...timedEventsForBounds])
-          : bounds;
-
-        const hiddenBadgeHtml = (!showClasses && allClasses.length > 0)
-          ? `<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-700 border border-amber-200 text-[11px] font-bold">Classes Hidden</span>`
-          : '';
+        const weekDates = getWeekDatesFor(todayStr);
+        const activeDayKey = getWeekdayShortFromDate(todayStr);
 
         if (cfg.view === 'daily') {
-          const fullDateLabel = parseLocalDate(dateCursor).toLocaleDateString('en-US', {
-            weekday: 'short', month: 'short', day: 'numeric', year: 'numeric'
-          });
+          const classesToday = visibleClasses.filter(c => c.days.includes(activeDayKey)).length;
           subHeader.innerHTML = `
-            <div class="flex flex-wrap items-center gap-1.5 overflow-x-auto no-scrollbar">
-              ${DAYS_ORDER.map(day => {
-                const dayDate = weekDates[day];
-                const active = activeDayKey === day;
-                const isTodayPill = dayDate === todayStr;
-                const count = visibleClasses.filter(c => c.days.includes(day)).length;
-                return `
-                  <button type="button" data-select-day="${day}" data-select-date="${escapeHtml(dayDate)}" class="px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer flex items-center gap-1.5 ${active ? 'bg-indigo-600 text-white shadow-2xs' : 'bg-white text-slate-600 border border-slate-200 hover:bg-slate-100'} ${isTodayPill && !active ? 'ring-1 ring-indigo-400' : ''}">
-                    <span>${day}</span>
-                    ${count > 0 ? `<span class="text-[10px] px-1.5 py-0.2 rounded-full ${active ? 'bg-white/20 text-white' : 'bg-slate-100 text-slate-600'}">${count}</span>` : ''}
-                  </button>
-                `;
-              }).join('')}
-              ${hiddenBadgeHtml}
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" id="prevDayBtn" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer" title="Previous Day">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <input id="calDateJumpInput" type="date" value="${escapeHtml(dateCursor)}" class="bg-white border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer" title="Jump to any date" />
-              <button type="button" id="nextDayBtn" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer" title="Next Day">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </button>
-              <button type="button" id="calTodayBtn" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-xs font-semibold text-slate-700 cursor-pointer">Today</button>
-              <span class="text-xs font-medium text-slate-500 ml-1">
-                <strong class="text-slate-700">${escapeHtml(fullDateLabel)}</strong> • ${formatHourLabel(calBounds.startHour)} – ${formatHourLabel(calBounds.endHour)}
-              </span>
+            <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700">
+              <span>${escapeHtml(year?.name || '')} • ${escapeHtml(term?.name || '')} Daily Timetable</span>
+              <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px]">${classesToday} Classes Today</span>
             </div>
           `;
 
-          renderTimeGridView(viewport, [activeDayKey], visibleClasses, calBounds, dark, borderCol, textCol, mutedCol, tasksByDay, weekDates, eventsByDay);
+          renderTimeGridView(viewport, [activeDayKey], visibleClasses, bounds, borderCol, textCol, mutedCol, dark, weekDates);
         } else if (cfg.view === 'weekly') {
           const activeDays = getVisibleDays(allClasses);
-          const weekRangeLabel = `${formatShortMonthDay(weekDates[activeDays[0]])} – ${formatShortMonthDay(weekDates[activeDays[activeDays.length - 1]])}`;
 
           subHeader.innerHTML = `
             <div class="flex flex-wrap items-center gap-2 text-xs font-bold text-slate-700">
               <span>${escapeHtml(year?.name || '')} • ${escapeHtml(term?.name || '')} Weekly Timetable</span>
               <span class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px]">${visibleClasses.length} Classes</span>
-              ${hiddenBadgeHtml}
-            </div>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <button type="button" id="prevWeekBtn" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer" title="Previous Week">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-              </button>
-              <input id="calDateJumpInput" type="date" value="${escapeHtml(dateCursor)}" class="bg-white border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg px-2 py-1 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer" title="Jump to any week" />
-              <button type="button" id="nextWeekBtn" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer" title="Next Week">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </button>
-              <button type="button" id="calTodayBtn" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-xs font-semibold text-slate-700 cursor-pointer">Today</button>
-              <span class="text-xs font-medium text-slate-500 ml-1">
-                Week: <strong class="text-slate-700">${escapeHtml(weekRangeLabel)}</strong> • ${formatHourLabel(calBounds.startHour)} – ${formatHourLabel(calBounds.endHour)}
-              </span>
             </div>
           `;
 
-          renderTimeGridView(viewport, activeDays, visibleClasses, calBounds, dark, borderCol, textCol, mutedCol, tasksByDay, weekDates, eventsByDay);
+          renderTimeGridView(viewport, activeDays, visibleClasses, bounds, borderCol, textCol, mutedCol, dark, weekDates);
         } else {
           // Monthly View
-          const cursor = cfg.monthCursor || todayStr.slice(0, 7);
+          const cursor = todayStr.slice(0, 7);
           const [yNum, mNum] = cursor.split('-').map(Number);
           const monthDate = new Date(yNum, mNum - 1, 1);
           const monthTitle = monthDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
           subHeader.innerHTML = `
-            <div class="flex items-center gap-2">
-              <button type="button" id="prevMonthBtn" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer" title="Previous Month">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-              </button>
+            <div class="flex flex-wrap items-center gap-2">
               <span class="text-sm font-bold text-slate-900 min-w-[140px] text-center">${escapeHtml(monthTitle)}</span>
-              <button type="button" id="nextMonthBtn" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer" title="Next Month">
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-              </button>
-              <button type="button" id="calTodayBtn" class="px-2.5 py-1 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-xs font-semibold text-slate-700 cursor-pointer">Today</button>
-              ${hiddenBadgeHtml}
             </div>
-            <div class="text-xs text-slate-500">Recurring weekly schedule, events &amp; due tasks mapped onto ${escapeHtml(monthTitle)}</div>
+            <div class="text-xs text-slate-500">Recurring weekly class schedule for ${escapeHtml(monthTitle)}</div>
           `;
 
-          renderMonthlyGridView(viewport, yNum, mNum - 1, visibleClasses, dark, borderCol, textCol, mutedCol, calTasks, calEvents);
+          renderMonthlyGridView(viewport, yNum, mNum - 1, visibleClasses, dark, borderCol, textCol, mutedCol);
         }
       }
 
@@ -2389,13 +2367,11 @@
         return positioned;
       }
 
-      function renderTimeGridView(viewport, daysList, classes, bounds, dark, borderCol, textCol, mutedCol, tasksByDay = null, weekDates = null, eventsByDay = null) {
+      function renderTimeGridView(viewport, daysList, classes, bounds, borderCol, textCol, mutedCol, dark, weekDates = null) {
         const rowHeight = Number(state.calendarSettings.rowHeight) || 50;
         const totalHours = bounds.endHour - bounds.startHour;
         const gridHeight = totalHours * rowHeight;
         const startMin = bounds.startHour * 60;
-        const isDaily = daysList.length === 1;
-        const visDates = weekDates ? daysList.map(d => weekDates[d] || '') : [];
         const todayStr = getLocalDateStr();
         const stripGridCols = `repeat(${daysList.length}, minmax(0, 1fr))`;
 
@@ -2414,39 +2390,13 @@
         }
 
         let columnsOverlayHtml = daysList.map(day => {
-          const dayItems = [
-            ...classes.filter(c => c.days.includes(day)).map(c => ({ ...c, _isEvent: false })),
-            ...((eventsByDay && eventsByDay[day]) ? eventsByDay[day] : [])
-              .filter(ev => !ev.allDay && ev.startTime && ev.endTime && (isDaily || ev.scheduleType !== 'range'))
-              .map(ev => ({ ...ev, _isEvent: true }))
-          ];
-          const laidOut = computeDayEventLayout(dayItems);
+          const laidOut = computeDayEventLayout(classes.filter(c => c.days.includes(day)));
           const blocksHtml = laidOut.map(({ cls, start, end, lane, laneCount }) => {
             const topPx = ((start - startMin) / 60) * rowHeight;
             const heightPx = Math.max(24, ((end - start) / 60) * rowHeight);
             const widthPct = 100 / laneCount;
             const leftPct = lane * widthPct;
             const hasConflict = laneCount > 1;
-
-            if (cls._isEvent) {
-              const evColor = getEventAccentColor(cls);
-              const meta = getEventCategoryMeta(cls.category);
-              const timeStr = `${formatCompactTime(cls.startTime)}-${formatCompactTime(cls.endTime)}`;
-              const evRangeLeft = (cls.scheduleType === 'range' && visDates[0] && cls.date < visDates[0]) ? '◀ ' : '';
-              const evRangeRight = (cls.scheduleType === 'range' && visDates[0] && cls.endDate > visDates[0]) ? ' ▶' : '';
-              return `
-                <div data-edit-event="${escapeHtml(cls.id)}"
-                     style="top:${topPx}px; height:${heightPx}px; left:calc(${leftPct}% + 3px); width:calc(${widthPct}% - 6px); background-color:${escapeHtml(evColor)}e6;"
-                     class="absolute rounded-xl px-2 py-1.5 text-white shadow-sm hover:brightness-110 transition cursor-pointer overflow-hidden flex flex-col justify-start border-2 border-dashed ${hasConflict ? 'border-amber-300 ring-2 ring-amber-400/70' : 'border-white/70'} select-none">
-                  <div class="flex items-center gap-1 text-[11px] sm:text-xs leading-tight font-extrabold">
-                    <span class="shrink-0">${meta.emoji}</span>
-                    <span class="truncate">${evRangeLeft}${escapeHtml(cls.title)}${evRangeRight}</span>
-                  </div>
-                  ${heightPx >= 42 ? `<div class="text-[10px] font-medium opacity-95 leading-tight break-words">${escapeHtml(timeStr)}</div>` : ''}
-                  ${heightPx >= 58 && cls.location ? `<div class="text-[10px] opacity-90 leading-tight truncate">📍${escapeHtml(cls.location)}</div>` : ''}
-                </div>
-              `;
-            }
 
             return `
               <div data-edit-class="${escapeHtml(cls.id)}"
@@ -2456,54 +2406,8 @@
               </div>
             `;
           }).join('');
-
           return `<div class="relative h-full">${blocksHtml}</div>`;
         }).join('');
-
-        const rawStripEvents = eventsByDay
-          ? daysList.flatMap(d => (eventsByDay[d] || []).filter(ev =>
-              (ev.allDay || !ev.startTime || !ev.endTime) || (!isDaily && ev.scheduleType === 'range')
-            ))
-          : [];
-        const packed = (eventsByDay && visDates.length > 0)
-          ? packStripEvents(rawStripEvents, visDates)
-          : { segments: [], laneCount: 0 };
-
-        const hasAnyAllDayEvents = packed.segments.length > 0;
-        const hasAnyTasks = Boolean(tasksByDay && daysList.some(d => (tasksByDay[d] || []).length > 0));
-        const stripLabel = hasAnyAllDayEvents && hasAnyTasks ? 'All-Day' : hasAnyAllDayEvents ? 'Events' : 'Tasks';
-
-        const spanningRowHtml = hasAnyAllDayEvents ? `
-          <div class="grid gap-y-1 py-1.5 relative" style="grid-template-columns: ${stripGridCols};">
-            ${packed.segments.map(seg => `
-              <div class="min-w-0" style="grid-column: ${seg.startCol + 1} / span ${seg.span}; grid-row: ${seg.lane + 1};">
-                ${getSpanningEventPillHtml(seg.ev, seg)}
-              </div>
-            `).join('')}
-          </div>
-        ` : '';
-
-        const tasksRowHtml = hasAnyTasks ? `
-          <div class="grid relative ${hasAnyAllDayEvents ? `border-t ${borderCol}` : ''}" style="grid-template-columns: ${stripGridCols};">
-            ${daysList.map(d => {
-              const dayTasks = (tasksByDay && tasksByDay[d]) ? tasksByDay[d] : [];
-              return `<div class="p-1.5 space-y-1 min-w-0">${dayTasks.map(t => getTaskChipHtml(t, dark)).join('')}</div>`;
-            }).join('')}
-          </div>
-        ` : '';
-
-        const tasksStripHtml = (hasAnyTasks || hasAnyAllDayEvents) ? `
-          <div class="flex border-b ${borderCol} ${dark ? 'bg-slate-900/35' : 'bg-indigo-50/40'}">
-            <div class="w-16 sm:w-20 shrink-0 py-2 pr-2 text-right text-[10px] font-bold uppercase tracking-wider ${mutedCol} border-r ${borderCol} flex items-start justify-end">${stripLabel}</div>
-            <div class="flex-1 relative min-w-0">
-              <div class="absolute inset-0 grid pointer-events-none" style="grid-template-columns: ${stripGridCols};">
-                ${daysList.map(() => `<div class="border-r last:border-r-0 ${borderCol}"></div>`).join('')}
-              </div>
-              ${spanningRowHtml}
-              ${tasksRowHtml}
-            </div>
-          </div>
-        ` : '';
 
         viewport.innerHTML = `
           <!-- Day Column Headers -->
@@ -2523,8 +2427,6 @@
             </div>
           </div>
 
-          ${tasksStripHtml}
-
           <!-- Hourly Grid + Absolute Positioned Class Blocks -->
           <div class="relative" style="height:${gridHeight}px;">
             ${hourRowsHtml}
@@ -2538,7 +2440,7 @@
         `;
       }
 
-      function renderMonthlyGridView(viewport, year, monthIndex, classes, dark, borderCol, textCol, mutedCol, calTasks = [], calEvents = []) {
+      function renderMonthlyGridView(viewport, year, monthIndex, classes, dark, borderCol, textCol, mutedCol, calEvents = []) {
         // Sunday-first calendar grid
         const monthDaysHeader = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
         const firstDayWeekday = new Date(year, monthIndex, 1).getDay(); // 0=Sun..6=Sat
@@ -2593,9 +2495,6 @@
             const dayClasses = classes
               .filter(cl => cl.days.includes(m.weekdayShort))
               .sort((a, b) => parseTimeToMinutes(a.startTime) - parseTimeToMinutes(b.startTime));
-            const dayTasks = calTasks
-              .filter(t => t.dueDate === m.dateStr)
-              .sort((a, b) => compareTasks(a, b, 'due'));
             const dayEvents = calEvents
               .filter(ev => ev.scheduleType !== 'range' && doesEventOccurOnDate(ev, m.dateStr, m.weekdayShort))
               .sort((a, b) => compareEventsForDay(a, b));
@@ -2607,7 +2506,6 @@
                     ${renderClassBlockInnerHtml(cls, true)}
                   </div>
                 `).join('')}
-                ${dayTasks.map(t => getTaskChipHtml(t, dark)).join('')}
                 ${dayEvents.map(ev => getEventChipHtml(ev, dark)).join('')}
               </div>
             `;
@@ -2745,7 +2643,7 @@
         const textCol = dark ? 'text-slate-100' : 'text-slate-800';
         const mutedCol = dark ? 'text-slate-400' : 'text-slate-500';
       
-        renderTimeGridView(viewport, activeDays, classes, bounds, dark, borderCol, textCol, mutedCol);
+        renderTimeGridView(viewport, activeDays, classes, bounds, borderCol, textCol, mutedCol, dark);
       }
 
       /* --------------------------------------------------------------------- */
@@ -2881,7 +2779,7 @@
           ctx.fillText(`${year?.name || ''} • ${term?.name || ''}`, 40, 150);
         } else {
           ctx.font = `800 30px ${fontFam}`;
-          const label = cfg.view === 'daily' ? `${DAY_FULL_NAMES[cfg.selectedDay]} Schedule` : 'Weekly Class Schedule';
+          const label = cfg.view === 'daily' ? `${DAY_FULL_NAMES[getWeekdayShortFromDate(getLocalDateStr())]} Schedule` : 'Weekly Class Schedule';
           ctx.fillText(`${label} — ${year?.name || ''} (${term?.name || ''})`, 45, 58);
         }
 
@@ -3002,7 +2900,7 @@
       async function exportCalendarPng(mode = 'current') {
         const term = getActiveTerm();
         const year = getActiveYear();
-        const classes = (term && state.calendarSettings.showClasses !== false) ? term.classes : [];
+        const classes = term ? term.classes : [];
         const cfg = state.calendarSettings;
         const f = cfg.visibleFields;
         const fontFam = getCanvasFontFamily();
@@ -3016,7 +2914,7 @@
 
         if (mode === 'portrait916' || cfg.view !== 'monthly') {
           const isPortrait = mode === 'portrait916';
-          const daysList = (!isPortrait && cfg.view === 'daily') ? [cfg.selectedDay] : getVisibleDays(classes);
+          const daysList = (!isPortrait && cfg.view === 'daily') ? [getWeekdayShortFromDate(getLocalDateStr())] : getVisibleDays(classes);
           await drawTimeGridCanvas(ctx, canvas, { classes, year, term, daysList, isPortrait, fontFam, dark, primaryText, secondaryText, gridStroke });
           const fname = isPortrait
             ? `Schedule_${year?.name || 'Term'}_${term?.name || ''}_9x16.png`
@@ -3034,7 +2932,7 @@
           canvas.height = H;
           await drawConfiguredBackground(ctx, W, H);
 
-          const cursor = cfg.monthCursor || new Date().toISOString().slice(0, 7);
+          const cursor = getLocalDateStr().slice(0, 7);
           const [yNum, mNum] = cursor.split('-').map(Number);
           const monthTitle = new Date(yNum, mNum - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 
@@ -3982,6 +3880,7 @@
              assessmentTemplates: Array.isArray(imported.assessmentTemplates) ? imported.assessmentTemplates : getDefaultAssessmentTemplates(),
              honorRules: Array.isArray(imported.honorRules) ? imported.honorRules : getDefaultHonorRules(),
              tasks: normalizeTasks(imported.tasks),
+             eventStatVisibility: normalizeEventStatVisibility(imported.eventStatVisibility),
              eventCategories,
              events: normalizeEvents(imported.events, eventCategories),
              calendarSettings: {
@@ -4065,12 +3964,6 @@
 
         document.getElementById('showWeekendsToggle').addEventListener('change', e => {
           state.calendarSettings.showWeekends = e.target.checked;
-          saveState();
-          renderScheduleTab();
-        });
-
-        document.getElementById('showClassesOnCalToggle').addEventListener('change', e => {
-          state.calendarSettings.showClasses = e.target.checked;
           saveState();
           renderScheduleTab();
         });
@@ -4164,103 +4057,18 @@
         });
 
         // PNG Exports
-        document.getElementById('exportCurrentPngBtn').addEventListener('click', () => exportCalendarPng('current'));
-        document.getElementById('exportPortraitPngBtn').addEventListener('click', () => exportCalendarPng('portrait916'));
-
-        // Calendar Delegated Clicks (Day tabs, Prev/Next month, Edit class blocks)
-        // Date picker change inside Calendar Sub-header (Daily & Weekly views)
-        document.getElementById('tab-schedule').addEventListener('change', e => {
-          if (e.target.id === 'calDateJumpInput' && /^\d{4}-\d{2}-\d{2}$/.test(e.target.value)) {
-            state.calendarSettings.dateCursor = e.target.value;
-            state.calendarSettings.selectedDay = getWeekdayShortFromDate(e.target.value);
-            state.calendarSettings.monthCursor = e.target.value.slice(0, 7);
-            saveState();
-            renderScheduleTab();
-          }
+        const calendarExportDropdown = document.getElementById('calendarExportDropdown');
+        document.getElementById('exportCurrentPngBtn').addEventListener('click', () => {
+          calendarExportDropdown.open = false;
+          exportCalendarPng('current');
+        });
+        document.getElementById('exportPortraitPngBtn').addEventListener('click', () => {
+          calendarExportDropdown.open = false;
+          exportCalendarPng('portrait916');
         });
 
-        // Calendar Delegated Clicks (Day tabs, Prev/Next Day/Week/Month, Today, Edit class blocks)
+        // Calendar Delegated Clicks (Edit class blocks)
         document.getElementById('tab-schedule').addEventListener('click', e => {
-          const dayBtn = e.target.closest('[data-select-day]');
-          if (dayBtn) {
-            state.calendarSettings.selectedDay = dayBtn.dataset.selectDay;
-            if (dayBtn.dataset.selectDate) {
-              state.calendarSettings.dateCursor = dayBtn.dataset.selectDate;
-              state.calendarSettings.monthCursor = dayBtn.dataset.selectDate.slice(0, 7);
-            }
-            saveState();
-            renderScheduleTab();
-            return;
-          }
-          if (e.target.closest('#prevDayBtn') || e.target.closest('#nextDayBtn')) {
-            const delta = e.target.closest('#prevDayBtn') ? -1 : 1;
-            const cur = /^\d{4}-\d{2}-\d{2}$/.test(state.calendarSettings.dateCursor || '') ? state.calendarSettings.dateCursor : getLocalDateStr();
-            const next = addDaysToDateStr(cur, delta);
-            state.calendarSettings.dateCursor = next;
-            state.calendarSettings.selectedDay = getWeekdayShortFromDate(next);
-            state.calendarSettings.monthCursor = next.slice(0, 7);
-            saveState();
-            renderScheduleTab();
-            return;
-          }
-          if (e.target.closest('#prevWeekBtn') || e.target.closest('#nextWeekBtn')) {
-            const delta = e.target.closest('#prevWeekBtn') ? -7 : 7;
-            const cur = /^\d{4}-\d{2}-\d{2}$/.test(state.calendarSettings.dateCursor || '') ? state.calendarSettings.dateCursor : getLocalDateStr();
-            const next = addDaysToDateStr(cur, delta);
-            state.calendarSettings.dateCursor = next;
-            state.calendarSettings.selectedDay = getWeekdayShortFromDate(next);
-            state.calendarSettings.monthCursor = next.slice(0, 7);
-            saveState();
-            renderScheduleTab();
-            return;
-          }
-          if (e.target.closest('#calTodayBtn')) {
-            const today = getLocalDateStr();
-            state.calendarSettings.dateCursor = today;
-            state.calendarSettings.selectedDay = getWeekdayShortFromDate(today);
-            state.calendarSettings.monthCursor = today.slice(0, 7);
-            saveState();
-            renderScheduleTab();
-            return;
-          }
-          if (e.target.closest('#prevMonthBtn')) {
-            const [y, m] = (state.calendarSettings.monthCursor || getLocalDateStr().slice(0, 7)).split('-').map(Number);
-            const d = new Date(y, m - 2, 1);
-            state.calendarSettings.monthCursor = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-            saveState();
-            renderScheduleTab();
-            return;
-          }
-          if (e.target.closest('#nextMonthBtn')) {
-            const [y, m] = (state.calendarSettings.monthCursor || getLocalDateStr().slice(0, 7)).split('-').map(Number);
-            const d = new Date(y, m, 1);
-            state.calendarSettings.monthCursor = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
-            saveState();
-            renderScheduleTab();
-            return;
-          }
-          const toggleTaskBtn = e.target.closest('[data-toggle-task]');
-          if (toggleTaskBtn) {
-            e.stopPropagation();
-            const task = (state.tasks || []).find(t => t.id === toggleTaskBtn.dataset.toggleTask);
-            if (task) {
-              task.completed = !task.completed;
-              saveState();
-              renderScheduleTab();
-              showToast(task.completed ? `Marked "${task.title}" completed!` : `Reopened "${task.title}"`, task.completed ? 'success' : 'info');
-            }
-            return;
-          }
-          const eventTarget = e.target.closest('[data-edit-event]');
-          if (eventTarget) {
-            openEventModal(eventTarget.dataset.editEvent);
-            return;
-          }
-          const taskTarget = e.target.closest('[data-edit-task]');
-          if (taskTarget) {
-            openTaskModal(taskTarget.dataset.editTask);
-            return;
-          }
           const editTarget = e.target.closest('[data-edit-class]');
           if (editTarget) {
             openClassModal(editTarget.dataset.editClass);
@@ -5187,46 +4995,86 @@
         badge.classList.toggle('hidden', count === 0);
       }
 
-      function getCalendarTasksForActiveTerm() {
-        if (state.calendarSettings.showTasks === false) return [];
-        return (state.tasks || []).filter(t => t.dueDate && doesTaskMatchActiveTerm(t));
-      }
+      function getTaskGroupsForDisplay(tasks, groupBy) {
+        const groups = new Map();
+        const today = getLocalDateStr();
+        const tomorrow = addDaysToDateStr(today, 1);
 
-      function buildTasksByDayMap(calTasks, weekDates) {
-        const map = {};
-        DAYS_ORDER.forEach(d => {
-          map[d] = calTasks
-            .filter(t => t.dueDate === weekDates[d])
-            .sort((a, b) => compareTasks(a, b, 'due'));
+        tasks.forEach(task => {
+          let key;
+          let label;
+          let sortValue;
+
+          if (groupBy === 'class') {
+            const linked = findClassById(task.classId);
+            key = task.classId || '__unlinked__';
+            label = linked
+              ? `${linked.cls.code} — ${linked.cls.name}${linked.term?.name ? ` · ${linked.term.name}` : ''}`
+              : (task.classId ? 'Unavailable class' : 'No linked class');
+            sortValue = key === '__unlinked__' ? '\uffff' : label.toLowerCase();
+          } else if (groupBy === 'dueDate') {
+            key = task.dueDate || 'no-due-date';
+            label = !task.dueDate
+              ? 'No due date'
+              : task.dueDate === today
+                ? `Today · ${formatShortMonthDay(task.dueDate)}`
+                : task.dueDate === tomorrow
+                  ? `Tomorrow · ${formatShortMonthDay(task.dueDate)}`
+                  : formatShortMonthDay(task.dueDate);
+            sortValue = task.dueDate || '9999-12-31';
+          } else {
+            const priority = task.priority || 'medium';
+            key = priority;
+            label = `${priority[0].toUpperCase()}${priority.slice(1)} Priority`;
+            sortValue = PRIORITY_RANK[priority] ?? 1;
+          }
+
+          if (!groups.has(key)) groups.set(key, { key, label, sortValue, tasks: [] });
+          groups.get(key).tasks.push(task);
         });
-        return map;
+
+        return [...groups.values()].sort((a, b) =>
+          typeof a.sortValue === 'number'
+            ? a.sortValue - b.sortValue
+            : a.sortValue.localeCompare(b.sortValue)
+        );
       }
 
-      function getTaskChipHtml(task, dark = false) {
+      function renderTaskCardHtml(task) {
+        const dueInfo = getTaskDueBadge(task);
         const color = getTaskAccentColor(task);
-        const surface = dark
-          ? 'bg-slate-800/90 text-slate-100 border-slate-600/80 hover:bg-slate-700'
-          : 'bg-white/95 text-slate-800 border-slate-200/90 hover:bg-indigo-50/70';
-        const timeTag = task.dueTime ? `<span class="font-mono text-[9px] opacity-75 shrink-0">${escapeHtml(formatCompactTime(task.dueTime))}</span>` : '';
-        const checkTextColor = getHexLuminance(color) > 186 ? '#0f172a' : '#ffffff';
-        const boxStyle = task.completed
-          ? `background-color:${escapeHtml(color)}; border-color:${escapeHtml(color)}; color:${checkTextColor};`
-          : `border-color:${escapeHtml(color)};`;
+        const linked = findClassById(task.classId);
+        const prioBadge = PRIORITY_BADGE[task.priority] || PRIORITY_BADGE.medium;
+        const scopeYr = state.years.find(y => y.id === task.yearId);
+        const scopeTm = scopeYr?.terms?.find(tm => tm.id === task.termId);
+        const scopeLabel = task.scope === 'general'
+          ? 'General'
+          : (scopeTm ? `${scopeTm.name}` : 'Term');
+
         return `
-          <div data-edit-task="${escapeHtml(task.id)}"
-               title="${escapeHtml(task.title)}${task.dueTime ? ' — ' + formatTime12h(task.dueTime) : ''}"
-               style="border-left: 3px solid ${escapeHtml(color)};"
-               class="flex items-center gap-1 px-1.5 py-0.5 rounded-md border text-[10px] leading-tight cursor-pointer transition shadow-2xs ${surface} ${task.completed ? 'opacity-60' : ''}">
-            <button type="button"
-                    data-toggle-task="${escapeHtml(task.id)}"
-                    role="checkbox"
-                    aria-checked="${task.completed ? 'true' : 'false'}"
-                    aria-label="Mark ${escapeHtml(task.title)} as ${task.completed ? 'incomplete' : 'completed'}"
-                    title="${task.completed ? 'Mark as incomplete' : 'Mark as completed'}"
-                    style="${boxStyle}"
-                    class="w-3.5 h-3.5 rounded border-[1.5px] flex items-center justify-center shrink-0 text-[9px] font-bold leading-none cursor-pointer hover:scale-110 transition ${task.completed ? '' : (dark ? 'bg-slate-900' : 'bg-white')}">${task.completed ? '✓' : ''}</button>
-            <span class="font-semibold truncate flex-1 ${task.completed ? 'line-through' : ''}">${escapeHtml(task.title)}</span>
-            ${timeTag}
+          <div style="border-left: 4px solid ${escapeHtml(color)};" class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-2xs flex items-start gap-3 transition ${task.completed ? 'opacity-65 bg-slate-50/70' : 'hover:border-indigo-200'}">
+            <input type="checkbox" data-toggle-task="${escapeHtml(task.id)}" ${task.completed ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" />
+            <div class="flex-1 min-w-0 space-y-1.5">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <button type="button" data-edit-task="${escapeHtml(task.id)}" class="text-left text-sm font-bold text-slate-900 hover:text-indigo-700 cursor-pointer break-words ${task.completed ? 'line-through text-slate-500' : ''}">${escapeHtml(task.title)}</button>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button type="button" data-edit-task="${escapeHtml(task.id)}" class="text-[11px] font-semibold text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 px-2 py-1 rounded-lg transition cursor-pointer">Edit</button>
+                  <button type="button" data-delete-task="${escapeHtml(task.id)}" class="text-[11px] font-semibold text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg transition cursor-pointer">Delete</button>
+                </div>
+              </div>
+              ${task.notes ? `<p class="text-xs text-slate-500 line-clamp-2 whitespace-pre-line">${escapeHtml(task.notes)}</p>` : ''}
+              <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
+                <span class="font-semibold px-2 py-0.5 rounded-lg border font-mono ${dueInfo.cls}">${escapeHtml(dueInfo.label)}</span>
+                <span class="font-bold px-2 py-0.5 rounded-lg border capitalize ${prioBadge}">${escapeHtml(task.priority)}</span>
+                ${linked ? `
+                  <span class="inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
+                    <span class="w-2 h-2 rounded-full" style="background:${escapeHtml(linked.cls.color)}"></span>
+                    <span>${escapeHtml(linked.cls.code)}</span>
+                  </span>
+                ` : ''}
+                <span class="font-medium px-2 py-0.5 rounded-lg bg-slate-50 text-slate-500 border border-slate-200/80">${escapeHtml(scopeLabel)}</span>
+              </div>
+            </div>
           </div>
         `;
       }
@@ -5240,6 +5088,7 @@
         const prevClassFilter = classSelect.value || 'all';
         const searchTerm = (document.getElementById('taskSearchInput').value || '').trim().toLowerCase();
         const sortMode = document.getElementById('taskSortSelect').value || 'due';
+        const groupMode = document.getElementById('taskGroupSelect').value || 'none';
 
         // Populate class filter options for current term while preserving selection
         const activeClasses = getActiveTerm()?.classes || [];
@@ -5304,44 +5153,19 @@
           return;
         }
 
-        container.innerHTML = visibleTasks.map(task => {
-          const dueInfo = getTaskDueBadge(task);
-          const color = getTaskAccentColor(task);
-          const linked = findClassById(task.classId);
-          const prioBadge = PRIORITY_BADGE[task.priority] || PRIORITY_BADGE.medium;
-          const scopeYr = state.years.find(y => y.id === task.yearId);
-          const scopeTm = scopeYr?.terms?.find(tm => tm.id === task.termId);
-          const scopeLabel = task.scope === 'general'
-            ? 'General'
-            : (scopeTm ? `${scopeTm.name}` : 'Term');
-
-          return `
-            <div style="border-left: 4px solid ${escapeHtml(color)};" class="bg-white rounded-2xl border border-slate-200 p-3.5 sm:p-4 shadow-2xs flex items-start gap-3 transition ${task.completed ? 'opacity-65 bg-slate-50/70' : 'hover:border-indigo-200'}">
-              <input type="checkbox" data-toggle-task="${escapeHtml(task.id)}" ${task.completed ? 'checked' : ''} class="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" />
-              <div class="flex-1 min-w-0 space-y-1.5">
-                <div class="flex flex-wrap items-start justify-between gap-2">
-                  <button type="button" data-edit-task="${escapeHtml(task.id)}" class="text-left text-sm font-bold text-slate-900 hover:text-indigo-700 cursor-pointer break-words ${task.completed ? 'line-through text-slate-500' : ''}">${escapeHtml(task.title)}</button>
-                  <div class="flex items-center gap-1 shrink-0">
-                    <button type="button" data-edit-task="${escapeHtml(task.id)}" class="text-[11px] font-semibold text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 px-2 py-1 rounded-lg transition cursor-pointer">Edit</button>
-                    <button type="button" data-delete-task="${escapeHtml(task.id)}" class="text-[11px] font-semibold text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg transition cursor-pointer">Delete</button>
-                  </div>
-                </div>
-                ${task.notes ? `<p class="text-xs text-slate-500 line-clamp-2 whitespace-pre-line">${escapeHtml(task.notes)}</p>` : ''}
-                <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
-                  <span class="font-semibold px-2 py-0.5 rounded-lg border font-mono ${dueInfo.cls}">${escapeHtml(dueInfo.label)}</span>
-                  <span class="font-bold px-2 py-0.5 rounded-lg border capitalize ${prioBadge}">${escapeHtml(task.priority)}</span>
-                  ${linked ? `
-                    <span class="inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
-                      <span class="w-2 h-2 rounded-full" style="background:${escapeHtml(linked.cls.color)}"></span>
-                      <span>${escapeHtml(linked.cls.code)}</span>
-                    </span>
-                  ` : ''}
-                  <span class="font-medium px-2 py-0.5 rounded-lg bg-slate-50 text-slate-500 border border-slate-200/80">${escapeHtml(scopeLabel)}</span>
-                </div>
+        if (groupMode === 'none') {
+          container.innerHTML = visibleTasks.map(renderTaskCardHtml).join('');
+        } else {
+          container.innerHTML = getTaskGroupsForDisplay(visibleTasks, groupMode).map(group => `
+            <section class="space-y-2.5">
+              <div class="flex items-center justify-between px-1 pt-1">
+                <h3 class="text-xs font-bold uppercase tracking-wide text-slate-600">${escapeHtml(group.label)}</h3>
+                <span class="text-[10px] font-semibold text-slate-400">${group.tasks.length}</span>
               </div>
-            </div>
-          `;
-        }).join('');
+              ${group.tasks.map(renderTaskCardHtml).join('')}
+            </section>
+          `).join('');
+        }
 
         updateTasksNavBadge();
       }
@@ -5468,12 +5292,6 @@
       }
 
       function bindTaskEvents() {
-        document.getElementById('showTasksOnCalToggle').addEventListener('change', e => {
-          state.calendarSettings.showTasks = e.target.checked;
-          saveState();
-          renderScheduleTab();
-        });
-
         document.getElementById('openAddTaskBtn').addEventListener('click', () => openTaskModal(null));
 
         document.getElementById('clearCompletedTasksBtn').addEventListener('click', () => {
@@ -5493,7 +5311,7 @@
           showToast(`Cleared ${count} completed task(s).`, 'info');
         });
 
-        ['taskFilterStatus', 'taskFilterScope', 'taskFilterPriority', 'taskFilterClass', 'taskSortSelect'].forEach(id => {
+        ['taskFilterStatus', 'taskFilterScope', 'taskFilterPriority', 'taskFilterClass', 'taskSortSelect', 'taskGroupSelect'].forEach(id => {
           document.getElementById(id).addEventListener('change', renderTasksTab);
         });
         document.getElementById('taskSearchInput').addEventListener('input', renderTasksTab);
@@ -5635,12 +5453,12 @@
       /* --------------------------------------------------------------------- */
       function getDefaultEventCategories() {
         return [
-          { id: 'quiz',  label: 'Quiz',          emoji: '📝', color: '#e11d48' },
-          { id: 'exam',  label: 'Exam',          emoji: '🎓', color: '#9333ea' },
-          { id: 'break', label: 'Break',         emoji: '☕', color: '#0d9488' },
-          { id: 'org',   label: 'Org Meeting',   emoji: '👥', color: '#d97706' },
-          { id: 'study', label: 'Study Session', emoji: '📖', color: '#0284c7' },
-          { id: 'other', label: 'Other',         emoji: '📌', color: '#4f46e5' }
+          { id: 'quiz',  label: 'Quiz',          emoji: '📝', color: '#e11d48', showCounter: false },
+          { id: 'exam',  label: 'Exam',          emoji: '🎓', color: '#9333ea', showCounter: false },
+          { id: 'break', label: 'Break',         emoji: '☕', color: '#0d9488', showCounter: false },
+          { id: 'org',   label: 'Org Meeting',   emoji: '👥', color: '#d97706', showCounter: false },
+          { id: 'study', label: 'Study Session', emoji: '📖', color: '#0284c7', showCounter: false },
+          { id: 'other', label: 'Other',         emoji: '📌', color: '#4f46e5', showCounter: false }
         ];
       }
 
@@ -5653,7 +5471,8 @@
             id: String(c.id || uid('ecat')).trim(),
             label: String(c.label).trim(),
             emoji: String(c.emoji || '📌').trim() || '📌',
-            color: /^#[0-9a-fA-F]{6}$/.test(String(c.color || '').trim()) ? String(c.color).trim() : '#4f46e5'
+            color: /^#[0-9a-fA-F]{6}$/.test(String(c.color || '').trim()) ? String(c.color).trim() : '#4f46e5',
+            showCounter: c.showCounter === true
           }))
           .filter(c => {
             if (seen.has(c.id)) return false;
@@ -5764,16 +5583,6 @@
         return Math.round((Date.UTC(y2, m2 - 1, d2) - Date.UTC(y1, m1 - 1, d1)) / 86400000) + 1;
       }
 
-      function getCalendarEventsForActiveTerm() {
-        if (state.calendarSettings.showEvents === false) return [];
-        return (state.events || []).filter(ev =>
-          doesEventMatchActiveTerm(ev) &&
-          ((ev.scheduleType === 'weekly' && ev.days.length > 0) ||
-           (ev.scheduleType === 'once' && ev.date) ||
-           (ev.scheduleType === 'range' && ev.date && ev.endDate))
-        );
-      }
-
       function compareEventsForDay(a, b) {
         const aAll = Boolean(a.allDay || !a.startTime);
         const bAll = Boolean(b.allDay || !b.startTime);
@@ -5782,17 +5591,6 @@
           return parseTimeToMinutes(a.startTime) - parseTimeToMinutes(b.startTime);
         }
         return String(a.title || '').localeCompare(String(b.title || ''));
-      }
-
-      function buildEventsByDayMap(calEvents, weekDates) {
-        const map = {};
-        DAYS_ORDER.forEach(dayName => {
-          const dateStr = weekDates[dayName];
-          map[dayName] = calEvents
-            .filter(ev => doesEventOccurOnDate(ev, dateStr, dayName))
-            .sort(compareEventsForDay);
-        });
-        return map;
       }
 
       function getEventSpanCols(ev, visDates) {
@@ -6012,8 +5810,30 @@
         const weekDates = getCurrentWeekDates();
         document.getElementById('eventStatTotal').textContent = String(scopedEvents.length);
         document.getElementById('eventStatWeek').textContent = String(scopedEvents.filter(ev => isEventThisWeek(ev, weekDates)).length);
-        document.getElementById('eventStatAssess').textContent = String(scopedEvents.filter(ev => ev.category === 'quiz' || ev.category === 'exam').length);
         document.getElementById('eventStatWeekly').textContent = String(scopedEvents.filter(ev => ev.scheduleType === 'weekly').length);
+        state.eventStatVisibility = normalizeEventStatVisibility(state.eventStatVisibility);
+        [
+          ['total', 'eventStatTotal'],
+          ['thisWeek', 'eventStatWeek'],
+          ['weeklyRepeating', 'eventStatWeekly']
+        ].forEach(([key, statId]) => {
+          const visible = state.eventStatVisibility[key];
+          const stat = document.getElementById(statId);
+          stat.parentElement.classList.toggle('hidden', !visible);
+          document.querySelector(`[data-event-stat-toggle="${key}"]`).checked = visible;
+        });
+        document.getElementById('eventCategoryStatsContainer').innerHTML = getEventCategories()
+          .filter(cat => cat.showCounter)
+          .map(cat => {
+            const count = scopedEvents.filter(ev => ev.category === cat.id).length;
+            return `
+              <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
+                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${escapeHtml(cat.emoji)} ${escapeHtml(cat.label)}</p>
+                <p class="text-2xl font-extrabold mt-0.5" style="color:${escapeHtml(cat.color)}">${count}</p>
+              </div>
+            `;
+          })
+          .join('');
 
         const visibleEvents = scopedEvents
           .filter(ev => {
@@ -6028,6 +5848,23 @@
             return true;
           })
           .sort((a, b) => compareEvents(a, b, sortMode));
+
+        const monthInput = document.getElementById('eventsCalendarMonthInput');
+        const monthCursor = /^\d{4}-\d{2}$/.test(monthInput.value) ? monthInput.value : getLocalDateStr().slice(0, 7);
+        monthInput.value = monthCursor;
+        const [calendarYear, calendarMonth] = monthCursor.split('-').map(Number);
+        const { dark, borderCol, textCol, mutedCol } = getSurfaceTheme();
+        renderMonthlyGridView(
+          document.getElementById('eventsCalendarViewport'),
+          calendarYear,
+          calendarMonth - 1,
+          [],
+          dark,
+          borderCol,
+          textCol,
+          mutedCol,
+          visibleEvents
+        );
 
         const container = document.getElementById('eventsListContainer');
         if (visibleEvents.length === 0) {
@@ -6260,13 +6097,41 @@
       }
 
       function bindEventListeners() {
-        document.getElementById('showEventsOnCalToggle').addEventListener('change', e => {
-          state.calendarSettings.showEvents = e.target.checked;
+        document.getElementById('openAddEventBtn').addEventListener('click', () => openEventModal(null));
+
+        const statsSettingsButton = document.getElementById('toggleEventStatsSettingsBtn');
+        const statsSettingsPanel = document.getElementById('eventStatsSettingsPanel');
+        statsSettingsButton.addEventListener('click', () => {
+          const isExpanded = statsSettingsPanel.classList.toggle('hidden') === false;
+          statsSettingsButton.setAttribute('aria-expanded', String(isExpanded));
+        });
+        statsSettingsPanel.addEventListener('change', e => {
+          const statKey = e.target.dataset.eventStatToggle;
+          if (!['total', 'thisWeek', 'weeklyRepeating'].includes(statKey)) return;
+          state.eventStatVisibility = normalizeEventStatVisibility(state.eventStatVisibility);
+          state.eventStatVisibility[statKey] = e.target.checked;
           saveState();
-          renderScheduleTab();
+          renderEventsTab();
         });
 
-        document.getElementById('openAddEventBtn').addEventListener('click', () => openEventModal(null));
+        const eventsMonthInput = document.getElementById('eventsCalendarMonthInput');
+        const shiftEventsCalendarMonth = offset => {
+          const [year, month] = (eventsMonthInput.value || getLocalDateStr().slice(0, 7)).split('-').map(Number);
+          const nextMonth = new Date(year, month - 1 + offset, 1);
+          eventsMonthInput.value = `${nextMonth.getFullYear()}-${String(nextMonth.getMonth() + 1).padStart(2, '0')}`;
+          renderEventsTab();
+        };
+        document.getElementById('eventsCalendarPrevMonthBtn').addEventListener('click', () => shiftEventsCalendarMonth(-1));
+        document.getElementById('eventsCalendarNextMonthBtn').addEventListener('click', () => shiftEventsCalendarMonth(1));
+        document.getElementById('eventsCalendarTodayBtn').addEventListener('click', () => {
+          eventsMonthInput.value = getLocalDateStr().slice(0, 7);
+          renderEventsTab();
+        });
+        eventsMonthInput.addEventListener('change', renderEventsTab);
+        document.getElementById('eventsCalendarViewport').addEventListener('click', e => {
+          const eventTarget = e.target.closest('[data-edit-event]');
+          if (eventTarget) openEventModal(eventTarget.dataset.editEvent);
+        });
 
         function renderEventCategoriesModal() {
           const listEl = document.getElementById('eventCategoriesList');
@@ -6279,6 +6144,10 @@
                 <input type="text" maxlength="12" value="${escapeHtml(cat.emoji)}" data-edit-event-cat-emoji="${escapeHtml(cat.id)}" title="Emoji icon" class="w-11 text-center bg-white border border-slate-300 rounded-lg px-1 py-1.5 text-sm shrink-0" />
                 <input type="text" value="${escapeHtml(cat.label)}" data-edit-event-cat-label="${escapeHtml(cat.id)}" title="Category name" class="flex-1 min-w-[120px] bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900" />
                 <input type="color" value="${escapeHtml(cat.color)}" data-edit-event-cat-color="${escapeHtml(cat.id)}" title="Category color" class="w-8 h-8 rounded-lg border border-slate-300 bg-white cursor-pointer p-0.5 shrink-0" />
+                <label class="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-600 whitespace-nowrap cursor-pointer" title="Show a counter for ${escapeHtml(cat.label)}">
+                  <input type="checkbox" data-event-cat-counter="${escapeHtml(cat.id)}" aria-label="Show ${escapeHtml(cat.label)} counter" ${cat.showCounter ? 'checked' : ''} class="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+                  <span>Counter</span>
+                </label>
                 <span class="text-[11px] font-semibold text-slate-500 whitespace-nowrap shrink-0">${count} event${count === 1 ? '' : 's'}</span>
                 ${cats.length > 1
                   ? `<button type="button" data-delete-event-cat="${escapeHtml(cat.id)}" class="text-xs font-bold text-rose-600 hover:bg-rose-100 px-2.5 py-1.5 rounded-lg cursor-pointer shrink-0">Delete</button>`
@@ -6304,7 +6173,7 @@
           const emoji = emojiEl.value.trim() || '📌';
           const color = /^#[0-9a-fA-F]{6}$/.test(colorEl.value) ? colorEl.value : '#4f46e5';
 
-          getEventCategories().push({ id: uid('ecat'), label, emoji, color });
+          getEventCategories().push({ id: uid('ecat'), label, emoji, color, showCounter: false });
           emojiEl.value = '';
           labelEl.value = '';
           colorEl.value = '#4f46e5';
@@ -6316,6 +6185,16 @@
 
         document.getElementById('eventCategoriesList').addEventListener('change', e => {
           const cats = getEventCategories();
+          const counterId = e.target.dataset.eventCatCounter;
+          if (counterId) {
+            const cat = cats.find(c => c.id === counterId);
+            if (cat) {
+              cat.showCounter = e.target.checked;
+              saveState();
+              renderEventsTab();
+            }
+            return;
+          }
           const emojiId = e.target.dataset.editEventCatEmoji;
           if (emojiId) {
             const cat = cats.find(c => c.id === emojiId);
@@ -6486,10 +6365,28 @@
           }
         });
 
-        document.getElementById('eventForm').addEventListener('submit', e => {
+        const eventForm = document.getElementById('eventForm');
+        const eventFormError = document.getElementById('eventFormError');
+        eventForm.addEventListener('input', () => {
+          eventFormError.textContent = '';
+          eventFormError.classList.add('hidden');
+        });
+
+        eventForm.addEventListener('submit', e => {
           e.preventDefault();
+          eventFormError.textContent = '';
+          eventFormError.classList.add('hidden');
+          const showEventFormError = (message, inputId) => {
+            eventFormError.textContent = message;
+            eventFormError.classList.remove('hidden');
+            if (inputId) document.getElementById(inputId).focus();
+          };
+
           const title = document.getElementById('eventTitleInput').value.trim();
-          if (!title) return;
+          if (!title) {
+            showEventFormError('Please enter an event title.', 'eventTitleInput');
+            return;
+          }
 
           const rawType = document.getElementById('eventScheduleTypeInput').value;
           let scheduleType = ['once', 'range', 'weekly'].includes(rawType) ? rawType : 'once';
@@ -6503,16 +6400,16 @@
           const endTime = allDay ? '' : document.getElementById('eventEndTimeInput').value;
 
           if (scheduleType === 'once' && !date) {
-            showToast('Please pick a date for this event.', 'error');
+            showEventFormError('Please pick a date for this event.', 'eventDateInput');
             return;
           }
           if (scheduleType === 'range') {
             if (!date || !endDate) {
-              showToast('Please pick both a start date and an end date.', 'error');
+              showEventFormError('Please pick both a start date and an end date.', !date ? 'eventDateInput' : 'eventEndDateInput');
               return;
             }
             if (endDate < date) {
-              showToast('End date cannot be earlier than start date.', 'error');
+              showEventFormError('End date cannot be earlier than start date.', 'eventEndDateInput');
               return;
             }
             if (endDate === date) {
@@ -6521,16 +6418,16 @@
             }
           }
           if (scheduleType === 'weekly' && days.length === 0) {
-            showToast('Please select at least one day of the week.', 'error');
+            showEventFormError('Please select at least one day of the week.');
             return;
           }
           if (!allDay) {
             if (!startTime || !endTime) {
-              showToast('Please pick both a start time and an end time.', 'error');
+              showEventFormError('Please pick both a start time and an end time.', !startTime ? 'eventStartTimeInput' : 'eventEndTimeInput');
               return;
             }
             if (parseTimeToMinutes(endTime, true) <= parseTimeToMinutes(startTime)) {
-              showToast('End time must be later than start time.', 'error');
+              showEventFormError('End time must be later than start time.', 'eventEndTimeInput');
               return;
             }
           }
