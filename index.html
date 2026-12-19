@@ -5511,7 +5511,10 @@
               <button type="button" data-delete-template="${escapeHtml(tpl.id)}" class="text-xs font-bold text-rose-600 hover:bg-rose-100 px-2.5 py-1 rounded-lg cursor-pointer">Delete</button>
             </div>
             <div class="flex flex-wrap gap-1.5 text-[11px] text-slate-600">
-              ${GPA_TIERS.map(t => `<span class="px-2 py-0.5 rounded bg-white border border-slate-200"><strong>${t.toFixed(1)}</strong>: &ge;${tpl.cutoffs[t.toFixed(1)]}%</span>`).join('')}
+              ${GPA_TIERS.map(t => {
+                const tier = t.toFixed(1);
+                return `<label class="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-white border border-slate-200"><strong>${tier}</strong>: &ge;<input type="number" min="0" max="100" step="0.01" value="${tpl.cutoffs[tier]}" data-template-cutoff="${escapeHtml(tpl.id)}" data-template-tier="${tier}" aria-label="${tier} cutoff percentage" class="w-14 bg-transparent text-[11px] font-medium text-slate-700 focus:outline-none focus:ring-1 focus:ring-indigo-400 rounded" />%</label>`;
+              }).join('')}
             </div>
           </div>
         `).join('');
@@ -6433,6 +6436,31 @@
               saveState();
               showToast('Template renamed.', 'success');
             }
+          } else if (e.target.dataset.templateCutoff) {
+            const tpl = state.templates.find(t => t.id === e.target.dataset.templateCutoff);
+            const tier = e.target.dataset.templateTier;
+            const rawValue = e.target.value.trim();
+            const value = Number(rawValue);
+            if (!tpl || !GPA_TIERS.some(t => t.toFixed(1) === tier)) return;
+            if (!rawValue || !Number.isFinite(value) || value < 0 || value > 100) {
+              showToast('Cutoff must be a number from 0 to 100%.', 'error');
+              renderTemplatesManagerModal();
+              return;
+            }
+
+            const scaleData = {
+              passingGrade: tpl.passingGrade,
+              cutoffs: { ...tpl.cutoffs, [tier]: value }
+            };
+            const normalizedScale = validateAndNormalizeScale(scaleData);
+            if (!normalizedScale) {
+              renderTemplatesManagerModal();
+              return;
+            }
+            tpl.cutoffs = normalizedScale.cutoffs;
+            tpl.passingGrade = normalizedScale.passingGrade;
+            saveState();
+            renderTemplatesManagerModal();
           }
         });
 
