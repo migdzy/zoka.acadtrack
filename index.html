@@ -50,33 +50,25 @@
     .floating-card-title {
       position: absolute;
       top: 0;
-      left: 1.25rem;
-      transform: translateY(-64%);
-      z-index: 10;
-      margin: 0;
+      left: 1rem;
+      height: 0;
+      font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
       font-size: clamp(1.65rem, 3.2vw, 2.4rem);
       font-weight: 500;
-      letter-spacing: 0.005em;
       line-height: 1;
-      text-transform: uppercase;
-      white-space: nowrap;
+      z-index: 10;
       pointer-events: none;
-      color: #0f172a;
-    }
-    .floating-card-title::before {
-      content: attr(data-text);
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      color: #ffffff;
-      -webkit-text-stroke: 6px #ffffff;
-      -webkit-text-fill-color: #ffffff;
+      user-select: none;
+      color: #09090b;
     }
     .dark .floating-card-title { color: #f8fafc; }
-    .dark .floating-card-title::before {
-      color: #0f172a;
-      -webkit-text-stroke: 6px #0f172a;
-      -webkit-text-fill-color: #0f172a;
+    @media (min-width: 640px) {
+      .floating-card-title { left: 1.25rem; }
+    }
+    .floating-card-title-canvas {
+      position: relative;
+      display: block;
+      overflow: visible;
     }
     .floating-card-date {
       position: absolute;
@@ -116,7 +108,7 @@
       -webkit-text-fill-color: #0f172a;
     }
     @media (max-width: 639px) {
-      .floating-card-title { font-size: clamp(1.1rem, 4.8vw, 1.55rem); }
+      .floating-card-title { font-size: clamp(0.95rem, 4.3vw, 1.55rem); }
       .floating-card-date { font-size: clamp(0.66rem, 2.8vw, 0.85rem); }
     }
     @media (min-width: 1280px) and (max-width: 1680px) {
@@ -284,7 +276,7 @@
           <label for="globalTermSelect" class="text-xs font-semibold text-slate-500 pl-1 hidden sm:inline">Term:</label>
           <select id="globalTermSelect" class="bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-auto"></select>
         </div>
-        <button id="manageTermsBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0" title="Manage Academic Years & Terms">
+        <button id="manageTermsBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0" title="Manage Academic Years & Terms">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span>Manage</span>
         </button>
@@ -423,8 +415,8 @@
 
     <section id="tab-today" class="tab-panel hidden space-y-4">
       <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-        <div class="relative overflow-visible mt-7 sm:mt-8 lg:col-span-12 min-w-0 p-4 sm:p-5 pt-7 sm:pt-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-xs">
-          <h2 id="todayCurrentClassTitle" class="floating-card-title" data-text="HAPPENING NOW">HAPPENING NOW</h2>
+        <div class="relative overflow-visible mt-7 sm:mt-8 lg:col-span-12 min-w-0 p-4 sm:p-5 pt-7 sm:pt-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 shadow-xs">
+          <span id="todayCurrentClassTitle" class="floating-card-title" data-text="HAPPENING NOW" role="heading" aria-level="2" aria-label="HAPPENING NOW"><canvas class="floating-card-title-canvas" aria-hidden="true"></canvas></span>
           <span id="todayCurrentClassDateFull" class="floating-card-date hidden sm:inline" data-text="" aria-label=""></span>
           <span id="todayCurrentClassDateShort" class="floating-card-date sm:hidden" data-text="" aria-label=""></span>
           <div id="todayCurrentClassContent"></div>
@@ -439,22 +431,41 @@
           </div>
           <div id="todayScheduleList" class="relative overflow-y-auto max-h-[520px] pr-1"></div>
         </div>
-        <div class="lg:col-span-5 min-w-0 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
-          <div class="relative flex flex-wrap items-center justify-between gap-2 mb-3">
-            <h3 class="text-sm font-bold text-slate-900">Tasks</h3>
-            <div class="flex flex-wrap items-center gap-1.5">
-              <div class="flex items-center gap-1 p-0.5 rounded-xl bg-slate-100 lg:absolute lg:left-1/2 lg:-translate-x-1/2" role="group" aria-label="Filter dashboard tasks">
-                <button type="button" data-today-task-filter="due" class="today-task-filter px-2 py-1 rounded-lg text-[10px] font-semibold transition">Due</button>
-                <button type="button" data-today-task-filter="week" class="today-task-filter px-2 py-1 rounded-lg text-[10px] font-semibold transition">This Week</button>
-                <button type="button" data-today-task-filter="done" class="today-task-filter px-2 py-1 rounded-lg text-[10px] font-semibold transition">Done</button>
+        <div class="lg:col-span-5 min-w-0 space-y-4">
+          <div class="min-w-0 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+            <div class="relative flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm font-bold text-slate-900">Tasks</h3>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <div class="flex items-center gap-1 p-0.5 rounded-xl bg-slate-100 lg:absolute lg:left-1/2 lg:-translate-x-1/2" role="group" aria-label="Filter dashboard tasks">
+                  <button type="button" data-today-task-filter="due" class="today-task-filter px-2 py-1 rounded-lg text-[10px] font-semibold transition">Today</button>
+                  <button type="button" data-today-task-filter="week" class="today-task-filter px-2 py-1 rounded-lg text-[10px] font-semibold transition">This Week</button>
+                  <button type="button" data-today-task-filter="upcoming" class="today-task-filter px-2 py-1 rounded-lg text-[10px] font-semibold transition">Upcoming</button>
+                </div>
+                <button type="button" id="todayAddTaskBtn" class="inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-semibold px-2 py-1 rounded-lg shadow-xs transition cursor-pointer">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                  Add task
+                </button>
               </div>
-              <button type="button" id="todayAddTaskBtn" class="inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-semibold px-2 py-1 rounded-lg shadow-xs transition cursor-pointer">
-                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-                Add task
-              </button>
             </div>
+            <div id="todayTasksList" class="space-y-2"></div>
           </div>
-          <div id="todayTasksList" class="space-y-2"></div>
+          <div class="min-w-0 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+            <div class="relative flex flex-wrap items-center justify-between gap-2 mb-3">
+              <h3 class="text-sm font-bold text-slate-900">Events</h3>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <div class="flex items-center gap-1 p-0.5 rounded-xl bg-slate-100 lg:absolute lg:left-1/2 lg:-translate-x-1/2" role="group" aria-label="Filter dashboard events">
+                  <button type="button" data-today-event-filter="today" class="today-event-filter px-2 py-1 rounded-lg text-[10px] font-semibold transition">Today</button>
+                  <button type="button" data-today-event-filter="week" class="today-event-filter px-2 py-1 rounded-lg text-[10px] font-semibold transition">This Week</button>
+                  <button type="button" data-today-event-filter="upcoming" class="today-event-filter px-2 py-1 rounded-lg text-[10px] font-semibold transition">Upcoming</button>
+                </div>
+                <button type="button" id="todayAddEventBtn" class="inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-semibold px-2 py-1 rounded-lg shadow-xs transition cursor-pointer">
+                  <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                  Add event
+                </button>
+              </div>
+            </div>
+            <div id="todayEventsList" class="space-y-2"></div>
+          </div>
         </div>
       </section>
     </section>
@@ -913,23 +924,6 @@
     <!-- TAB 7: TASKS & TO-DO LIST                                             -->
     <!-- ===================================================================== -->
     <section id="tab-tasks" class="tab-panel hidden space-y-4">
-      <!-- Header & Summary Counters -->
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900">To-Do List</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Track assignments, deadlines, and personal reminders in one place.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="clearCompletedTasksBtn" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
-            <span>Clear Completed</span>
-          </button>
-          <button id="openAddTaskBtn" type="button" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-xs transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-            <span>New Task</span>
-          </button>
-        </div>
-      </div>
-
       <!-- Quick Stats Row -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
@@ -953,39 +947,64 @@
       <!-- Search & Filter Bar -->
       <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-2xs flex flex-wrap items-center gap-2">
         <input id="taskSearchInput" type="search" placeholder="Search tasks..." class="flex-1 min-w-[160px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        <select id="taskFilterStatus" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-          <option value="active">Active Only</option>
-          <option value="all">All Status</option>
-          <option value="completed">Completed Only</option>
-        </select>
-        <select id="taskFilterScope" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-          <option value="term_and_general">Current Term + General</option>
-          <option value="term">Current Term Only</option>
-          <option value="general">General Only (No Term)</option>
-          <option value="all">All Terms</option>
-        </select>
-        <select id="taskFilterPriority" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-          <option value="all">All Priorities</option>
-          <option value="high">High</option>
-          <option value="medium">Medium</option>
-          <option value="low">Low</option>
-        </select>
-        <select id="taskFilterClass" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 max-w-[180px]">
-          <option value="all">All Classes</option>
-        </select>
-        <label for="taskSortSelect" class="text-xs font-semibold text-slate-600">Sort:</label>
-        <select id="taskSortSelect" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-          <option value="due">Due Soonest</option>
-          <option value="priority">Priority</option>
-          <option value="newest">Newest</option>
-        </select>
-        <label for="taskGroupSelect" class="text-xs font-semibold text-slate-600">Group:</label>
-        <select id="taskGroupSelect" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-          <option value="none">None</option>
-          <option value="class">Class</option>
-          <option value="dueDate">Due Date</option>
-          <option value="priority">Priority</option>
-        </select>
+        <button id="taskFiltersToggle" type="button" aria-expanded="false" aria-controls="taskFiltersPanel" class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10m-7 6h4" /></svg>
+          <span>Filters</span>
+        </button>
+        <button id="taskSortToggle" type="button" aria-expanded="false" aria-controls="taskSortPanel" class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h11M4 11h8M4 16h5M19 5v14m-3-3 3 3 3-3" /></svg>
+          <span>Sort</span>
+        </button>
+        <button id="taskGroupToggle" type="button" aria-expanded="false" aria-controls="taskGroupPanel" class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="8" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /><rect x="13" y="13" width="8" height="8" rx="1.5" /></svg>
+          <span>Group</span>
+        </button>
+        <div class="flex flex-wrap items-center gap-2">
+          <button id="clearCompletedTasksBtn" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-rose-50 text-slate-600 hover:text-rose-600 border border-slate-200 text-xs font-semibold px-2.5 py-1.5 h-[30.4px] rounded-xl transition cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            <span>Clear Completed</span>
+          </button>
+          <button id="openAddTaskBtn" type="button" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-2.5 py-1.5 h-[30.4px] rounded-xl shadow-xs transition cursor-pointer">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            <span>New Task</span>
+          </button>
+        </div>
+        <div id="taskFiltersPanel" class="hidden basis-full flex-wrap items-center gap-2">
+          <select id="taskFilterStatus" aria-label="Filter by status" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+            <option value="active">Active Only</option>
+            <option value="all">All Status</option>
+            <option value="completed">Completed Only</option>
+          </select>
+          <select id="taskFilterScope" aria-label="Filter by term scope" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+            <option value="term_and_general">Current Term + General</option>
+            <option value="term">Current Term Only</option>
+            <option value="general">General Only (No Term)</option>
+            <option value="all">All Terms</option>
+          </select>
+          <select id="taskFilterPriority" aria-label="Filter by priority" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+            <option value="all">All Priorities</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <select id="taskFilterClass" aria-label="Filter by class" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 max-w-[180px]">
+            <option value="all">All Classes</option>
+          </select>
+        </div>
+        <div id="taskSortPanel" class="hidden basis-full flex-wrap items-center gap-2">
+          <select id="taskSortSelect" aria-label="Sort tasks" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+            <option value="due">Due Soonest</option>
+            <option value="priority">Priority</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
+        <div id="taskGroupPanel" class="hidden basis-full flex-wrap items-center gap-2">
+          <select id="taskGroupSelect" aria-label="Group tasks" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+            <option value="none">None</option>
+            <option value="class">Class</option>
+            <option value="dueDate">Due Date</option>
+            <option value="priority">Priority</option>
+          </select>
+        </div>
       </div>
 
       <!-- Task Items List -->
@@ -993,25 +1012,6 @@
     </section>
     <!-- TAB 8: EVENTS (QUIZZES, BREAKS, ORG MEETINGS, ETC.) -->
     <section id="tab-events" class="tab-panel hidden space-y-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900">Events</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Add and browse quizzes, exams, breaks, org meetings, and study sessions.</p>
-        </div>
-        <div class="flex flex-wrap items-center gap-2">
-          <button id="openEventCategoriesBtn" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
-            <span>Manage Categories</span>
-          </button>
-          <button id="toggleEventStatsSettingsBtn" type="button" aria-expanded="false" aria-controls="eventStatsSettingsPanel" class="inline-flex items-center gap-1.5 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-semibold px-3 py-2 rounded-xl transition cursor-pointer">
-            <span>Customize Stats</span>
-          </button>
-          <button id="openAddEventBtn" type="button" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl shadow-xs transition cursor-pointer">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-            <span>New Event</span>
-          </button>
-        </div>
-      </div>
       <div id="eventStatsSettingsPanel" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -1037,11 +1037,20 @@
 
       <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
         <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 border-b border-slate-100">
-          <div>
-            <h3 class="text-sm sm:text-base font-bold text-slate-900">Event Calendar</h3>
-            <p class="text-[11px] sm:text-xs text-slate-500 mt-0.5">Select an event to edit it. Calendar follows the current event filters.</p>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="openAddEventBtn" type="button" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-indigo-600 hover:border-indigo-700 shadow-xs transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+              <span>New Event</span>
+            </button>
+            <button id="openEventCategoriesBtn" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+              <span>Manage Categories</span>
+            </button>
+            <button id="toggleEventStatsSettingsBtn" type="button" aria-expanded="false" aria-controls="eventStatsSettingsPanel" class="inline-flex items-center gap-1.5 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+              <span>Customize Stats</span>
+            </button>
           </div>
-          <div class="flex items-center gap-1.5">
+          <div class="ml-auto flex items-center gap-1.5">
             <button type="button" id="eventsCalendarPrevMonthBtn" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer" title="Previous month" aria-label="Previous month">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </button>
@@ -1073,30 +1082,41 @@
 
       <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-2xs flex flex-wrap items-center gap-2">
         <input id="eventSearchInput" type="search" placeholder="Search events..." class="flex-1 min-w-[160px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-        <select id="eventFilterCategory" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-          <option value="all">All Categories</option>
-        </select>
-        <select id="eventFilterType" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-          <option value="all">All Schedules</option>
-          <option value="once">Single Day</option>
-          <option value="range">Date Range</option>
-          <option value="weekly">Weekly Repeating</option>
-        </select>
-        <select id="eventFilterScope" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-          <option value="term_and_general">Current Term + General</option>
-          <option value="term">Current Term Only</option>
-          <option value="general">General Only (No Term)</option>
-          <option value="all">All Terms</option>
-        </select>
-        <select id="eventFilterClass" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 max-w-[180px]">
-          <option value="all">All Classes</option>
-        </select>
-        <label for="eventSortSelect" class="text-xs font-semibold text-slate-600">Sort:</label>
-        <select id="eventSortSelect" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
-          <option value="soonest">Soonest</option>
-          <option value="category">Category</option>
-          <option value="newest">Newest</option>
-        </select>
+        <button id="eventFiltersToggle" type="button" aria-expanded="false" aria-controls="eventFiltersPanel" class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10m-7 6h4" /></svg>
+          <span>Filters</span>
+        </button>
+        <button id="eventSortToggle" type="button" aria-expanded="false" aria-controls="eventSortPanel" class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h11M4 11h8M4 16h5M19 5v14m-3-3 3 3 3-3" /></svg>
+          <span>Sort</span>
+        </button>
+        <div id="eventFiltersPanel" class="hidden basis-full flex-wrap items-center gap-2">
+          <select id="eventFilterCategory" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+            <option value="all">All Categories</option>
+          </select>
+          <select id="eventFilterType" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+            <option value="all">All Schedules</option>
+            <option value="once">Single Day</option>
+            <option value="range">Date Range</option>
+            <option value="weekly">Weekly Repeating</option>
+          </select>
+          <select id="eventFilterScope" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+            <option value="term_and_general">Current Term + General</option>
+            <option value="term">Current Term Only</option>
+            <option value="general">General Only (No Term)</option>
+            <option value="all">All Terms</option>
+          </select>
+          <select id="eventFilterClass" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 max-w-[180px]">
+            <option value="all">All Classes</option>
+          </select>
+        </div>
+        <div id="eventSortPanel" class="hidden basis-full flex-wrap items-center gap-2">
+          <select id="eventSortSelect" aria-label="Sort events" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+            <option value="soonest">Soonest</option>
+            <option value="category">Category</option>
+            <option value="newest">Newest</option>
+          </select>
+        </div>
       </div>
 
       <div id="eventsListContainer" class="space-y-2.5"></div>
@@ -3677,6 +3697,8 @@
       let activeTab = 'today';
       let todayTaskFilter = 'due';
       let todayTaskFilterManuallySelected = false;
+      let todayEventFilter = 'today';
+      let todayEventFilterManuallySelected = false;
       const expandedTaskIds = new Set();
       const expandedTermDateIds = new Set();
       let editingScaleClassId = null;
@@ -7266,8 +7288,8 @@
 
         const tomorrowStr = addDaysToDateStr(todayStr, 7);
         const tasks = (state.tasks || []).filter(task => doesTaskMatchActiveTerm(task)).filter(task => {
-          if (todayTaskFilter === 'done') return task.completed;
           if (task.completed || !task.dueDate) return false;
+          if (todayTaskFilter === 'upcoming') return task.dueDate > todayStr;
           if (todayTaskFilter === 'week') return task.dueDate >= todayStr && task.dueDate < tomorrowStr;
           return task.dueDate <= todayStr;
         }).sort((a, b) => compareTasks(a, b));
@@ -7307,7 +7329,61 @@
               </article>
             `;
           }).join('')
-          : `<div class="py-8 text-center text-xs text-slate-400">${todayTaskFilter === 'done' ? 'No completed tasks yet.' : todayTaskFilter === 'week' ? 'No tasks due this week.' : 'No tasks due today.'}</div>`;
+          : `<div class="py-8 text-center text-xs text-slate-400">${todayTaskFilter === 'upcoming' ? 'No upcoming tasks.' : todayTaskFilter === 'week' ? 'No tasks due this week.' : 'No tasks due today.'}</div>`;
+
+        if (!todayEventFilterManuallySelected && todayEventFilter === 'today') {
+          const hasEventToday = (state.events || []).some(ev =>
+            doesEventMatchActiveTerm(ev) && doesEventOccurOnDate(ev, todayStr, weekday)
+          );
+          if (!hasEventToday) todayEventFilter = 'week';
+        }
+
+        document.querySelectorAll('[data-today-event-filter]').forEach(button => {
+          const selected = button.dataset.todayEventFilter === todayEventFilter;
+          button.classList.toggle('bg-white', selected);
+          button.classList.toggle('text-slate-900', selected);
+          button.classList.toggle('shadow-xs', selected);
+          button.classList.toggle('text-slate-500', !selected);
+        });
+
+        const weekDates = getCurrentWeekDates();
+        const dashboardEvents = (state.events || [])
+          .filter(ev => doesEventMatchActiveTerm(ev))
+          .filter(ev => {
+            if (todayEventFilter === 'today') return doesEventOccurOnDate(ev, todayStr, weekday);
+            if (todayEventFilter === 'week') return isEventThisWeek(ev, weekDates);
+            if (ev.scheduleType === 'weekly') return ev.days.length > 0;
+            if (ev.scheduleType === 'range') return Boolean(ev.endDate) && ev.endDate >= todayStr;
+            return Boolean(ev.date) && ev.date >= todayStr;
+          })
+          .sort(todayEventFilter === 'today' ? compareEventsForDay : compareEvents);
+
+        document.getElementById('todayEventsList').innerHTML = dashboardEvents.length
+          ? dashboardEvents.map(ev => {
+            const category = getEventCategoryMeta(ev.category);
+            const when = getEventWhenBadge(ev);
+            const linked = findClassById(ev.classId);
+            return `
+              <button type="button" data-today-event-edit="${escapeHtml(ev.id)}" aria-label="Edit event ${escapeHtml(ev.title)}" class="block w-full text-left p-2.5 rounded-xl bg-slate-50/70 border border-slate-200/70 transition hover:border-indigo-200 hover:bg-indigo-50/40 cursor-pointer">
+                <div class="flex items-start gap-2.5">
+                  <span class="w-1.5 h-1.5 mt-1.5 rounded-full shrink-0" style="background:${escapeHtml(getEventAccentColor(ev))}"></span>
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-xs shrink-0" aria-hidden="true">${escapeHtml(category.emoji)}</span>
+                      <span class="text-xs font-semibold text-slate-800 truncate">${escapeHtml(ev.title)}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                      <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded border ${when.cls}">${escapeHtml(when.label)}</span>
+                      <span class="px-1.5 py-0.5 rounded text-[9px] font-semibold border" style="${getEventCategoryBadgeStyle(category.color)}">${escapeHtml(category.label)}</span>
+                      ${linked ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-semibold border bg-slate-100 text-slate-700 border-slate-200">${escapeHtml(linked.cls.code)}</span>` : ''}
+                      ${ev.location ? `<span class="text-[10px] text-slate-500 truncate">${escapeHtml(ev.location)}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+              </button>
+            `;
+          }).join('')
+          : `<div class="py-8 text-center text-xs text-slate-400">${todayEventFilter === 'today' ? 'No events scheduled today.' : todayEventFilter === 'week' ? 'No events scheduled this week.' : 'No upcoming events.'}</div>`;
       }
 
       function updateTodayTimelineMarker() {
@@ -7324,6 +7400,315 @@
         const top = topPadding + Math.max(0, Math.min((endMinute - startMinute) * pxPerHour / 60, (minuteOfDay - startMinute) * pxPerHour / 60));
         indicator.style.top = `${top}px`;
         document.getElementById('todayTimeLabel').textContent = formatTime12h(`${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`).replace(' ', '');
+      }
+
+      function dilateH(src, dst, W, H, r, prefix) {
+        for (let y = 0; y < H; y++) {
+          const off = y * W;
+          prefix[0] = 0;
+          for (let x = 0; x < W; x++) prefix[x + 1] = prefix[x] + src[off + x];
+          for (let x = 0; x < W; x++) {
+            const l = x - r < 0 ? 0 : x - r;
+            const rr = x + r >= W ? W - 1 : x + r;
+            dst[off + x] = (prefix[rr + 1] - prefix[l]) > 0 ? 1 : 0;
+          }
+        }
+      }
+
+      function dilateV(src, dst, W, H, r, prefix) {
+        for (let x = 0; x < W; x++) {
+          prefix[0] = 0;
+          for (let y = 0; y < H; y++) prefix[y + 1] = prefix[y] + src[y * W + x];
+          for (let y = 0; y < H; y++) {
+            const t = y - r < 0 ? 0 : y - r;
+            const b = y + r >= H ? H - 1 : y + r;
+            dst[y * W + x] = (prefix[b + 1] - prefix[t]) > 0 ? 1 : 0;
+          }
+        }
+      }
+
+      function drawFloatingTitleCanvas(title) {
+        const canvas = title?.querySelector('.floating-card-title-canvas');
+        const card = title?.parentElement;
+        if (!canvas || !card || !title.isConnected) return;
+        const text = (title.getAttribute('data-text') || '').trim().toUpperCase();
+        if (!text) return;
+
+        const titleStyle = getComputedStyle(title);
+        const cardStyle = getComputedStyle(card);
+        const fontSize = parseFloat(titleStyle.fontSize) || 28;
+        const scale = Math.max(2, Math.round(window.devicePixelRatio || 1));
+        const borderPx = scale;
+        const bgColor = cardStyle.backgroundColor;
+        const bdColor = cardStyle.borderTopColor;
+        const textColor = titleStyle.color;
+        const bgCanvas = document.createElement('canvas');
+        const bgCtx = bgCanvas.getContext('2d', { willReadFrequently: true });
+        if (!bgCtx) return;
+        bgCanvas.width = bgCanvas.height = 1;
+        bgCtx.fillStyle = bgColor;
+        bgCtx.fillRect(0, 0, 1, 1);
+        const bgPixel = bgCtx.getImageData(0, 0, 1, 1).data;
+        const bgRGB = [bgPixel[0], bgPixel[1], bgPixel[2]];
+        const opaqueBgColor = `rgb(${bgRGB[0]} ${bgRGB[1]} ${bgRGB[2]})`;
+        bgCtx.clearRect(0, 0, 1, 1);
+        bgCtx.fillStyle = bdColor;
+        bgCtx.fillRect(0, 0, 1, 1);
+        const bdPixel = bgCtx.getImageData(0, 0, 1, 1).data;
+        const bdRGB = [bdPixel[0], bdPixel[1], bdPixel[2]];
+        const haloOut = Math.max(scale, Math.round(fontSize * 0.1 * scale));
+        const whiteLineWidth = 2 * haloOut;
+        const borderLineWidth = whiteLineWidth + 2 * borderPx;
+        const fontFamily = titleStyle.fontFamily || 'Inter, system-ui, sans-serif';
+        const fontWeight = titleStyle.fontWeight || '500';
+        const fontSpec = `${fontWeight} ${(fontSize * scale).toFixed(2)}px ${fontFamily}`;
+        const trackingPx = '0px';
+        const ctx = canvas.getContext('2d');
+        if (!ctx) return;
+
+        const borderCanvas = document.createElement('canvas');
+        const bctx = borderCanvas.getContext('2d', { willReadFrequently: true });
+        if (!bctx) return;
+        bctx.font = fontSpec;
+        bctx.textAlign = 'left';
+        bctx.textBaseline = 'alphabetic';
+        if ('letterSpacing' in bctx) bctx.letterSpacing = trackingPx;
+
+        const words = text.split(/\s+/).filter(Boolean);
+        const wordGap = Math.max(2 * (haloOut + borderPx) + 3 * scale, Math.round(fontSize * 0.34 * scale));
+        let maxAscent = fontSize * 0.727 * scale;
+        let maxDescent = 0;
+        const wordLayouts = [];
+        let curInkX = Math.ceil(haloOut + borderPx + 2 * scale);
+        words.forEach((word, index) => {
+          const metrics = bctx.measureText(word);
+          const leftExt = metrics.actualBoundingBoxLeft || 0;
+          const rightExt = metrics.actualBoundingBoxRight || metrics.width;
+          const inkWidth = Math.max(1, Math.ceil(rightExt + leftExt));
+          if (metrics.actualBoundingBoxAscent) maxAscent = Math.max(maxAscent, metrics.actualBoundingBoxAscent);
+          if (metrics.actualBoundingBoxDescent) maxDescent = Math.max(maxDescent, metrics.actualBoundingBoxDescent);
+          wordLayouts.push({ word, drawX: curInkX + leftExt });
+          curInkX += inkWidth + (index < words.length - 1 ? wordGap : 0);
+        });
+
+        const marginTop = haloOut + borderPx + 2 * scale;
+        const baselineY = Math.round(marginTop + maxAscent);
+        const minClearanceAboveBaseline = fontSize * 0.11 * scale + haloOut + borderPx;
+        const borderY = Math.round((baselineY - Math.max(fontSize * 0.21 * scale, minClearanceAboveBaseline)) / scale) * scale;
+        const marginBottom = Math.ceil(Math.max(haloOut, maxDescent) + 2 * scale);
+        const width = Math.ceil(curInkX + haloOut + borderPx + 2 * scale);
+        const height = baselineY + marginBottom;
+        canvas.width = width;
+        canvas.height = height;
+        canvas.style.width = `${width / scale}px`;
+        canvas.style.height = `${height / scale}px`;
+        canvas.style.top = `${-(borderY / scale + 1)}px`;
+
+        const configureText = context => {
+          context.font = fontSpec;
+          context.textAlign = 'left';
+          context.textBaseline = 'alphabetic';
+          if ('letterSpacing' in context) context.letterSpacing = trackingPx;
+          context.lineJoin = 'miter';
+          context.miterLimit = 2;
+          context.lineCap = 'butt';
+        };
+        const maskCanvas = document.createElement('canvas');
+        maskCanvas.width = borderCanvas.width = width;
+        maskCanvas.height = borderCanvas.height = height;
+        configureText(bctx);
+        bctx.strokeStyle = bdColor;
+        bctx.lineWidth = borderLineWidth;
+        bctx.fillStyle = opaqueBgColor;
+        wordLayouts.forEach(layout => {
+          bctx.strokeText(layout.word, layout.drawX, baselineY);
+          bctx.fillText(layout.word, layout.drawX, baselineY);
+        });
+
+        const mctx = maskCanvas.getContext('2d', { willReadFrequently: true });
+        if (!mctx) return;
+        configureText(mctx);
+        mctx.strokeStyle = opaqueBgColor;
+        mctx.lineWidth = whiteLineWidth;
+        mctx.fillStyle = opaqueBgColor;
+        wordLayouts.forEach(layout => {
+          mctx.strokeText(layout.word, layout.drawX, baselineY);
+          mctx.fillText(layout.word, layout.drawX, baselineY);
+        });
+
+        const borderData = bctx.getImageData(0, 0, width, height).data;
+        const maskData = mctx.getImageData(0, 0, width, height).data;
+        const W = width;
+        const H = height;
+        const bdData = borderData;
+        const H_top = Math.max(1, borderY);
+        const topSize = W * H_top;
+        const solidMask = new Uint8Array(topSize);
+        for (let i = 0; i < topSize; i++) solidMask[i] = maskData[i * 4 + 3] >= 128 ? 1 : 0;
+
+        const sandwichFilled = new Uint8Array(topSize);
+        const maxScanY = Math.min(H - 1, Math.round(baselineY));
+        for (let x = 0; x < W; x++) {
+          let minY = -1;
+          let maxY = -1;
+          for (let y = 0; y <= maxScanY; y++) {
+            if (maskData[(y * W + x) * 4 + 3] >= 128) {
+              if (minY === -1) minY = y;
+              maxY = y;
+            }
+          }
+          if (minY !== -1 && maxY > minY) {
+            const fillEnd = Math.min(maxY, H_top - 1);
+            for (let y = minY; y <= fillEnd; y++) {
+              const idx = y * W + x;
+              if (!solidMask[idx]) {
+                solidMask[idx] = 1;
+                sandwichFilled[idx] = 1;
+              }
+            }
+          }
+        }
+
+        const exterior = new Uint8Array(topSize);
+        const queue = new Int32Array(topSize);
+        let head = 0;
+        let tail = 0;
+
+        const seed = (x, y) => {
+          const idx = y * W + x;
+          if (!solidMask[idx] && !exterior[idx]) {
+            exterior[idx] = 1;
+            queue[tail++] = idx;
+          }
+        };
+
+        if (borderY > 0) {
+          for (let x = 0; x < W; x++) seed(x, 0);
+          for (let y = 1; y < H_top; y++) {
+            seed(0, y);
+            seed(W - 1, y);
+          }
+          while (head < tail) {
+            const idx = queue[head++];
+            const x = idx % W;
+            const y = (idx - x) / W;
+            if (x > 0 && !solidMask[idx - 1] && !exterior[idx - 1]) { exterior[idx - 1] = 1; queue[tail++] = idx - 1; }
+            if (x < W - 1 && !solidMask[idx + 1] && !exterior[idx + 1]) { exterior[idx + 1] = 1; queue[tail++] = idx + 1; }
+            if (y > 0 && !solidMask[idx - W] && !exterior[idx - W]) { exterior[idx - W] = 1; queue[tail++] = idx - W; }
+            if (y < H_top - 1 && !solidMask[idx + W] && !exterior[idx + W]) { exterior[idx + W] = 1; queue[tail++] = idx + W; }
+          }
+        }
+
+        const nearExtTmp = new Uint8Array(topSize);
+        const nearExt = new Uint8Array(topSize);
+        const prefix = new Int32Array(Math.max(W, H_top) + 2);
+        const nearR = borderPx + 1;
+        dilateH(exterior, nearExtTmp, W, H_top, nearR, prefix);
+        dilateV(nearExtTmp, nearExt, W, H_top, nearR, prefix);
+
+        const isNearSandwich = (x, y) => {
+          const rowOff = y * W;
+          for (let dx = 1; dx <= borderPx; dx++) {
+            const xl = x - dx;
+            if (xl >= 0 && sandwichFilled[rowOff + xl]) return true;
+            const xr = x + dx;
+            if (xr < W && sandwichFilled[rowOff + xr]) return true;
+          }
+          return false;
+        };
+
+        const outputImage = ctx.createImageData(W, H);
+        const output = outputImage.data;
+        for (let y = 0; y < borderY; y++) {
+          const off = y * W;
+          for (let x = 0; x < W; x++) {
+            const idx = off + x;
+            const p = idx * 4;
+            if (!exterior[idx]) {
+              output[p] = bgRGB[0];
+              output[p + 1] = bgRGB[1];
+              output[p + 2] = bgRGB[2];
+              output[p + 3] = 255;
+            } else if (nearExt[idx]) {
+              if (isNearSandwich(x, y)) {
+                output[p] = bdRGB[0];
+                output[p + 1] = bdRGB[1];
+                output[p + 2] = bdRGB[2];
+                output[p + 3] = 255;
+              } else {
+                output[p] = bdData[p];
+                output[p + 1] = bdData[p + 1];
+                output[p + 2] = bdData[p + 2];
+                output[p + 3] = bdData[p + 3];
+              }
+            }
+          }
+        }
+        const borderEndY = Math.min(H, borderY + borderPx);
+        const refRowY = Math.max(0, borderY - 1);
+        const refRow = refRowY * W;
+        for (let y = Math.max(0, borderY); y < borderEndY; y++) {
+          const off = y * W;
+          for (let x = 0; x < W; x++) {
+            const p = (off + x) * 4;
+            if (!exterior[refRow + x]) {
+              output[p] = bgRGB[0];
+              output[p + 1] = bgRGB[1];
+              output[p + 2] = bgRGB[2];
+              output[p + 3] = 255;
+            } else if (nearExt[refRow + x]) {
+              if (isNearSandwich(x, refRowY)) {
+                output[p] = bdRGB[0];
+                output[p + 1] = bdRGB[1];
+                output[p + 2] = bdRGB[2];
+                output[p + 3] = 255;
+              } else {
+                output[p] = bdData[p];
+                output[p + 1] = bdData[p + 1];
+                output[p + 2] = bdData[p + 2];
+                output[p + 3] = bdData[p + 3];
+              }
+            }
+          }
+        }
+        for (let y = Math.max(0, borderEndY); y < H; y++) {
+          const off = y * W;
+          for (let x = 0; x < W; x++) {
+            if (!exterior[refRow + x]) {
+              const p = off + x;
+              const pixel = p * 4;
+              output[pixel] = bgRGB[0];
+              output[pixel + 1] = bgRGB[1];
+              output[pixel + 2] = bgRGB[2];
+              output[pixel + 3] = 255;
+            }
+          }
+        }
+        ctx.putImageData(outputImage, 0, 0);
+        ctx.drawImage(maskCanvas, 0, 0);
+        configureText(ctx);
+        ctx.fillStyle = textColor;
+        wordLayouts.forEach(layout => ctx.fillText(layout.word, layout.drawX, baselineY));
+      }
+
+      function renderFloatingTitles() {
+        document.querySelectorAll('.floating-card-title').forEach(drawFloatingTitleCanvas);
+      }
+
+      function observeFloatingTitleTheme() {
+        let frame = 0;
+        const scheduleDraw = () => {
+          if (frame) cancelAnimationFrame(frame);
+          frame = requestAnimationFrame(() => {
+            frame = 0;
+            renderFloatingTitles();
+          });
+        };
+        window.addEventListener('resize', scheduleDraw);
+        const themeObserver = new MutationObserver(scheduleDraw);
+        themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['class'] });
+        themeObserver.observe(document.body, { attributes: true, attributeFilter: ['class', 'data-accent'] });
+        document.fonts?.ready.then(scheduleDraw);
       }
 
       function renderTodayCurrentClass(now = new Date(), todayClasses = null) {
@@ -7400,9 +7785,10 @@
             </div>
           </div>`;
         const titleLabel = activeClass ? 'HAPPENING NOW' : nextClass ? 'UP NEXT' : 'ALL DONE';
-        if (title) {
-          title.textContent = titleLabel;
+        if (title && title.getAttribute('data-text') !== titleLabel) {
           title.setAttribute('data-text', titleLabel);
+          title.setAttribute('aria-label', titleLabel);
+          renderFloatingTitles();
         }
         const weekNumber = getTermWeekNumber(term, now);
         const fullWeekLabel = weekNumber === null ? 'WEEK N/A' : `WEEK ${weekNumber}`;
@@ -7782,6 +8168,33 @@
       function bindTaskEvents() {
         document.getElementById('openAddTaskBtn').addEventListener('click', () => openTaskModal(null));
 
+        const taskFiltersToggle = document.getElementById('taskFiltersToggle');
+        const taskFiltersPanel = document.getElementById('taskFiltersPanel');
+        taskFiltersToggle.addEventListener('click', () => {
+          const expanded = taskFiltersToggle.getAttribute('aria-expanded') === 'true';
+          taskFiltersToggle.setAttribute('aria-expanded', String(!expanded));
+          taskFiltersPanel.classList.toggle('hidden', expanded);
+          taskFiltersPanel.classList.toggle('flex', !expanded);
+        });
+
+        const taskSortToggle = document.getElementById('taskSortToggle');
+        const taskSortPanel = document.getElementById('taskSortPanel');
+        taskSortToggle.addEventListener('click', () => {
+          const expanded = taskSortToggle.getAttribute('aria-expanded') === 'true';
+          taskSortToggle.setAttribute('aria-expanded', String(!expanded));
+          taskSortPanel.classList.toggle('hidden', expanded);
+          taskSortPanel.classList.toggle('flex', !expanded);
+        });
+
+        const taskGroupToggle = document.getElementById('taskGroupToggle');
+        const taskGroupPanel = document.getElementById('taskGroupPanel');
+        taskGroupToggle.addEventListener('click', () => {
+          const expanded = taskGroupToggle.getAttribute('aria-expanded') === 'true';
+          taskGroupToggle.setAttribute('aria-expanded', String(!expanded));
+          taskGroupPanel.classList.toggle('hidden', expanded);
+          taskGroupPanel.classList.toggle('flex', !expanded);
+        });
+
         document.getElementById('clearCompletedTasksBtn').addEventListener('click', () => {
           const scopeFilter = document.getElementById('taskFilterScope').value;
           const isCompletedInScope = t => t.completed && (
@@ -7841,10 +8254,18 @@
 
         document.getElementById('todayDashboardBtn').addEventListener('click', () => switchTab('today'));
         document.getElementById('todayAddTaskBtn').addEventListener('click', () => openTaskModal(null));
+        document.getElementById('todayAddEventBtn').addEventListener('click', () => openEventModal(null));
         document.querySelectorAll('[data-today-task-filter]').forEach(button => {
           button.addEventListener('click', () => {
             todayTaskFilterManuallySelected = true;
             todayTaskFilter = button.dataset.todayTaskFilter;
+            renderTodayDashboard();
+          });
+        });
+        document.querySelectorAll('[data-today-event-filter]').forEach(button => {
+          button.addEventListener('click', () => {
+            todayEventFilterManuallySelected = true;
+            todayEventFilter = button.dataset.todayEventFilter;
             renderTodayDashboard();
           });
         });
@@ -7873,6 +8294,10 @@
           }
           const editBtn = e.target.closest('[data-edit-task]');
           if (editBtn) openTaskModal(editBtn.dataset.editTask);
+        });
+        document.getElementById('todayEventsList').addEventListener('click', e => {
+          const eventButton = e.target.closest('[data-today-event-edit]');
+          if (eventButton) openEventModal(eventButton.dataset.todayEventEdit);
         });
 
         // Build Task Color Swatches
@@ -8652,6 +9077,24 @@
       function bindEventListeners() {
         document.getElementById('openAddEventBtn').addEventListener('click', () => openEventModal(null));
 
+        const eventFiltersToggle = document.getElementById('eventFiltersToggle');
+        const eventFiltersPanel = document.getElementById('eventFiltersPanel');
+        eventFiltersToggle.addEventListener('click', () => {
+          const expanded = eventFiltersToggle.getAttribute('aria-expanded') === 'true';
+          eventFiltersToggle.setAttribute('aria-expanded', String(!expanded));
+          eventFiltersPanel.classList.toggle('hidden', expanded);
+          eventFiltersPanel.classList.toggle('flex', !expanded);
+        });
+
+        const eventSortToggle = document.getElementById('eventSortToggle');
+        const eventSortPanel = document.getElementById('eventSortPanel');
+        eventSortToggle.addEventListener('click', () => {
+          const expanded = eventSortToggle.getAttribute('aria-expanded') === 'true';
+          eventSortToggle.setAttribute('aria-expanded', String(!expanded));
+          eventSortPanel.classList.toggle('hidden', expanded);
+          eventSortPanel.classList.toggle('flex', !expanded);
+        });
+
         const statsSettingsButton = document.getElementById('toggleEventStatsSettingsBtn');
         const statsSettingsPanel = document.getElementById('eventStatsSettingsPanel');
         statsSettingsButton.addEventListener('click', () => {
@@ -9058,6 +9501,8 @@
         bindEventListeners();
         renderGlobalSelectors();
         switchTab('today');
+        renderFloatingTitles();
+        observeFloatingTitleTheme();
         setInterval(updateTodayTimelineMarker, 30_000);
         updateTasksNavBadge();
       }
