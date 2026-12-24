@@ -47,6 +47,82 @@
       to { opacity: 1; transform: translate(-50%, 0); }
     }
     .toast-enter { animation: slideUpFade 0.22s ease-out forwards; }
+    .floating-card-title {
+      position: absolute;
+      top: 0;
+      left: 1.25rem;
+      transform: translateY(-64%);
+      z-index: 10;
+      margin: 0;
+      font-size: clamp(1.65rem, 3.2vw, 2.4rem);
+      font-weight: 500;
+      letter-spacing: 0.005em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      pointer-events: none;
+      color: #0f172a;
+    }
+    .floating-card-title::before {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      color: #ffffff;
+      -webkit-text-stroke: 6px #ffffff;
+      -webkit-text-fill-color: #ffffff;
+    }
+    .dark .floating-card-title { color: #f8fafc; }
+    .dark .floating-card-title::before {
+      color: #0f172a;
+      -webkit-text-stroke: 6px #0f172a;
+      -webkit-text-fill-color: #0f172a;
+    }
+    .floating-card-date {
+      position: absolute;
+      top: 0;
+      right: 0.875rem;
+      transform: translateY(-50%);
+      font-family: 'Inter', 'Plus Jakarta Sans', system-ui, sans-serif;
+      font-size: clamp(0.75rem, 1.1vw, 0.86rem);
+      font-weight: 500;
+      letter-spacing: 0.015em;
+      line-height: 1;
+      text-transform: uppercase;
+      white-space: nowrap;
+      color: #0b5cc4;
+      z-index: 10;
+      pointer-events: none;
+      user-select: none;
+    }
+    @media (min-width: 640px) {
+      .floating-card-date { right: 1.25rem; }
+    }
+    .floating-card-date::before {
+      content: attr(data-text);
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      color: #ffffff;
+      -webkit-text-stroke: 5px #ffffff;
+      -webkit-text-fill-color: #ffffff;
+      paint-order: stroke fill;
+      -webkit-text-stroke-linejoin: round;
+    }
+    .dark .floating-card-date { color: #60a5fa; }
+    .dark .floating-card-date::before {
+      color: #0f172a;
+      -webkit-text-stroke: 5px #0f172a;
+      -webkit-text-fill-color: #0f172a;
+    }
+    @media (max-width: 639px) {
+      .floating-card-title { font-size: clamp(1.1rem, 4.8vw, 1.55rem); }
+      .floating-card-date { font-size: clamp(0.66rem, 2.8vw, 0.85rem); }
+    }
+    @media (min-width: 1280px) and (max-width: 1680px) {
+      .floating-card-title { font-size: clamp(1.25rem, 1.65vw, 2.15rem); }
+      .floating-card-date { font-size: clamp(0.62rem, 0.82vw, 0.86rem); }
+    }
     #studyWorkspaceRoot.zen-mode #focus-sidebar { display: none !important; }
     #studyWorkspaceRoot.zen-mode #focus-main-grid {
       grid-template-columns: 1fr !important;
@@ -93,7 +169,7 @@
 
   </style>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
 
   <!-- Toast Notification Container -->
   <div id="toastContainer" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 pointer-events-none max-w-sm w-full px-4 sm:px-0"></div>
@@ -196,6 +272,10 @@
 
       <!-- Global Year & Term Selector -->
       <div class="flex flex-wrap items-center gap-2 bg-slate-100/90 p-1.5 rounded-xl border border-slate-200/80 order-3 lg:order-2 w-full lg:w-auto justify-between sm:justify-start">
+        <button id="todayDashboardBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0" title="Open Today dashboard">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-5v-6H9v6H5a2 2 0 0 1-2-2z"/></svg>
+          <span>Today</span>
+        </button>
         <div class="flex items-center gap-1.5 flex-1 sm:flex-initial">
           <label for="globalYearSelect" class="text-xs font-semibold text-slate-500 pl-1.5 hidden sm:inline">Year:</label>
           <select id="globalYearSelect" class="bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-auto"></select>
@@ -340,6 +420,44 @@
 
   <!-- Main Workspace -->
   <main class="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+
+    <section id="tab-today" class="tab-panel hidden space-y-4">
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+        <div class="relative overflow-visible mt-7 sm:mt-8 lg:col-span-12 min-w-0 p-4 sm:p-5 pt-7 sm:pt-8 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 shadow-xs">
+          <h2 id="todayCurrentClassTitle" class="floating-card-title" data-text="HAPPENING NOW">HAPPENING NOW</h2>
+          <span id="todayCurrentClassDateFull" class="floating-card-date hidden sm:inline" data-text="" aria-label=""></span>
+          <span id="todayCurrentClassDateShort" class="floating-card-date sm:hidden" data-text="" aria-label=""></span>
+          <div id="todayCurrentClassContent"></div>
+        </div>
+        <div class="lg:col-span-7 min-w-0 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+            <div>
+              <h3 class="text-sm font-bold text-slate-900">Today's Schedule</h3>
+              <p id="todayScheduleSummary" class="text-[11px] text-slate-500"></p>
+            </div>
+            <span id="todayClassCount" class="px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 text-[11px] font-semibold"></span>
+          </div>
+          <div id="todayScheduleList" class="relative overflow-y-auto max-h-[520px] pr-1"></div>
+        </div>
+        <div class="lg:col-span-5 min-w-0 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
+          <div class="relative flex flex-wrap items-center justify-between gap-2 mb-3">
+            <h3 class="text-sm font-bold text-slate-900">Tasks</h3>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <div class="flex items-center gap-1 p-0.5 rounded-xl bg-slate-100 lg:absolute lg:left-1/2 lg:-translate-x-1/2" role="group" aria-label="Filter dashboard tasks">
+                <button type="button" data-today-task-filter="due" class="today-task-filter px-2 py-1 rounded-lg text-[10px] font-semibold transition">Due</button>
+                <button type="button" data-today-task-filter="week" class="today-task-filter px-2 py-1 rounded-lg text-[10px] font-semibold transition">This Week</button>
+                <button type="button" data-today-task-filter="done" class="today-task-filter px-2 py-1 rounded-lg text-[10px] font-semibold transition">Done</button>
+              </div>
+              <button type="button" id="todayAddTaskBtn" class="inline-flex items-center gap-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-semibold px-2 py-1 rounded-lg shadow-xs transition cursor-pointer">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+                Add task
+              </button>
+            </div>
+          </div>
+          <div id="todayTasksList" class="space-y-2"></div>
+        </div>
+      </section>
+    </section>
 
     <!-- ===================================================================== -->
     <!-- TAB 1: CLASS SCHEDULE & CALENDAR                                      -->
@@ -1575,6 +1693,11 @@
         <div>
           <label for="taskNotesInput" class="block text-xs font-bold text-slate-700 mb-1">Notes <span class="text-slate-400 font-normal">(Optional)</span></label>
           <textarea id="taskNotesInput" rows="3" placeholder="Add submission instructions, links, or checklist notes..." class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+        </div>
+
+        <div>
+          <label for="taskSubtasksInput" class="block text-xs font-bold text-slate-700 mb-1">Subtasks <span class="text-slate-400 font-normal">(Optional, one per line)</span></label>
+          <textarea id="taskSubtasksInput" rows="3" placeholder="Review the instructions&#10;Complete the work&#10;Submit the assignment" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
         </div>
 
         <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 cursor-pointer">
@@ -3551,7 +3674,11 @@
       /* APPLICATION STATE & STORAGE                                           */
       /* --------------------------------------------------------------------- */
       let state = loadState();
-      let activeTab = 'schedule';
+      let activeTab = 'today';
+      let todayTaskFilter = 'due';
+      let todayTaskFilterManuallySelected = false;
+      const expandedTaskIds = new Set();
+      const expandedTermDateIds = new Set();
       let editingScaleClassId = null;
 
       function normalizeTasks(rawTasks) {
@@ -3570,9 +3697,44 @@
             yearId: t.yearId ? String(t.yearId) : '',
             termId: t.termId ? String(t.termId) : '',
             notes: t.notes ? String(t.notes) : '',
+            subtasks: Array.isArray(t.subtasks)
+              ? t.subtasks.filter(st => st && typeof st === 'object' && String(st.title || '').trim()).map(st => ({
+                id: st.id || uid('subtask'),
+                title: String(st.title).trim(),
+                completed: Boolean(st.completed)
+              }))
+              : [],
             completed: Boolean(t.completed),
             createdAt: t.createdAt || new Date().toISOString()
           }));
+      }
+
+      function normalizeTermDate(value) {
+        const date = String(value || '');
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return '';
+        const parsed = new Date(`${date}T00:00:00Z`);
+        return Number.isNaN(parsed.getTime()) || parsed.toISOString().slice(0, 10) !== date ? '' : date;
+      }
+
+      function normalizeTermDateRange(term) {
+        term.startDate = normalizeTermDate(term.startDate);
+        term.endDate = normalizeTermDate(term.endDate);
+        if (term.startDate && term.endDate && term.endDate < term.startDate) {
+          term.endDate = '';
+        }
+      }
+
+      function getTermWeekNumber(term, now = new Date()) {
+        const startDate = normalizeTermDate(term?.startDate);
+        const endDate = normalizeTermDate(term?.endDate);
+        const today = getLocalDateStr(now);
+        if (!startDate || today < startDate || (endDate && today > endDate)) {
+          return null;
+        }
+        const elapsedDays = Math.round(
+          (parseLocalDate(today).getTime() - parseLocalDate(startDate).getTime()) / 86400000
+        );
+        return Math.max(1, Math.floor(elapsedDays / 7) + 1);
       }
 
       function normalizeState(raw) {
@@ -3599,6 +3761,7 @@
             yr.terms = [{ id: uid('term'), name: 'Term 1', classes: [] }];
           }
           yr.terms.forEach(tm => {
+            normalizeTermDateRange(tm);
             if (!Array.isArray(tm.classes)) tm.classes = [];
             if (!Array.isArray(tm.plannedSchedules)) tm.plannedSchedules = [];
             tm.classes.forEach(cls => {
@@ -3925,6 +4088,7 @@
       };
 
       function getGroupForTab(tabName) {
+        if (tabName === 'today') return 'today';
         if (TAB_GROUPS.grades.includes(tabName)) return 'grades';
         if (TAB_GROUPS.tasks.includes(tabName)) return 'tasks';
         if (TAB_GROUPS.study.includes(tabName)) return 'study';
@@ -3934,7 +4098,7 @@
       function switchTab(tabName, shouldRender = true) {
         const groupName = getGroupForTab(tabName);
         activeTab = tabName;
-        lastTabByGroup[groupName] = tabName;
+        if (lastTabByGroup[groupName] !== undefined) lastTabByGroup[groupName] = tabName;
 
         // Highlight active parent tab (Schedule / Grades)
         document.querySelectorAll('.nav-group').forEach(btn => {
@@ -3975,7 +4139,8 @@
       window.switchStudyHostTab = tabName => switchTab(tabName, false);
 
       function renderActiveTab() {
-        if (activeTab === 'schedule') renderScheduleTab();
+        if (activeTab === 'today') renderTodayDashboard();
+        else if (activeTab === 'schedule') renderScheduleTab();
         else if (activeTab === 'grades') renderGradesTab();
         else if (activeTab === 'termGpa') renderTermGpaTab();
         else if (activeTab === 'cgpa') renderCgpaTab();
@@ -5430,13 +5595,33 @@
               </div>
             </div>
             <div class="space-y-1.5 pl-2 border-l-2 border-indigo-200">
-              ${yr.terms.map(tm => `
-                <div class="flex items-center justify-between gap-2 bg-white px-2.5 py-1.5 rounded-lg border border-slate-200/80">
-                  <input type="text" value="${escapeHtml(tm.name)}" data-rename-term="${escapeHtml(yr.id)}|${escapeHtml(tm.id)}" class="text-xs font-semibold text-slate-800 border border-transparent focus:border-indigo-300 rounded px-1.5 py-0.5 flex-1 min-w-0" />
-                  <span class="text-[11px] text-slate-400 shrink-0">${tm.classes.length} classes</span>
-                  ${yr.terms.length > 1 ? `<button type="button" data-delete-term="${escapeHtml(yr.id)}|${escapeHtml(tm.id)}" class="text-[11px] font-semibold text-rose-500 hover:text-rose-700 cursor-pointer shrink-0">Remove</button>` : ''}
-                </div>
-              `).join('')}
+              ${yr.terms.map(tm => {
+                const dateKey = `${yr.id}|${tm.id}`;
+                const datesExpanded = expandedTermDateIds.has(dateKey);
+                return `
+                  <div class="rounded-lg border border-slate-200/80 bg-white">
+                    <div class="flex items-center justify-between gap-2 px-2.5 py-1.5">
+                      <input type="text" value="${escapeHtml(tm.name)}" data-rename-term="${escapeHtml(dateKey)}" class="text-xs font-semibold text-slate-800 border border-transparent focus:border-indigo-300 rounded px-1.5 py-0.5 flex-1 min-w-0" />
+                      <span class="text-[11px] text-slate-400 shrink-0">${tm.classes.length} classes</span>
+                      <button type="button" data-toggle-term-dates="${escapeHtml(dateKey)}" aria-expanded="${datesExpanded}" aria-label="${datesExpanded ? 'Hide' : 'Show'} date fields for ${escapeHtml(tm.name)}" class="inline-flex items-center gap-0.5 text-[10px] font-semibold text-slate-500 hover:text-indigo-700 cursor-pointer shrink-0">
+                        Dates
+                        <svg class="h-3 w-3 transition-transform ${datesExpanded ? 'rotate-180' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                      ${yr.terms.length > 1 ? `<button type="button" data-delete-term="${escapeHtml(dateKey)}" class="text-[11px] font-semibold text-rose-500 hover:text-rose-700 cursor-pointer shrink-0">Remove</button>` : ''}
+                    </div>
+                    <div class="${datesExpanded ? 'grid grid-cols-2 gap-2 px-2.5 pb-2' : 'hidden'}">
+                      <label class="min-w-0 text-[10px] font-semibold text-slate-500">
+                        Start date
+                        <input type="date" value="${escapeHtml(tm.startDate || '')}" max="${escapeHtml(tm.endDate || '')}" data-term-start-date="${escapeHtml(dateKey)}" aria-label="Start date for ${escapeHtml(tm.name)}" class="mt-1 w-full min-w-0 rounded-md border border-slate-200 px-1.5 py-1 text-[11px] font-medium text-slate-700 focus:border-indigo-400 focus:outline-none focus:ring-1 focus:ring-indigo-300" />
+                      </label>
+                      <label class="min-w-0 text-[10px] font-semibold text-slate-500">
+                        End date
+                        <input type="date" value="${escapeHtml(tm.endDate || '')}" min="${escapeHtml(tm.startDate || '')}" data-term-end-date="${escapeHtml(dateKey)}" aria-label="End date for ${escapeHtml(tm.name)}" class="mt-1 w-full min-w-0 rounded-md border border-slate-200 px-1.5 py-1 text-[11px] font-medium text-slate-700 focus:border-indigo-400 focus:outline-none focus:ring-1 focus:ring-indigo-300" />
+                      </label>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
             </div>
           </div>
         `).join('');
@@ -5609,7 +5794,7 @@
           const newYear = {
             id: uid('ay'),
             name,
-            terms: [{ id: uid('term'), name: 'Term 1', classes: [] }]
+            terms: [{ id: uid('term'), name: 'Term 1', startDate: '', endDate: '', classes: [] }]
           };
           state.years.push(newYear);
           state.selectedYearId = newYear.id;
@@ -5626,6 +5811,14 @@
 
           // 1) Up/Down button reordering + existing Add/Delete handlers
           yearsListEl.addEventListener('click', e => {
+            const toggleTermDates = e.target.closest('[data-toggle-term-dates]')?.dataset.toggleTermDates;
+            if (toggleTermDates) {
+              if (expandedTermDateIds.has(toggleTermDates)) expandedTermDateIds.delete(toggleTermDates);
+              else expandedTermDateIds.add(toggleTermDates);
+              renderYearsTermsModal();
+              return;
+            }
+
             const moveYearSpec = e.target.closest('[data-move-year]')?.dataset.moveYear;
             if (moveYearSpec) {
               const [idxStr, dir] = moveYearSpec.split('|');
@@ -5645,7 +5838,7 @@
             if (addTermYr) {
               const yr = state.years.find(y => y.id === addTermYr);
               if (yr) {
-                const newTerm = { id: uid('term'), name: `Term ${yr.terms.length + 1}`, classes: [] };
+                const newTerm = { id: uid('term'), name: `Term ${yr.terms.length + 1}`, startDate: '', endDate: '', classes: [] };
                 yr.terms.push(newTerm);
                 state.selectedYearId = yr.id;
                 state.selectedTermId = newTerm.id;
@@ -5749,6 +5942,30 @@
               renderGlobalSelectors();
               renderActiveTab();
             }
+          } else if (e.target.dataset.termStartDate || e.target.dataset.termEndDate) {
+            const dateAttribute = e.target.dataset.termStartDate ? 'termStartDate' : 'termEndDate';
+            const [yId, tId] = e.target.dataset[dateAttribute].split('|');
+            const yr = state.years.find(y => y.id === yId);
+            const tm = yr?.terms.find(t => t.id === tId);
+            if (!tm) return;
+            const dateField = dateAttribute === 'termStartDate' ? 'startDate' : 'endDate';
+            const value = normalizeTermDate(e.target.value);
+            if (e.target.value && !value) {
+              e.target.value = tm[dateField] || '';
+              showToast('Enter a valid term date.', 'error');
+              return;
+            }
+            const startDate = dateField === 'startDate' ? value : tm.startDate;
+            const endDate = dateField === 'endDate' ? value : tm.endDate;
+            if (startDate && endDate && endDate < startDate) {
+              e.target.value = tm[dateField] || '';
+              showToast('The term end date must be on or after its start date.', 'error');
+              return;
+            }
+            tm[dateField] = value;
+            saveState();
+            renderYearsTermsModal();
+            renderActiveTab();
           }
         });
 
@@ -5825,6 +6042,7 @@
                yr.terms = [{ id: uid('term'), name: 'Term 1', classes: [] }];
              }
              yr.terms.forEach(tm => {
+               normalizeTermDateRange(tm);
                if (!Array.isArray(tm.classes)) tm.classes = [];
                if (!Array.isArray(tm.plannedSchedules)) tm.plannedSchedules = [];
                tm.classes.forEach(cls => {
@@ -6974,6 +7192,264 @@
         return (PRIORITY_RANK[a.priority] ?? 1) - (PRIORITY_RANK[b.priority] ?? 1);
       }
 
+      function renderTodayDashboard() {
+        const now = new Date();
+        const todayStr = getLocalDateStr(now);
+        const weekday = getWeekdayShortFromDate(todayStr);
+        const term = getActiveTerm();
+        const todayClasses = (term?.classes || [])
+          .filter(cls => (cls.days || []).includes(weekday))
+          .sort((a, b) => parseTimeToMinutes(a.startTime) - parseTimeToMinutes(b.startTime));
+        document.getElementById('todayScheduleSummary').textContent = `${getActiveYear()?.name || ''} · ${term?.name || 'Current term'}`;
+        document.getElementById('todayClassCount').textContent = `${todayClasses.length} ${todayClasses.length === 1 ? 'class' : 'classes'}`;
+        renderTodayCurrentClass(now, todayClasses);
+        const startHour = Math.min(7, ...todayClasses.map(cls => Math.floor(parseTimeToMinutes(cls.startTime) / 60)));
+        const endHour = Math.max(20, ...todayClasses.map(cls => Math.ceil(parseTimeToMinutes(cls.endTime, true) / 60)));
+        const pxPerHour = 48;
+        const topPadding = 16;
+        const timelineHeight = (endHour - startHour) * pxPerHour;
+        const classBlocks = todayClasses.map(cls => {
+          const top = topPadding + (parseTimeToMinutes(cls.startTime) - startHour * 60) * pxPerHour / 60;
+          const duration = Math.max(44, (parseTimeToMinutes(cls.endTime, true) - parseTimeToMinutes(cls.startTime)) * pxPerHour / 60);
+          const color = /^#[0-9a-fA-F]{6}$/.test(String(cls.color || '')) ? cls.color : '#4f46e5';
+          return `
+            <article class="absolute left-14 right-2 rounded-xl border border-slate-200/80 border-l-4 bg-white shadow-xs px-3 py-1.5 overflow-hidden flex flex-col justify-center" style="top:${top}px;height:${duration}px;border-left-color:${color}">
+              <div class="flex items-start justify-between gap-2 min-w-0">
+                <div class="min-w-0">
+                  <div class="flex items-center gap-1.5 flex-wrap">
+                    <span class="text-xs font-bold text-slate-900">${escapeHtml(cls.code)}</span>
+                    <span class="text-[11px] font-medium text-slate-600 truncate">${escapeHtml(cls.name)}</span>
+                  </div>
+                  <div class="text-[10px] text-slate-500 truncate">${escapeHtml(formatTime12h(cls.startTime))} – ${escapeHtml(formatTime12h(cls.endTime))}${cls.room ? ` · ${escapeHtml(cls.room)}` : ''}</div>
+                </div>
+              </div>
+            </article>
+          `;
+        }).join('');
+        document.getElementById('todayScheduleList').innerHTML = `
+          <div class="relative" data-today-timeline data-start-hour="${startHour}" data-end-hour="${endHour}" data-top-padding="${topPadding}" style="height:${timelineHeight + topPadding}px;">
+            ${Array.from({ length: endHour - startHour + 1 }, (_, index) => {
+              const hour = startHour + index;
+              const top = topPadding + index * pxPerHour;
+              return `
+                <div class="absolute inset-x-0 flex items-start pointer-events-none" style="top:${top}px;">
+                  <span class="w-14 pr-2 text-right text-[10px] font-medium text-slate-400 -mt-1.5 shrink-0">${escapeHtml(formatHourLabel(hour))}</span>
+                  <div class="flex-1 border-t border-slate-100"></div>
+                </div>
+              `;
+            }).join('')}
+            ${classBlocks}
+            ${todayClasses.length ? '' : '<div class="absolute left-16 right-2 top-1/2 -translate-y-1/2 text-center text-xs text-slate-400 pointer-events-none">No classes scheduled today</div>'}
+            <div id="todayTimeIndicator" data-px-per-hour="${pxPerHour}" class="absolute left-14 right-0 z-20 flex items-center pointer-events-none" style="top:${topPadding}px;">
+              <span id="todayTimeLabel" class="px-1.5 py-0.5 rounded-md bg-indigo-600 text-white text-[9px] font-bold shadow-sm -ml-0.5 shrink-0"></span>
+              <div class="w-2 h-2 rounded-full bg-indigo-600 -ml-1 shrink-0 ring-2 ring-white"></div>
+              <div class="flex-1 h-[2px] bg-indigo-600"></div>
+            </div>
+          </div>
+        `;
+        updateTodayTimelineMarker();
+
+        if (!todayTaskFilterManuallySelected && todayTaskFilter === 'due') {
+          const hasTaskDueToday = (state.tasks || []).some(task =>
+            doesTaskMatchActiveTerm(task) && !task.completed && task.dueDate === todayStr
+          );
+          if (!hasTaskDueToday) todayTaskFilter = 'week';
+        }
+
+        document.querySelectorAll('[data-today-task-filter]').forEach(button => {
+          const selected = button.dataset.todayTaskFilter === todayTaskFilter;
+          button.classList.toggle('bg-white', selected);
+          button.classList.toggle('text-slate-900', selected);
+          button.classList.toggle('shadow-xs', selected);
+          button.classList.toggle('text-slate-500', !selected);
+        });
+
+        const tomorrowStr = addDaysToDateStr(todayStr, 7);
+        const tasks = (state.tasks || []).filter(task => doesTaskMatchActiveTerm(task)).filter(task => {
+          if (todayTaskFilter === 'done') return task.completed;
+          if (task.completed || !task.dueDate) return false;
+          if (todayTaskFilter === 'week') return task.dueDate >= todayStr && task.dueDate < tomorrowStr;
+          return task.dueDate <= todayStr;
+        }).sort((a, b) => compareTasks(a, b));
+
+        document.getElementById('todayTasksList').innerHTML = tasks.length
+          ? tasks.map(task => {
+            const dueInfo = getTaskDueBadge(task);
+            const linked = findClassById(task.classId);
+            const doneSubtasks = (task.subtasks || []).filter(subtask => subtask.completed).length;
+            const expanded = expandedTaskIds.has(task.id);
+            return `
+              <article class="p-2.5 rounded-xl bg-slate-50/70 border border-slate-200/70 transition">
+                <div class="flex items-start gap-2.5">
+                  <input type="checkbox" data-toggle-task="${escapeHtml(task.id)}" ${task.completed ? 'checked' : ''} aria-label="Mark ${escapeHtml(task.title)} complete" class="mt-0.5 w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer shrink-0" />
+                  <div class="flex-1 min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="w-1.5 h-1.5 rounded-full shrink-0" style="background:${escapeHtml(getTaskAccentColor(task))}"></span>
+                      <span class="text-xs font-semibold truncate ${task.completed ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHtml(task.title)}</span>
+                    </div>
+                    <div class="flex items-center gap-1.5 mt-1 flex-wrap">
+                      <span class="text-[10px] font-semibold px-1.5 py-0.5 rounded border ${dueInfo.cls}">${escapeHtml(dueInfo.label)}</span>
+                      ${linked ? `<span class="px-1.5 py-0.5 rounded text-[9px] font-semibold border bg-slate-100 text-slate-700 border-slate-200">${escapeHtml(linked.cls.code)}</span>` : ''}
+                      ${(task.subtasks || []).length ? `<button type="button" data-toggle-task-expand="${escapeHtml(task.id)}" class="inline-flex items-center gap-0.5 text-[10px] font-semibold text-slate-500 hover:text-indigo-700"><svg class="w-3 h-3 transition-transform ${expanded ? 'rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg>${doneSubtasks}/${task.subtasks.length}</button>` : ''}
+                    </div>
+                    ${expanded && task.subtasks.length ? `
+                      <div class="mt-2 pl-2 border-l-2 border-slate-200 space-y-1">
+                        ${task.subtasks.map(subtask => `
+                          <label class="flex items-center gap-2 text-[11px] cursor-pointer ${subtask.completed ? 'text-slate-400 line-through' : 'text-slate-600'}">
+                            <input type="checkbox" data-toggle-subtask="${escapeHtml(task.id)}" data-subtask-id="${escapeHtml(subtask.id)}" ${subtask.completed ? 'checked' : ''} class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500" />
+                            <span>${escapeHtml(subtask.title)}</span>
+                          </label>
+                        `).join('')}
+                      </div>` : ''}
+                  </div>
+                  <button type="button" data-edit-task="${escapeHtml(task.id)}" class="p-1 text-[10px] font-semibold text-slate-500 hover:text-indigo-700 shrink-0">Edit</button>
+                </div>
+              </article>
+            `;
+          }).join('')
+          : `<div class="py-8 text-center text-xs text-slate-400">${todayTaskFilter === 'done' ? 'No completed tasks yet.' : todayTaskFilter === 'week' ? 'No tasks due this week.' : 'No tasks due today.'}</div>`;
+      }
+
+      function updateTodayTimelineMarker() {
+        const now = new Date();
+        renderTodayCurrentClass(now);
+        const indicator = document.getElementById('todayTimeIndicator');
+        const timeline = indicator?.closest('[data-today-timeline]');
+        if (!indicator || !timeline) return;
+        const minuteOfDay = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+        const startMinute = Number(timeline.dataset.startHour) * 60;
+        const endMinute = Number(timeline.dataset.endHour) * 60;
+        const pxPerHour = Number(indicator.dataset.pxPerHour);
+        const topPadding = Number(timeline.dataset.topPadding);
+        const top = topPadding + Math.max(0, Math.min((endMinute - startMinute) * pxPerHour / 60, (minuteOfDay - startMinute) * pxPerHour / 60));
+        indicator.style.top = `${top}px`;
+        document.getElementById('todayTimeLabel').textContent = formatTime12h(`${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`).replace(' ', '');
+      }
+
+      function renderTodayCurrentClass(now = new Date(), todayClasses = null) {
+        const container = document.getElementById('todayCurrentClassContent');
+        if (!container) return;
+        const title = document.getElementById('todayCurrentClassTitle');
+        const fullDateLabel = document.getElementById('todayCurrentClassDateFull');
+        const shortDateLabel = document.getElementById('todayCurrentClassDateShort');
+        const term = getActiveTerm();
+
+        if (!todayClasses) {
+          const today = getLocalDateStr(now);
+          const weekday = getWeekdayShortFromDate(today);
+          todayClasses = (term?.classes || [])
+            .filter(cls => (cls.days || []).includes(weekday))
+            .sort((a, b) => parseTimeToMinutes(a.startTime) - parseTimeToMinutes(b.startTime));
+        }
+
+        const minuteOfDay = now.getHours() * 60 + now.getMinutes() + now.getSeconds() / 60;
+        const activeClass = todayClasses.find(cls => {
+          const start = parseTimeToMinutes(cls.startTime);
+          const end = parseTimeToMinutes(cls.endTime, true);
+          return start <= minuteOfDay && minuteOfDay < end;
+        });
+        const activeStart = activeClass ? parseTimeToMinutes(activeClass.startTime) : -1;
+        const activeEnd = activeClass ? parseTimeToMinutes(activeClass.endTime, true) : -1;
+        const nextClass = todayClasses.find(cls => {
+          if (activeClass) return cls.id !== activeClass.id && parseTimeToMinutes(cls.startTime) >= activeEnd;
+          return parseTimeToMinutes(cls.startTime) > minuteOfDay;
+        });
+        const previousClass = !activeClass
+          ? todayClasses
+            .filter(cls => parseTimeToMinutes(cls.endTime, true) <= minuteOfDay)
+            .sort((a, b) => parseTimeToMinutes(b.endTime, true) - parseTimeToMinutes(a.endTime, true))[0]
+          : null;
+
+        const activeDuration = activeEnd - activeStart;
+        const progress = activeClass && activeDuration > 0
+          ? Math.round(Math.max(0, Math.min(100, ((minuteOfDay - activeStart) / activeDuration) * 100)))
+          : 0;
+        const minutesRemaining = activeClass ? Math.max(0, Math.ceil(activeEnd - minuteOfDay)) : 0;
+        const breakStart = previousClass ? parseTimeToMinutes(previousClass.endTime, true) : -1;
+        const breakEnd = nextClass ? parseTimeToMinutes(nextClass.startTime) : -1;
+        const breakDuration = breakEnd - breakStart;
+        const breakProgress = !activeClass && previousClass && nextClass && breakDuration > 0
+          ? Math.round(Math.max(0, Math.min(100, ((minuteOfDay - breakStart) / breakDuration) * 100)))
+          : null;
+        const minutesUntilNext = nextClass ? Math.max(0, Math.ceil(breakEnd - minuteOfDay)) : 0;
+        const classColor = activeClass && /^#[0-9a-fA-F]{6}$/.test(String(activeClass.color || ''))
+          ? activeClass.color
+          : '#4f46e5';
+        const breakColor = nextClass && /^#[0-9a-fA-F]{6}$/.test(String(nextClass.color || ''))
+          ? nextClass.color
+          : classColor;
+        const statusHeading = activeClass ? escapeHtml(activeClass.name) : 'Between classes';
+        const statusDescription = activeClass
+          ? `${escapeHtml(formatTime12h(activeClass.startTime))} – ${escapeHtml(formatTime12h(activeClass.endTime))}${activeClass.room ? ` · ${escapeHtml(activeClass.room)}` : ''}${activeClass.professor ? ` · ${escapeHtml(activeClass.professor)}` : ''}`
+          : nextClass ? 'Enjoy the break before your next class.' : 'There are no more classes on today’s schedule.';
+        const progressValue = activeClass ? progress : breakProgress;
+        const progressLabel = activeClass
+          ? `${progress}% elapsed`
+          : breakProgress !== null ? `${breakProgress}% break elapsed` : '';
+        const progressTimeLabel = activeClass
+          ? `${minutesRemaining} min${minutesRemaining === 1 ? '' : 's'} remaining`
+          : `${minutesUntilNext} min${minutesUntilNext === 1 ? '' : 's'} until next class`;
+        const progressColor = activeClass ? classColor : breakColor;
+        const progressMarkup = progressValue === null ? '' : `
+          <div class="mt-4">
+            <div class="mb-1.5 flex items-center justify-between text-[10px] font-semibold text-slate-500 dark:text-slate-400">
+              <span>${progressLabel}</span><span>${progressTimeLabel}</span>
+            </div>
+            <div class="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+              <div class="h-full rounded-full transition-[width] duration-500" style="width:${progressValue}%;background:${progressColor}"></div>
+            </div>
+          </div>`;
+        const titleLabel = activeClass ? 'HAPPENING NOW' : nextClass ? 'UP NEXT' : 'ALL DONE';
+        if (title) {
+          title.textContent = titleLabel;
+          title.setAttribute('data-text', titleLabel);
+        }
+        const weekNumber = getTermWeekNumber(term, now);
+        const fullWeekLabel = weekNumber === null ? 'WEEK N/A' : `WEEK ${weekNumber}`;
+        const shortWeekLabel = weekNumber === null ? 'W N/A' : `W${weekNumber}`;
+        const weekdayLong = now.toLocaleDateString('en-US', { weekday: 'long' }).toUpperCase();
+        const weekdayShort = now.toLocaleDateString('en-US', { weekday: 'short' }).toUpperCase();
+        const monthLong = now.toLocaleDateString('en-US', { month: 'long' }).toUpperCase();
+        const monthShort = now.toLocaleDateString('en-US', { month: 'short' }).toUpperCase();
+        const day = now.getDate();
+        const year = now.getFullYear();
+        const dateFull = `${weekdayLong} • ${fullWeekLabel} - ${monthLong} ${day}, ${year}`;
+        const dateShort = `${weekdayShort} • ${shortWeekLabel} - ${monthShort} ${day}`;
+        if (fullDateLabel) {
+          fullDateLabel.textContent = dateFull;
+          fullDateLabel.setAttribute('data-text', dateFull);
+          fullDateLabel.setAttribute('aria-label', dateFull);
+        }
+        if (shortDateLabel) {
+          shortDateLabel.textContent = dateShort;
+          shortDateLabel.setAttribute('data-text', dateShort);
+          shortDateLabel.setAttribute('aria-label', dateFull);
+        }
+
+        const upNextPanel = `
+          <div class="min-w-0 sm:w-64 sm:shrink-0 sm:border-l sm:border-slate-100 sm:pl-4 sm:text-right dark:border-slate-800">
+            <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Up Next</p>
+            ${nextClass
+              ? `<div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:justify-end"><span class="font-bold text-slate-800 dark:text-slate-200">${escapeHtml(nextClass.code)}</span><span class="text-slate-600 dark:text-slate-400">${escapeHtml(nextClass.name)}</span><span class="text-slate-500 dark:text-slate-400">${escapeHtml(formatTime12h(nextClass.startTime))}${nextClass.room ? ` · ${escapeHtml(nextClass.room)}` : ''}</span></div>`
+              : '<p class="mt-1 text-xs text-slate-500 dark:text-slate-400">No more classes today</p>'}
+          </div>`;
+
+        container.innerHTML = `
+          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+            <div class="min-w-0 flex-1 ${activeClass ? '' : 'sm:-translate-y-2'}">
+              ${activeClass ? `
+                <div class="flex flex-wrap items-center gap-2">
+                  <span class="text-xs font-bold text-slate-500 dark:text-slate-400">${escapeHtml(activeClass.code)}</span>
+                </div>` : ''}
+              <h3 class="mt-2 text-lg font-bold text-slate-900 dark:text-slate-100">${statusHeading}</h3>
+              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">${statusDescription}</p>
+              ${progressMarkup}
+            </div>
+            ${upNextPanel}
+          </div>
+        `;
+      }
+
       function updateTasksNavBadge() {
         const badge = document.getElementById('navTasksBadge');
         if (!badge) return;
@@ -7034,6 +7510,9 @@
         const prioBadge = PRIORITY_BADGE[task.priority] || PRIORITY_BADGE.medium;
         const scopeYr = state.years.find(y => y.id === task.yearId);
         const scopeTm = scopeYr?.terms?.find(tm => tm.id === task.termId);
+        const subtasks = task.subtasks || [];
+        const doneSubtasks = subtasks.filter(subtask => subtask.completed).length;
+        const expanded = expandedTaskIds.has(task.id);
         const scopeLabel = task.scope === 'general'
           ? 'General'
           : (scopeTm ? `${scopeTm.name}` : 'Term');
@@ -7060,7 +7539,17 @@
                   </span>
                 ` : ''}
                 <span class="font-medium px-2 py-0.5 rounded-lg bg-slate-50 text-slate-500 border border-slate-200/80">${escapeHtml(scopeLabel)}</span>
+                ${subtasks.length ? `<button type="button" data-toggle-task-expand="${escapeHtml(task.id)}" class="inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-lg bg-slate-50 text-slate-600 border border-slate-200/80 hover:text-indigo-700"><svg class="w-3 h-3 transition-transform ${expanded ? 'rotate-90' : ''}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/></svg>${doneSubtasks}/${subtasks.length} subtasks</button>` : ''}
               </div>
+              ${expanded && subtasks.length ? `
+                <div class="mt-2 pl-2 border-l-2 border-slate-200 space-y-1">
+                  ${subtasks.map(subtask => `
+                    <label class="flex items-center gap-2 text-[11px] cursor-pointer ${subtask.completed ? 'text-slate-400 line-through' : 'text-slate-600'}">
+                      <input type="checkbox" data-toggle-subtask="${escapeHtml(task.id)}" data-subtask-id="${escapeHtml(subtask.id)}" ${subtask.completed ? 'checked' : ''} class="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+                      <span>${escapeHtml(subtask.title)}</span>
+                    </label>
+                  `).join('')}
+                </div>` : ''}
             </div>
           </div>
         `;
@@ -7242,6 +7731,7 @@
           document.getElementById('taskDueTimeInput').value = editingTask.dueTime || '';
           document.getElementById('taskPrioritySelect').value = editingTask.priority || 'medium';
           document.getElementById('taskNotesInput').value = editingTask.notes || '';
+          document.getElementById('taskSubtasksInput').value = (editingTask.subtasks || []).map(subtask => subtask.title).join('\n');
           document.getElementById('taskCompletedInput').checked = Boolean(editingTask.completed);
           document.getElementById('taskCustomColorInput').value = editingTask.color || '';
           delBtn.classList.remove('hidden');
@@ -7250,6 +7740,7 @@
           document.getElementById('taskForm').reset();
           document.getElementById('taskIdInput').value = '';
           document.getElementById('taskPrioritySelect').value = 'medium';
+          document.getElementById('taskSubtasksInput').value = '';
           document.getElementById('taskCompletedInput').checked = false;
           document.getElementById('taskCustomColorInput').value = '';
           populateTaskModalDropdowns(null);
@@ -7278,6 +7769,16 @@
         });
       }
 
+      function toggleSubtaskCompletion(taskId, subtaskId, completed) {
+        const task = (state.tasks || []).find(item => item.id === taskId);
+        const subtask = task?.subtasks?.find(item => item.id === subtaskId);
+        if (!task || !subtask) return;
+        subtask.completed = completed;
+        saveState();
+        if (activeTab === 'today') renderTodayDashboard();
+        else if (activeTab === 'tasks') renderTasksTab();
+      }
+
       function bindTaskEvents() {
         document.getElementById('openAddTaskBtn').addEventListener('click', () => openTaskModal(null));
 
@@ -7304,6 +7805,11 @@
         document.getElementById('taskSearchInput').addEventListener('input', renderTasksTab);
 
         document.getElementById('tasksListContainer').addEventListener('change', e => {
+          const subtaskTaskId = e.target.dataset.toggleSubtask;
+          if (subtaskTaskId) {
+            toggleSubtaskCompletion(subtaskTaskId, e.target.dataset.subtaskId, e.target.checked);
+            return;
+          }
           const toggleId = e.target.dataset.toggleTask;
           if (!toggleId) return;
           const task = (state.tasks || []).find(t => t.id === toggleId);
@@ -7314,6 +7820,14 @@
         });
 
         document.getElementById('tasksListContainer').addEventListener('click', e => {
+          const expandBtn = e.target.closest('[data-toggle-task-expand]');
+          if (expandBtn) {
+            const taskId = expandBtn.dataset.toggleTaskExpand;
+            if (expandedTaskIds.has(taskId)) expandedTaskIds.delete(taskId);
+            else expandedTaskIds.add(taskId);
+            renderTasksTab();
+            return;
+          }
           const editBtn = e.target.closest('[data-edit-task]');
           if (editBtn) {
             openTaskModal(editBtn.dataset.editTask);
@@ -7323,6 +7837,42 @@
           if (delBtn) {
             deleteTaskWithUndo(delBtn.dataset.deleteTask);
           }
+        });
+
+        document.getElementById('todayDashboardBtn').addEventListener('click', () => switchTab('today'));
+        document.getElementById('todayAddTaskBtn').addEventListener('click', () => openTaskModal(null));
+        document.querySelectorAll('[data-today-task-filter]').forEach(button => {
+          button.addEventListener('click', () => {
+            todayTaskFilterManuallySelected = true;
+            todayTaskFilter = button.dataset.todayTaskFilter;
+            renderTodayDashboard();
+          });
+        });
+        document.getElementById('todayTasksList').addEventListener('change', e => {
+          const subtaskTaskId = e.target.dataset.toggleSubtask;
+          if (subtaskTaskId) {
+            toggleSubtaskCompletion(subtaskTaskId, e.target.dataset.subtaskId, e.target.checked);
+            return;
+          }
+          const taskId = e.target.dataset.toggleTask;
+          if (!taskId) return;
+          const task = (state.tasks || []).find(item => item.id === taskId);
+          if (!task) return;
+          task.completed = e.target.checked;
+          saveState();
+          renderTodayDashboard();
+        });
+        document.getElementById('todayTasksList').addEventListener('click', e => {
+          const expandBtn = e.target.closest('[data-toggle-task-expand]');
+          if (expandBtn) {
+            const taskId = expandBtn.dataset.toggleTaskExpand;
+            if (expandedTaskIds.has(taskId)) expandedTaskIds.delete(taskId);
+            else expandedTaskIds.add(taskId);
+            renderTodayDashboard();
+            return;
+          }
+          const editBtn = e.target.closest('[data-edit-task]');
+          if (editBtn) openTaskModal(editBtn.dataset.editTask);
         });
 
         // Build Task Color Swatches
@@ -7382,6 +7932,21 @@
           const existingId = document.getElementById('taskIdInput').value;
           const existing = existingId ? state.tasks.find(t => t.id === existingId) : null;
           const scopeChoice = document.getElementById('taskScopeSelect').value;
+          const previousSubtasks = existing?.subtasks || [];
+          const retainedSubtaskIds = new Set();
+          const subtasks = document.getElementById('taskSubtasksInput').value
+            .split(/\r?\n/)
+            .map(line => line.trim())
+            .filter(Boolean)
+            .map(subtaskTitle => {
+              const previous = previousSubtasks.find(subtask =>
+                subtask.title === subtaskTitle && !retainedSubtaskIds.has(subtask.id)
+              );
+              if (previous) retainedSubtaskIds.add(previous.id);
+              return previous
+                ? { ...previous, title: subtaskTitle }
+                : { id: uid('subtask'), title: subtaskTitle, completed: false };
+            });
 
           let scope = 'term';
           let yearId = getActiveYear()?.id || '';
@@ -7407,6 +7972,7 @@
             yearId,
             termId,
             notes: document.getElementById('taskNotesInput').value.trim(),
+            subtasks,
             completed: document.getElementById('taskCompletedInput').checked
           };
 
@@ -8491,7 +9057,8 @@
         bindTaskEvents();
         bindEventListeners();
         renderGlobalSelectors();
-        switchTab('schedule');
+        switchTab('today');
+        setInterval(updateTodayTimelineMarker, 30_000);
         updateTasksNavBadge();
       }
 
