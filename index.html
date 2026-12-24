@@ -82,7 +82,7 @@
       line-height: 1;
       text-transform: uppercase;
       white-space: nowrap;
-      color: #0b5cc4;
+      color: var(--app-accent-text, #0b5cc4);
       z-index: 10;
       pointer-events: none;
       user-select: none;
@@ -101,7 +101,7 @@
       paint-order: stroke fill;
       -webkit-text-stroke-linejoin: round;
     }
-    .dark .floating-card-date { color: #60a5fa; }
+    .dark .floating-card-date { color: var(--app-accent-light, #60a5fa); }
     .dark .floating-card-date::before {
       color: #0f172a;
       -webkit-text-stroke: 5px #0f172a;
@@ -114,6 +114,12 @@
     @media (min-width: 1280px) and (max-width: 1680px) {
       .floating-card-title { font-size: clamp(1.25rem, 1.65vw, 2.15rem); }
       .floating-card-date { font-size: clamp(0.62rem, 0.82vw, 0.86rem); }
+    }
+    .task-progress-arc { transition: stroke 0.25s ease; }
+    .task-progress-value { transition: color 0.25s ease; }
+    @media (prefers-reduced-motion: reduce) {
+      .task-progress-arc,
+      .task-progress-value { transition: none; }
     }
     #studyWorkspaceRoot.zen-mode #focus-sidebar { display: none !important; }
     #studyWorkspaceRoot.zen-mode #focus-main-grid {
@@ -447,6 +453,7 @@
                 </button>
               </div>
             </div>
+            <div id="todayTaskProgressSummary"></div>
             <div id="todayTasksList" class="space-y-2"></div>
           </div>
           <div class="min-w-0 p-4 sm:p-5 rounded-2xl bg-white border border-slate-200/80 shadow-xs">
@@ -924,6 +931,7 @@
     <!-- TAB 7: TASKS & TO-DO LIST                                             -->
     <!-- ===================================================================== -->
     <section id="tab-tasks" class="tab-panel hidden space-y-4">
+      <div id="tasksProgressSummary"></div>
       <!-- Quick Stats Row -->
       <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
         <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
@@ -1090,6 +1098,10 @@
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h11M4 11h8M4 16h5M19 5v14m-3-3 3 3 3-3" /></svg>
           <span>Sort</span>
         </button>
+        <button id="eventGroupToggle" type="button" aria-expanded="false" aria-controls="eventGroupPanel" class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="8" height="8" rx="1.5" /><rect x="13" y="3" width="8" height="8" rx="1.5" /><rect x="3" y="13" width="8" height="8" rx="1.5" /><rect x="13" y="13" width="8" height="8" rx="1.5" /></svg>
+          <span>Group</span>
+        </button>
         <div id="eventFiltersPanel" class="hidden basis-full flex-wrap items-center gap-2">
           <select id="eventFilterCategory" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
             <option value="all">All Categories</option>
@@ -1115,6 +1127,17 @@
             <option value="soonest">Soonest</option>
             <option value="category">Category</option>
             <option value="newest">Newest</option>
+          </select>
+        </div>
+        <div id="eventGroupPanel" class="hidden basis-full flex-wrap items-center gap-2">
+          <select id="eventGroupSelect" aria-label="Group events" class="bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700">
+            <option value="none">None</option>
+            <option value="category">Category</option>
+            <option value="term">Term</option>
+            <option value="class">Class</option>
+            <option value="date_day">Date · Day</option>
+            <option value="date_week">Date · Week</option>
+            <option value="date_month">Date · Month</option>
           </select>
         </div>
       </div>
@@ -3697,6 +3720,12 @@
       let activeTab = 'today';
       let todayTaskFilter = 'due';
       let todayTaskFilterManuallySelected = false;
+      const taskProgressRenderedValues = new Map();
+      const TASK_PROGRESS_CIRCUMFERENCE = 2 * Math.PI * 60;
+      const TASK_PROGRESS_ANIMATION_DURATION_MS = 700;
+      let taskProgressAnimationFrame = 0;
+      let taskProgressAnimationGeneration = 0;
+      let taskProgressReplayPending = false;
       let todayEventFilter = 'today';
       let todayEventFilterManuallySelected = false;
       const expandedTaskIds = new Set();
@@ -4118,6 +4147,11 @@
       }
 
       function switchTab(tabName, shouldRender = true) {
+        const previousTab = activeTab;
+        if (previousTab !== tabName) {
+          cancelTaskProgressAnimation();
+          taskProgressReplayPending = tabName === 'today' || tabName === 'tasks';
+        }
         const groupName = getGroupForTab(tabName);
         activeTab = tabName;
         if (lastTabByGroup[groupName] !== undefined) lastTabByGroup[groupName] = tabName;
@@ -5205,21 +5239,21 @@
           ` : '';
 
           return `
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden flex flex-col justify-between">
+            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden flex h-full flex-col">
               <div>
                 <!-- Class Card Header -->
-                <div class="p-4 border-b border-slate-100 flex flex-wrap items-start justify-between gap-2" style="border-left: 5px solid ${escapeHtml(cls.color)}">
-                  <div>
+                <div class="p-4 border-b border-slate-100 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4" style="border-left: 5px solid ${escapeHtml(cls.color)}">
+                  <div class="flex-1 min-w-0">
                     <div class="flex items-center gap-2">
                       <span class="text-base">${getIconEmoji(cls.icon)}</span>
                       <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">${escapeHtml(cls.code)}</span>
                       <span class="text-[11px] px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 font-semibold">Pass: ${Number(cls.scale?.passingGrade ?? 60)}%</span>
                     </div>
-                    <h3 class="text-base font-bold text-slate-900 mt-0.5">${escapeHtml(cls.name)}</h3>
+                    <h3 class="text-base font-bold text-slate-900 mt-0.5 leading-snug break-words line-clamp-2" title="${escapeHtml(cls.name)}">${escapeHtml(cls.name)}</h3>
                   </div>
 
-                  <div class="flex items-center gap-2">
-                    <div class="text-right">
+                  <div class="shrink-0 flex items-center gap-3 sm:justify-end">
+                    <div class="text-right tabular-nums">
                       <div class="text-lg font-extrabold text-slate-900 leading-none">${info.currentPercentage.toFixed(2)}%</div>
                       <div class="mt-1">${weightWarning}</div>
                     </div>
@@ -5250,7 +5284,7 @@
               </div>
 
               <!-- Add Assessment Inline Form + Configure Scale Footer -->
-              <div class="p-3.5 bg-slate-50/70 border-t border-slate-100 space-y-2.5">
+              <div class="mt-auto p-3.5 bg-slate-50/70 border-t border-slate-100 space-y-2.5">
                 ${templateBarHtml}
                 <form data-add-assess-form="${escapeHtml(cls.id)}" class="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
                   <input type="text" name="name" required placeholder="Name (e.g., QUIZ # or Exam)" class="flex-1 min-w-[130px] bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
@@ -7194,6 +7228,13 @@
         return { label: `${formatShortMonthDay(task.dueDate)}${timePart}`, cls: 'bg-slate-100 text-slate-700 border-slate-200' };
       }
 
+      function doesTaskMatchDashboardDateFilter(task, filter, todayStr, weekEndStr) {
+        if (!task.dueDate) return false;
+        if (filter === 'upcoming') return task.dueDate > todayStr;
+        if (filter === 'week') return task.dueDate >= todayStr && task.dueDate < weekEndStr;
+        return task.dueDate <= todayStr;
+      }
+
       function compareTasks(a, b, sortMode = 'due') {
         const doneDiff = Number(Boolean(a.completed)) - Number(Boolean(b.completed));
         if (doneDiff !== 0) return doneDiff;
@@ -7212,6 +7253,155 @@
         if (!a.dueTime && b.dueTime) return 1;
         if (a.dueTime !== b.dueTime) return a.dueTime.localeCompare(b.dueTime);
         return (PRIORITY_RANK[a.priority] ?? 1) - (PRIORITY_RANK[b.priority] ?? 1);
+      }
+
+      function cancelTaskProgressAnimation() {
+        taskProgressAnimationGeneration += 1;
+        if (taskProgressAnimationFrame) {
+          cancelAnimationFrame(taskProgressAnimationFrame);
+          taskProgressAnimationFrame = 0;
+        }
+      }
+
+      function animateTaskProgressRings(container) {
+        const rings = Array.from(container.querySelectorAll('[data-task-progress-ring]'));
+        const replayFromZero = taskProgressReplayPending;
+        taskProgressReplayPending = false;
+        cancelTaskProgressAnimation();
+        if (rings.length === 0) return;
+
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const animatedRings = [];
+        rings.forEach(ring => {
+          const key = ring.dataset.taskProgressRing;
+          const target = Math.min(1, Math.max(0, Number(ring.dataset.progressTarget) || 0));
+          const targetPct = Number(ring.dataset.progressTargetPct) || 0;
+          const arc = ring.querySelector('.task-progress-arc');
+          const value = ring.querySelector('.task-progress-value');
+          if (!arc || !value) return;
+
+          const start = replayFromZero ? 0 : (taskProgressRenderedValues.get(key) || 0);
+          taskProgressRenderedValues.set(key, start);
+          arc.style.strokeDashoffset = String(TASK_PROGRESS_CIRCUMFERENCE * (1 - start));
+          arc.style.strokeOpacity = start > 0.001 ? '1' : '0';
+          value.textContent = `${Math.round(start * 100)}%`;
+
+          if (reduceMotion || Math.abs(target - start) < 0.000001) {
+            taskProgressRenderedValues.set(key, target);
+            arc.style.strokeDashoffset = String(TASK_PROGRESS_CIRCUMFERENCE * (1 - target));
+            arc.style.strokeOpacity = target > 0.001 ? '1' : '0';
+            value.textContent = `${targetPct}%`;
+            return;
+          }
+
+          animatedRings.push({ key, arc, value, start, target, targetPct });
+        });
+
+        if (animatedRings.length === 0) return;
+        const generation = taskProgressAnimationGeneration;
+        let startedAt = null;
+        const animateFrame = timestamp => {
+          if (generation !== taskProgressAnimationGeneration) return;
+          if (startedAt === null) startedAt = timestamp;
+          const elapsed = Math.min(1, (timestamp - startedAt) / TASK_PROGRESS_ANIMATION_DURATION_MS);
+          const eased = 1 - Math.pow(1 - elapsed, 3);
+
+          animatedRings.forEach(({ key, arc, value, start, target }) => {
+            const current = start + (target - start) * eased;
+            taskProgressRenderedValues.set(key, current);
+            arc.style.strokeDashoffset = String(TASK_PROGRESS_CIRCUMFERENCE * (1 - current));
+            arc.style.strokeOpacity = current > 0.001 ? '1' : '0';
+            value.textContent = `${Math.round(current * 100)}%`;
+          });
+
+          if (elapsed < 1) {
+            taskProgressAnimationFrame = requestAnimationFrame(animateFrame);
+            return;
+          }
+
+          animatedRings.forEach(({ key, arc, value, target, targetPct }) => {
+            taskProgressRenderedValues.set(key, target);
+            arc.style.strokeDashoffset = String(TASK_PROGRESS_CIRCUMFERENCE * (1 - target));
+            arc.style.strokeOpacity = target > 0.001 ? '1' : '0';
+            value.textContent = `${targetPct}%`;
+          });
+          taskProgressAnimationFrame = 0;
+        };
+        taskProgressAnimationFrame = requestAnimationFrame(animateFrame);
+      }
+
+      function renderTaskProgressRingHtml(filter, ringKey) {
+        const todayStr = getLocalDateStr();
+        const weekEndStr = addDaysToDateStr(todayStr, 7);
+        const scopedTasks = (state.tasks || []).filter(task =>
+          doesTaskMatchActiveTerm(task) &&
+          doesTaskMatchDashboardDateFilter(task, filter, todayStr, weekEndStr)
+        );
+        const total = scopedTasks.length;
+        const completed = scopedTasks.filter(task => task.completed).length;
+        const progress = total > 0 ? Math.min(1, Math.max(0, completed / total)) : 1;
+        const pct = Math.round(progress * 100);
+        const circumference = TASK_PROGRESS_CIRCUMFERENCE;
+        const dashOffset = circumference * (1 - progress);
+        const scopeLabels = { due: 'Today', week: 'This Week', upcoming: 'Upcoming' };
+        const scopeLabel = scopeLabels[filter] || 'Tasks';
+        const isComplete = total > 0 && completed === total;
+        const ringSubtitle = total === 0 ? 'No tasks' : isComplete ? 'All done!' : `${completed} of ${total} done`;
+        const progressDescription = total === 0
+          ? 'No tasks, shown as 100 percent'
+          : `${completed} of ${total} tasks completed`;
+        const valueTone = progress === 0 ? 'text-slate-500 dark:text-slate-400' : '';
+        const valueStyle = progress > 0
+          ? 'style="color: var(--app-accent-text, #4338ca)"'
+          : '';
+        const subtitleStyle = isComplete
+          ? 'style="color: var(--app-accent-text, #4338ca)"'
+          : '';
+
+        return `
+          <div class="relative h-32 w-32 sm:h-36 sm:w-36" data-task-progress-ring="${ringKey}" data-progress-target="${progress}" data-progress-target-pct="${pct}" role="progressbar" aria-valuenow="${pct}" aria-valuemin="0" aria-valuemax="100" aria-valuetext="${progressDescription}" aria-label="${scopeLabel} task completion: ${progressDescription}">
+            <svg viewBox="0 0 144 144" class="h-full w-full" aria-hidden="true" focusable="false">
+              <circle cx="72" cy="72" r="60" fill="none" stroke-width="11" class="stroke-slate-200 dark:stroke-slate-700/80"></circle>
+              <circle cx="72" cy="72" r="60" fill="none" stroke-width="11" stroke-linecap="round" transform="rotate(-90 72 72)" stroke-dasharray="${circumference}" stroke-dashoffset="${dashOffset}" stroke-opacity="${progress > 0 ? 1 : 0}" stroke="var(--app-accent, #4f46e5)" class="task-progress-arc motion-reduce:transition-none"></circle>
+            </svg>
+            <div aria-hidden="true" class="absolute inset-0 flex flex-col items-center justify-center">
+              <span class="task-progress-value text-3xl font-extrabold tabular-nums leading-none ${valueTone}" ${valueStyle}>${pct}%</span>
+              <span class="mt-1 text-[10px] font-medium tabular-nums text-slate-500 dark:text-slate-400" ${subtitleStyle}>${ringSubtitle}</span>
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTaskProgressSummaryHtml(filter = todayTaskFilter) {
+        return `
+          <div class="pb-3 mb-2 border-b border-slate-200/80 dark:border-slate-700">
+            <div class="flex justify-center pt-1 pb-3">
+              ${renderTaskProgressRingHtml(filter, 'today')}
+            </div>
+          </div>
+        `;
+      }
+
+      function renderTaskProgressOverviewHtml() {
+        const filters = [
+          ['due', 'Today'],
+          ['week', 'This Week'],
+          ['upcoming', 'Upcoming']
+        ];
+        return `
+          <div class="pb-3 mb-2 border-b border-slate-200/80 dark:border-slate-700">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-2">
+              ${filters.map(([filter, label]) => `
+                <section class="flex flex-col items-center">
+                  <h3 class="text-xs font-semibold text-slate-600 dark:text-slate-300">${label}</h3>
+                  <div class="flex justify-center pt-1 pb-3">
+                    ${renderTaskProgressRingHtml(filter, `tasks-${filter}`)}
+                  </div>
+                </section>
+              `).join('')}
+            </div>
+          </div>
+        `;
       }
 
       function renderTodayDashboard() {
@@ -7280,20 +7470,21 @@
 
         document.querySelectorAll('[data-today-task-filter]').forEach(button => {
           const selected = button.dataset.todayTaskFilter === todayTaskFilter;
+          button.setAttribute('aria-pressed', String(selected));
           button.classList.toggle('bg-white', selected);
           button.classList.toggle('text-slate-900', selected);
           button.classList.toggle('shadow-xs', selected);
           button.classList.toggle('text-slate-500', !selected);
         });
 
-        const tomorrowStr = addDaysToDateStr(todayStr, 7);
+        const weekEndStr = addDaysToDateStr(todayStr, 7);
         const tasks = (state.tasks || []).filter(task => doesTaskMatchActiveTerm(task)).filter(task => {
-          if (task.completed || !task.dueDate) return false;
-          if (todayTaskFilter === 'upcoming') return task.dueDate > todayStr;
-          if (todayTaskFilter === 'week') return task.dueDate >= todayStr && task.dueDate < tomorrowStr;
-          return task.dueDate <= todayStr;
+          return !task.completed && doesTaskMatchDashboardDateFilter(task, todayTaskFilter, todayStr, weekEndStr);
         }).sort((a, b) => compareTasks(a, b));
 
+        const progressSummary = document.getElementById('todayTaskProgressSummary');
+        progressSummary.innerHTML = renderTaskProgressSummaryHtml();
+        animateTaskProgressRings(progressSummary);
         document.getElementById('todayTasksList').innerHTML = tasks.length
           ? tasks.map(task => {
             const dueInfo = getTaskDueBadge(task);
@@ -7943,6 +8134,9 @@
 
       function renderTasksTab() {
         state.tasks = Array.isArray(state.tasks) ? state.tasks : [];
+        const progressSummary = document.getElementById('tasksProgressSummary');
+        progressSummary.innerHTML = renderTaskProgressOverviewHtml();
+        animateTaskProgressRings(progressSummary);
         const scopeFilter = document.getElementById('taskFilterScope').value;
         const statusFilter = document.getElementById('taskFilterStatus').value;
         const priorityFilter = document.getElementById('taskFilterPriority').value;
@@ -8751,10 +8945,88 @@
         return compareEventsForDay(a, b);
       }
 
+      function getEventGroupsForDisplay(events, groupBy) {
+        const groups = new Map();
+        const categories = getEventCategories();
+        const addToGroup = (key, label, sortValue, event) => {
+          if (!groups.has(key)) groups.set(key, { key, label, sortValue, events: [] });
+          groups.get(key).events.push(event);
+        };
+
+        events.forEach(event => {
+          if (groupBy === 'category') {
+            const categoryIndex = categories.findIndex(category => category.id === event.category);
+            const category = getEventCategoryMeta(event.category);
+            addToGroup(
+              event.category || category.id,
+              `${category.emoji} ${category.label}`,
+              String(categoryIndex < 0 ? categories.length : categoryIndex).padStart(3, '0'),
+              event
+            );
+            return;
+          }
+
+          if (groupBy === 'term') {
+            if (event.scope === 'general') {
+              addToGroup('general', 'General / No Term', '\uffff', event);
+              return;
+            }
+            const year = state.years.find(item => item.id === event.yearId);
+            const term = year?.terms.find(item => item.id === event.termId);
+            const available = Boolean(year && term);
+            const key = available ? `${year.id}:${term.id}` : 'unavailable-term';
+            const label = available ? `${term.name} — AY ${year.name}` : 'Unavailable term';
+            addToGroup(key, label, available ? `${year.name} ${term.name}` : '\uffff', event);
+            return;
+          }
+
+          if (groupBy === 'class') {
+            const linked = findClassById(event.classId);
+            const label = linked
+              ? `${linked.cls.code} — ${linked.cls.name}${linked.term?.name ? ` · ${linked.term.name}` : ''}`
+              : (event.classId ? 'Unavailable class' : 'No linked class');
+            const key = linked ? event.classId : (event.classId ? 'unavailable-class' : 'unlinked-class');
+            addToGroup(key, label, linked ? label.toLowerCase() : '\uffff', event);
+            return;
+          }
+
+          const dateMode = groupBy.slice('date_'.length);
+          if (event.scheduleType === 'weekly') {
+            addToGroup('weekly-repeating', 'Weekly Repeating', '9999-12-30', event);
+            return;
+          }
+          if (!event.date) {
+            addToGroup('no-date', 'No Date', '9999-12-31', event);
+            return;
+          }
+
+          if (dateMode === 'month') {
+            const monthKey = event.date.slice(0, 7);
+            const [year, month] = monthKey.split('-').map(Number);
+            const monthLabel = new Date(year, month - 1, 1).toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+            addToGroup(monthKey, monthLabel, monthKey, event);
+          } else if (dateMode === 'week') {
+            const weekDates = getWeekDatesFor(event.date);
+            addToGroup(
+              weekDates.Mon,
+              `Week of ${parseLocalDate(weekDates.Mon).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} – ${parseLocalDate(weekDates.Sun).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}`,
+              weekDates.Mon,
+              event
+            );
+          } else {
+            const dayLabel = parseLocalDate(event.date).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' });
+            addToGroup(event.date, dayLabel, event.date, event);
+          }
+        });
+
+        return [...groups.values()].sort((a, b) => a.sortValue.localeCompare(b.sortValue, undefined, { numeric: true }));
+      }
+
       function renderEventsTab() {
         state.events = Array.isArray(state.events) ? state.events : [];
 
         const scopeFilter = document.getElementById('eventFilterScope').value;
+        const groupMode = document.getElementById('eventGroupSelect').value || 'none';
         const catFilterSelect = document.getElementById('eventFilterCategory');
         const prevCatFilter = catFilterSelect.value || 'all';
         catFilterSelect.innerHTML = [
@@ -8854,7 +9126,7 @@
           return;
         }
 
-        container.innerHTML = visibleEvents.map(ev => {
+        const renderEventCardHtml = ev => {
           const whenInfo = getEventWhenBadge(ev);
           const color = getEventAccentColor(ev);
           const meta = getEventCategoryMeta(ev.category);
@@ -8890,7 +9162,21 @@
               </div>
             </div>
           `;
-        }).join('');
+        };
+
+        if (groupMode === 'none') {
+          container.innerHTML = visibleEvents.map(renderEventCardHtml).join('');
+        } else {
+          container.innerHTML = getEventGroupsForDisplay(visibleEvents, groupMode).map(group => `
+            <section class="space-y-2.5">
+              <div class="flex items-center justify-between px-1 pt-1">
+                <h3 class="text-xs font-bold uppercase tracking-wide text-slate-600">${escapeHtml(group.label)}</h3>
+                <span class="text-[10px] font-semibold text-slate-400">${group.events.length}</span>
+              </div>
+              ${group.events.map(renderEventCardHtml).join('')}
+            </section>
+          `).join('');
+        }
       }
 
       function syncEventTimeVisibility() {
@@ -9095,6 +9381,15 @@
           eventSortPanel.classList.toggle('flex', !expanded);
         });
 
+        const eventGroupToggle = document.getElementById('eventGroupToggle');
+        const eventGroupPanel = document.getElementById('eventGroupPanel');
+        eventGroupToggle.addEventListener('click', () => {
+          const expanded = eventGroupToggle.getAttribute('aria-expanded') === 'true';
+          eventGroupToggle.setAttribute('aria-expanded', String(!expanded));
+          eventGroupPanel.classList.toggle('hidden', expanded);
+          eventGroupPanel.classList.toggle('flex', !expanded);
+        });
+
         const statsSettingsButton = document.getElementById('toggleEventStatsSettingsBtn');
         const statsSettingsPanel = document.getElementById('eventStatsSettingsPanel');
         statsSettingsButton.addEventListener('click', () => {
@@ -9281,7 +9576,7 @@
           showToast('Default event categories restored.', 'info');
         });
 
-        ['eventFilterCategory', 'eventFilterType', 'eventFilterScope', 'eventFilterClass', 'eventSortSelect'].forEach(id => {
+        ['eventFilterCategory', 'eventFilterType', 'eventFilterScope', 'eventFilterClass', 'eventSortSelect', 'eventGroupSelect'].forEach(id => {
           document.getElementById(id).addEventListener('change', renderEventsTab);
         });
         document.getElementById('eventSearchInput').addEventListener('input', renderEventsTab);
