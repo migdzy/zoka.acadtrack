@@ -39,6 +39,249 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
     .tabular-nums { font-variant-numeric: tabular-nums; }
+    .cgpa-term-region {
+      display: grid;
+      grid-template-rows: 1fr;
+      overflow: hidden;
+      transition: grid-template-rows 240ms ease;
+    }
+    .cgpa-term-region.is-collapsed { grid-template-rows: 0fr; }
+    .cgpa-term-region.cgpa-menu-open {
+      position: relative;
+      z-index: 40;
+      overflow: visible;
+    }
+    .cgpa-year-card.cgpa-menu-open { z-index: 50; }
+    .cgpa-term-card.cgpa-menu-open { z-index: 50; }
+    @media (prefers-reduced-motion: reduce) {
+      .cgpa-term-region { transition: none; }
+    }
+    .templates-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(15, 23, 42, 0.06);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .templates-backdrop[data-open="true"] {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .templates-dock {
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 50;
+      width: min(440px, calc(100vw - 40px));
+      height: 100vh;
+      height: 100dvh;
+      overflow: visible;
+      border-radius: 0 14px 14px 0;
+      border-top: 1px solid #e2e8f0;
+      border-bottom: 1px solid #e2e8f0;
+      background-color: #ffffff;
+      user-select: none;
+      box-shadow: none;
+      transform: translateX(-100%);
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+      pointer-events: none;
+    }
+    .templates-dock[hidden] { display: none; }
+    .templates-dock[data-open="true"] {
+      transform: translateX(0);
+      box-shadow: 4px 8px 24px rgba(15, 23, 42, 0.12);
+      pointer-events: auto;
+    }
+    .templates-panel {
+      display: flex;
+      width: 100%;
+      height: 100%;
+      min-width: 0;
+      flex-direction: column;
+      background-color: transparent;
+    }
+    .templates-panel-header {
+      display: flex;
+      flex-shrink: 0;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 16px;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .templates-panel-tabs {
+      display: flex;
+      align-items: flex-end;
+      flex-shrink: 0;
+      gap: 14px;
+      padding: 8px 18px 0;
+      border-bottom: 1px solid #f1f5f9;
+    }
+    .templates-panel-tabs > [role="tab"] {
+      position: relative;
+      display: inline-flex;
+      flex: 0 0 auto;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 2px 10px;
+      border: none;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      color: #64748b;
+      font-size: 12.5px;
+      font-weight: 500;
+      line-height: 1;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: color 160ms ease;
+    }
+    .templates-panel-tabs > [role="tab"]:not(.active):hover {
+      color: #0f172a;
+    }
+    .templates-panel-tabs > [role="tab"].active {
+      color: #0f172a;
+      font-weight: 600;
+    }
+    .templates-panel-tabs > [role="tab"]::after {
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 2px;
+      background: transparent;
+      content: '';
+    }
+    .templates-panel-tabs > [role="tab"].active::after {
+      background: var(--app-accent);
+    }
+    .templates-panel-tabs > [role="tab"] svg { flex-shrink: 0; }
+    #templateCountBadge,
+    #assessTemplateCountBadge {
+      display: inline;
+      white-space: nowrap;
+    }
+    @media (max-width: 480px) {
+      .templates-panel-tabs {
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .templates-panel-tabs::-webkit-scrollbar { display: none; }
+    }
+    .templates-panel-body {
+      display: flex;
+      flex-direction: column;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 14px 16px;
+    }
+    .templates-panel-tabpanel {
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .templates-panel-tabpanel[hidden] { display: none; }
+    #templatesManagerBody,
+    .templates-panel-tabpanel > .p-5 {
+      padding: 0;
+    }
+    #templatesManagerBody,
+    #templatesManagerBody > div {
+      width: 100%;
+      min-width: 0;
+    }
+    #templatesManagerBody > div > div:first-child,
+    #templatesManagerBody > div > div:first-child > div:first-child {
+      min-width: 0;
+    }
+    #templatesManagerBody [data-rename-template] {
+      min-width: 0;
+    }
+    .templates-panel-tabpanel #addAssessTemplateForm > div {
+      flex-direction: column;
+    }
+    .templates-panel-tabpanel #addAssessTemplateForm input {
+      width: 100%;
+      min-width: 0;
+    }
+    .templates-panel-tabpanel #assessmentTemplatesList > div {
+      flex-wrap: wrap;
+    }
+    .templates-panel-tabpanel #assessmentTemplatesList > div > input {
+      flex: 1 1 100%;
+      min-width: 0;
+    }
+    .templates-panel-tabpanel #assessmentTemplatesList > div > div {
+      margin-left: auto;
+    }
+    .templates-tab {
+      position: absolute;
+      top: 50%;
+      left: 100%;
+      display: flex;
+      width: 40px;
+      flex-shrink: 0;
+      height: 228px;
+      max-height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 14px 0;
+      border: none;
+      border-radius: 0 12px 12px 0;
+      outline: none;
+      background: var(--app-accent, #4f46e5);
+      color: #ffffff;
+      cursor: pointer;
+      pointer-events: auto;
+      transition: background-color 160ms ease;
+      transform: translateY(-50%);
+    }
+    .templates-tab:hover { background: var(--app-accent-hover, #4338ca); }
+    .templates-tab:active { background: var(--app-accent-hover, #4338ca); filter: brightness(0.92); }
+    .templates-tab:focus { outline: none; box-shadow: none; }
+    .templates-tab:focus-visible { box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.45); }
+    .templates-tab-chevron {
+      width: 16px;
+      height: 16px;
+      transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .templates-dock[data-open="true"] .templates-tab-chevron { transform: rotate(180deg); }
+    .templates-tab-label {
+      writing-mode: vertical-rl;
+      transform: rotate(180deg);
+      white-space: nowrap;
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      line-height: 1;
+    }
+    .templates-tab-count {
+      display: inline-flex;
+      min-width: 18px;
+      height: 18px;
+      align-items: center;
+      justify-content: center;
+      padding: 0 4px;
+      border-radius: 9999px;
+      background: rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .templates-tab-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      transform: translateY(4px);
+    }
     .roadmap-item.dragging { opacity: 0.45; transform: scale(0.98); }
     .roadmap-item.drag-over { border-top: 2.5px solid var(--subject-color, #6366f1); }
     .timer-ring-progress { transition: stroke-dashoffset 0.35s linear, stroke 0.25s ease; }
@@ -290,17 +533,6 @@
 
       <!-- JSON Backup / Restore & Demo Controls -->
       <div class="relative flex items-center gap-1.5 order-2 lg:order-3">
-        <button id="exportJsonBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-lg shadow-2xs transition cursor-pointer" title="Download full JSON backup">
-          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-          <span class="hidden sm:inline">Export JSON</span>
-          <span class="sm:hidden">Export</span>
-        </button>
-        <label for="importJsonInput" class="inline-flex items-center gap-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-2.5 py-1.5 rounded-lg shadow-2xs transition cursor-pointer" title="Restore from JSON backup">
-          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
-          <span class="hidden sm:inline">Import JSON</span>
-          <span class="sm:hidden">Import</span>
-          <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
-        </label>
         <div class="relative">
           <button id="settingsBtn" type="button" aria-label="Settings" aria-controls="settingsPanel" aria-expanded="false" class="inline-flex items-center justify-center w-9 h-9 text-slate-600 bg-white hover:bg-slate-50 border border-slate-200 rounded-lg transition cursor-pointer" title="Settings">
             <svg class="w-3.5 h-3.5" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
@@ -315,6 +547,22 @@
                 <button type="button" data-accent-choice="teal" aria-pressed="false" class="settings-accent-choice inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><span class="h-3 w-3 rounded-full" style="background-color:#0d9488"></span>Teal</button>
                 <button type="button" data-accent-choice="rose" aria-pressed="false" class="settings-accent-choice inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><span class="h-3 w-3 rounded-full" style="background-color:#e11d48"></span>Rose</button>
                 <button type="button" data-accent-choice="amber" aria-pressed="false" class="settings-accent-choice inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-2 py-1.5 text-xs font-medium text-slate-700 hover:bg-slate-50"><span class="h-3 w-3 rounded-full" style="background-color:#d97706"></span>Amber</button>
+              </div>
+            </div>
+            <div class="border-t border-slate-200 pt-3 space-y-2">
+              <p class="text-xs font-semibold text-slate-600">Data backup</p>
+              <div class="grid grid-cols-2 gap-2">
+                <button id="exportJsonBtn" type="button" aria-label="Export full JSON backup" class="inline-flex w-full items-center justify-center gap-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-2 py-2 rounded-lg shadow-2xs transition cursor-pointer" title="Download full JSON backup">
+                  <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+                  <span class="hidden sm:inline">Export JSON</span>
+                  <span class="sm:hidden">Export</span>
+                </button>
+                <label for="importJsonInput" class="inline-flex w-full items-center justify-center gap-1.5 text-xs font-semibold text-slate-700 bg-white hover:bg-slate-50 border border-slate-200 px-2 py-2 rounded-lg shadow-2xs transition cursor-pointer" title="Restore from JSON backup">
+                  <svg class="w-3.5 h-3.5 text-slate-500 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
+                  <span class="hidden sm:inline">Import JSON</span>
+                  <span class="sm:hidden">Import</span>
+                  <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
+                </label>
               </div>
             </div>
             <div class="border-t border-slate-200 pt-3">
@@ -679,18 +927,14 @@
     <!-- ===================================================================== -->
     <!-- TAB 2: CLASS GRADES & GRADING SCALE TEMPLATES                         -->
     <!-- ===================================================================== -->
-    <section id="tab-grades" class="tab-panel hidden space-y-5">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 class="text-base sm:text-lg font-bold text-slate-900">Class Grades &amp; Grading Scale Templates</h2>
-          <p class="text-xs sm:text-sm text-slate-500">Track weighted assessments and configure per-class GPA conversion curves (<span class="font-semibold text-slate-700">4.0, 3.5, 3.0, 2.5, 2.0, 1.5, 1.0, 0.0</span>).</p>
-        </div>
+    <section id="tab-grades" class="tab-panel hidden space-y-5 pl-12 sm:pl-14">
+      <div class="bg-white rounded-2xl border border-slate-200 p-4 sm:p-5 shadow-2xs flex flex-wrap items-center justify-end gap-3">
         <div class="flex items-center gap-2">
-          <button id="openTemplatesManagerBtn" type="button" class="inline-flex items-center gap-1.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
+          <button id="openTemplatesManagerBtn" type="button" role="tab" data-template-tab="scale" aria-selected="true" aria-controls="scaleTemplatesTabPanel" tabindex="0" class="active">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
             <span>Manage Scale Templates (<span id="templateCountBadge">0</span>)</span>
           </button>
-          <button id="openAssessTemplatesBtn" type="button" class="inline-flex items-center gap-1.5 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs sm:text-sm font-semibold px-3.5 py-2 rounded-xl transition cursor-pointer">
+          <button id="openAssessTemplatesBtn" type="button" role="tab" data-template-tab="assessment" aria-selected="false" aria-controls="assessmentTemplatesTabPanel" tabindex="-1">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
             <span>Assessment Templates (<span id="assessTemplateCountBadge">0</span>)</span>
           </button>
@@ -706,17 +950,17 @@
     <section id="tab-termGpa" class="tab-panel hidden space-y-5">
       <!-- Summary Hero & Earned Honors Card -->
       <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <div class="bg-white rounded-2xl border border-slate-200 p-5 shadow-2xs flex flex-col justify-between">
+        <div class="bg-gradient-to-r from-indigo-600 to-violet-700 rounded-2xl border border-white/15 p-5 text-white shadow-md flex flex-col justify-between">
           <div>
-            <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Active Term Weighted GPA</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-200">Active Term Weighted GPA</span>
             <div class="mt-2 flex items-baseline gap-3">
-              <span id="termGpaBigDisplay" class="text-4xl sm:text-5xl font-extrabold text-indigo-600 tracking-tight">0.000</span>
-              <span class="text-sm font-semibold text-slate-500">/ 4.000</span>
+              <span id="termGpaBigDisplay" class="text-4xl sm:text-5xl font-extrabold text-white tracking-tight">0.000</span>
+              <span class="text-sm font-semibold text-indigo-200">/ 4.000</span>
             </div>
           </div>
-          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-600">
-            <span>Total Units: <strong id="termTotalUnitsDisplay" class="text-slate-900">0</strong></span>
-            <span>Lowest Course GPA: <strong id="termLowestGpaDisplay" class="text-slate-900">—</strong></span>
+          <div class="mt-4 pt-3 border-t border-white/20 flex items-center justify-between text-xs text-indigo-100">
+            <span>Total Units: <strong id="termTotalUnitsDisplay" class="text-white">0</strong></span>
+            <span>Lowest Course GPA: <strong id="termLowestGpaDisplay" class="text-white">—</strong></span>
           </div>
         </div>
 
@@ -726,7 +970,7 @@
               <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Academic Standing &amp; Honors Evaluation</span>
               <div id="earnedHonorBadgeContainer" class="mt-2"></div>
             </div>
-            <button id="openHonorsModalBtn" type="button" class="inline-flex items-center gap-1.5 bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-2xs transition cursor-pointer">
+            <button id="openHonorsModalBtn" type="button" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-3.5 py-2 rounded-xl shadow-2xs transition cursor-pointer">
               <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
               <span>Configure Honors</span>
             </button>
@@ -773,7 +1017,7 @@
             <span id="overallCgpaDisplay" class="text-4xl sm:text-5xl font-extrabold tracking-tight">0.000</span>
             <span class="text-sm font-medium text-indigo-200">/ 4.000 Scale</span>
           </div>
-          <p class="mt-2 text-xs text-indigo-100">Aggregated across all recorded academic years and terms with graded/credited courses.</p>
+          <p class="mt-2 text-xs text-indigo-100">Aggregated across graded registered terms and manual past-term entries.</p>
         </div>
         <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 sm:gap-4 w-full sm:w-auto">
           <div class="bg-white/10 backdrop-blur-xs rounded-xl px-4 py-3 border border-white/15">
@@ -792,6 +1036,20 @@
       </div>
 
       <!-- Chronological Academic Years & Terms Breakdown -->
+      <div class="px-2 flex flex-wrap items-center justify-start gap-3">
+        <div class="flex flex-wrap items-center justify-start gap-2">
+          <label for="cgpaYearSortSelect" class="sr-only">Sort academic years</label>
+          <select id="cgpaYearSortSelect" aria-label="Sort academic years" class="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-300">
+            <option value="oldest">Oldest first</option>
+            <option value="newest">Newest first</option>
+            <option value="highest">Highest Year GPA</option>
+            <option value="lowest">Lowest Year GPA</option>
+          </select>
+          <button id="openAddYearFromCgpaBtn" type="button" class="inline-flex items-center justify-center rounded-xl bg-indigo-600 hover:bg-indigo-700 px-3.5 py-2 text-xs font-bold text-white shadow-2xs transition cursor-pointer">
+            + YEAR
+          </button>
+        </div>
+      </div>
       <div id="cgpaYearsContainer" class="space-y-5"></div>
     </section>
 
@@ -841,7 +1099,7 @@
         <div class="lg:col-span-7 bg-white rounded-2xl border border-slate-200 p-5 sm:p-6 shadow-2xs flex flex-col justify-between space-y-5">
           <div>
             <span class="text-xs font-bold uppercase tracking-wider text-slate-400">Required Performance Projection</span>
-            <div id="goalResultBanner" class="mt-3 p-5 rounded-2xl border"></div>
+            <div id="goalResultBanner" class="mt-3 p-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-700 text-white shadow-md"></div>
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -1018,7 +1276,7 @@
       <!-- Task Items List -->
       <div id="tasksListContainer" class="space-y-2.5"></div>
     </section>
-    <!-- TAB 8: EVENTS (QUIZZES, BREAKS, ORG MEETINGS, ETC.) -->
+    <!-- TAB 8: EVENTS (ASSESSMENTS, BREAKS, ORG MEETINGS, ETC.) -->
     <section id="tab-events" class="tab-panel hidden space-y-4">
       <div id="eventStatsSettingsPanel" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
         <div class="flex flex-wrap items-center justify-between gap-3">
@@ -1085,11 +1343,15 @@
           <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Weekly Repeating</p>
           <p id="eventStatWeekly" class="text-2xl font-extrabold text-teal-600 mt-0.5">0</p>
         </div>
+        <div id="eventCategoryStatsContainer" class="contents"></div>
       </div>
-      <div id="eventCategoryStatsContainer" class="grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-2xs flex flex-wrap items-center gap-2">
         <input id="eventSearchInput" type="search" placeholder="Search events..." class="flex-1 min-w-[160px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <button id="openAddEventToolbarBtn" type="button" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-indigo-600 hover:border-indigo-700 shadow-xs transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+          <span>New Event</span>
+        </button>
         <button id="eventFiltersToggle" type="button" aria-expanded="false" aria-controls="eventFiltersPanel" class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10m-7 6h4" /></svg>
           <span>Filters</span>
@@ -1311,9 +1573,104 @@
     </div>
   </main>
 
+  <div id="templatesBackdrop" class="templates-backdrop" data-open="false" aria-hidden="true"></div>
+  <div id="templatesDock" class="templates-dock" data-open="false" hidden>
+    <section id="templatesPanel" class="templates-panel" role="region" aria-label="Templates drawer" aria-hidden="true" inert>
+      <header class="templates-panel-header">
+        <h2 class="m-0 text-[15px] font-bold text-slate-900">Manage Templates</h2>
+      </header>
+      <div id="templatesPanelTabs" class="templates-panel-tabs" role="tablist" aria-label="Template categories"></div>
+      <div id="templatesPanelBody" class="templates-panel-body">
+        <div id="scaleTemplatesTabPanel" class="templates-panel-tabpanel" role="tabpanel" aria-labelledby="openTemplatesManagerBtn" tabindex="0"></div>
+        <div id="assessmentTemplatesTabPanel" class="templates-panel-tabpanel" role="tabpanel" aria-labelledby="openAssessTemplatesBtn" tabindex="0" hidden></div>
+      </div>
+    </section>
+    <button id="templatesTab" class="templates-tab" type="button" aria-expanded="false" aria-controls="templatesPanel" aria-label="Toggle Templates drawer">
+      <svg class="templates-tab-chevron" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>
+      </svg>
+      <span class="templates-tab-label">Manage Templates</span>
+      <span class="templates-tab-stack">
+        <span id="templatesDockCount" class="templates-tab-count tabular-nums">0</span>
+        <svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.9)" stroke-width="1.8">
+          <path stroke-linecap="round" stroke-linejoin="round" d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5m-18 4 9 5 9-5"/>
+        </svg>
+      </span>
+    </button>
+  </div>
+
   <!-- ======================================================================= -->
   <!-- MODALS                                                                  -->
   <!-- ======================================================================= -->
+
+  <!-- Modal: Add a manual academic year to Cumulative GPA -->
+  <div id="manualYearModal" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <h3 id="manualYearModalTitle" class="text-base font-bold text-slate-900">Add Past Year</h3>
+        <button type="button" data-close-modal="manualYearModal" aria-label="Close" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="manualYearForm" novalidate class="p-5 space-y-4">
+        <div>
+          <label for="manualYearNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Academic Year</label>
+          <input id="manualYearNameInput" type="text" required placeholder="e.g., 2023-2024" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <p id="manualYearFormError" role="alert" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="manualYearModal" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition cursor-pointer">Cancel</button>
+          <button id="manualYearSubmitBtn" type="submit" class="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition cursor-pointer">Add Year</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Add / Edit Manual Cumulative GPA Term -->
+  <div id="manualTermModal" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-lg w-full max-h-[92vh] overflow-y-auto">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between sticky top-0 bg-white z-10">
+        <h3 id="manualTermModalTitle" class="text-base font-bold text-slate-900">Add Past Term</h3>
+        <button type="button" data-close-modal="manualTermModal" aria-label="Close" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="manualTermForm" class="p-5 space-y-4">
+        <div>
+          <label for="manualTermYearInput" class="block text-xs font-semibold text-slate-700 mb-1">Academic Year</label>
+          <input id="manualTermYearInput" type="text" list="manualTermYearOptions" required placeholder="Select or enter a year (e.g., 2025-2026)" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <datalist id="manualTermYearOptions"></datalist>
+        </div>
+        <div>
+          <label for="manualTermNameInput" class="block text-xs font-semibold text-slate-700 mb-1">Term Name</label>
+          <input id="manualTermNameInput" type="text" required placeholder="e.g., Term 1, Term 2, Midyear" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label for="manualTermGpaInput" class="block text-xs font-semibold text-slate-700 mb-1">Term GPA</label>
+            <input id="manualTermGpaInput" type="number" min="0" max="4" step="0.001" required placeholder="0.000" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <div>
+            <label for="manualTermUnitsInput" class="block text-xs font-semibold text-slate-700 mb-1">Total Units</label>
+            <input id="manualTermUnitsInput" type="number" min="0.001" step="any" required placeholder="e.g., 15" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+        </div>
+        <div>
+          <label for="manualTermQualityPointsInput" class="block text-xs font-semibold text-slate-700 mb-1">Exact Quality Points Override <span class="font-normal text-slate-400">(optional)</span></label>
+          <input id="manualTermQualityPointsInput" type="number" min="0" step="any" placeholder="Leave blank to use GPA × Units" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="manualTermNoteInput" class="block text-xs font-semibold text-slate-700 mb-1">Standing / Note <span class="font-normal text-slate-400">(optional)</span></label>
+          <input id="manualTermNoteInput" type="text" maxlength="160" placeholder="Optional standing or note" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <p id="manualTermFormError" role="alert" class="hidden text-xs font-semibold text-rose-700 bg-rose-50 border border-rose-200 rounded-lg px-3 py-2"></p>
+        <div class="flex justify-end gap-2 pt-1">
+          <button type="button" data-close-modal="manualTermModal" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition cursor-pointer">Cancel</button>
+          <button id="saveManualTermBtn" type="submit" class="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition cursor-pointer">Save Term</button>
+        </div>
+      </form>
+    </div>
+  </div>
 
   <!-- Modal 1: Add / Edit Class -->
   <div id="classModal" class="fixed inset-0 z-40 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
@@ -1788,7 +2145,19 @@
           </div>
         </div>
 
-        <div>
+        <div id="eventAssessmentFields" class="hidden grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="eventAssessmentSubcategorySelect" class="block text-xs font-bold text-slate-700 mb-1">Assessment Sub-category</label>
+            <select id="eventAssessmentSubcategorySelect" class="w-full bg-white border border-slate-300 rounded-xl px-3 py-2 text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+          <div>
+            <label for="eventAssessmentWeightInput" class="block text-xs font-bold text-slate-700 mb-1">Grade Weight (%) <span class="text-slate-400 font-normal">(Optional)</span></label>
+            <input id="eventAssessmentWeightInput" type="number" min="0.1" max="100" step="0.01" placeholder="Set later" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          </div>
+          <p class="sm:col-span-2 text-[11px] text-slate-500">Manage shared sub-categories in Event Categories. A linked class gets a matching grade assessment automatically.</p>
+        </div>
+
+        <div id="eventScheduleTypeControls">
           <label class="block text-xs font-bold text-slate-700 mb-1.5">When does this happen?</label>
           <div class="grid grid-cols-3 gap-2">
             <button type="button" data-event-schedule-type="once" class="event-type-btn py-2 px-2 text-xs font-bold rounded-xl border border-indigo-600 bg-indigo-600 text-white cursor-pointer transition">Single Day</button>
@@ -1877,6 +2246,36 @@
             <button type="button" data-close-modal="eventModal" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition cursor-pointer">Cancel</button>
             <button type="submit" class="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition cursor-pointer">Save Event</button>
           </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal 11: Log an Assessment Grade -->
+  <div id="assessmentGradeModal" class="fixed inset-0 z-50 hidden bg-slate-900/50 backdrop-blur-xs flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-xl max-w-md w-full">
+      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-slate-900">Log Assessment Grade</h3>
+          <p id="assessmentGradeEventLabel" class="text-xs text-slate-500 mt-0.5"></p>
+        </div>
+        <button type="button" data-close-modal="assessmentGradeModal" aria-label="Close grade dialog" class="text-slate-400 hover:text-slate-600 p-1 rounded-lg cursor-pointer">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <form id="assessmentGradeForm" class="p-5 space-y-4">
+        <input id="assessmentGradeEventId" type="hidden" />
+        <div>
+          <label for="assessmentGradeWeightInput" class="block text-xs font-bold text-slate-700 mb-1">Weight (%)</label>
+          <input id="assessmentGradeWeightInput" type="number" required min="0.1" max="100" step="0.01" placeholder="e.g., 20" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div>
+          <label for="assessmentGradeScoreInput" class="block text-xs font-bold text-slate-700 mb-1">Score (%)</label>
+          <input id="assessmentGradeScoreInput" type="number" required min="0" max="150" step="0.01" placeholder="e.g., 92" class="w-full border border-slate-300 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-100">
+          <button type="button" data-close-modal="assessmentGradeModal" class="px-4 py-2 text-xs font-semibold text-slate-600 hover:bg-slate-100 rounded-xl transition cursor-pointer">Cancel</button>
+          <button type="submit" class="px-5 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 rounded-xl shadow-xs transition cursor-pointer">Log Grade</button>
         </div>
       </form>
     </div>
@@ -3651,6 +4050,16 @@
         };
       }
 
+      function normalizeGoalRemainingUnits(value) {
+        const units = Number(value);
+        return Number.isFinite(units) && units >= 0.5 && units <= 300 ? units : 36;
+      }
+
+      function normalizeGoalTargetCgpa(value) {
+        const target = Number(value);
+        return Number.isFinite(target) && target >= 0 && target <= 4 ? target : 3.5;
+      }
+
       function createSeedState() {
         const templates = getDefaultTemplates();
         const std = templates[0];
@@ -3663,6 +4072,8 @@
 
         return {
           appSettings: normalizeAppSettings(),
+          goalRemainingUnits: 36,
+          goalTargetCgpa: 3.5,
           selectedYearId: 'ay_2026_2027',
           selectedTermId: 'term_26_1',
           years: [
@@ -3702,12 +4113,15 @@
               ]
             }
           ],
+          manualYears: [],
+          manualTerms: [],
           templates,
           assessmentTemplates: getDefaultAssessmentTemplates(),
           honorRules: getDefaultHonorRules(),
           tasks: [],
           eventStatVisibility: normalizeEventStatVisibility(),
           eventCategories: getDefaultEventCategories(),
+          assessmentSubcategories: getDefaultAssessmentSubcategories(),
           events: [],
           calendarSettings: getDefaultCalendarSettings()
         };
@@ -3730,7 +4144,11 @@
       let todayEventFilterManuallySelected = false;
       const expandedTaskIds = new Set();
       const expandedTermDateIds = new Set();
+      const collapsedCgpaYearKeys = new Set();
+      let cgpaYearSortMode = 'oldest';
       let editingScaleClassId = null;
+      let editingManualTermId = null;
+      let editingCgpaYearKey = null;
 
       function normalizeTasks(rawTasks) {
         if (!Array.isArray(rawTasks)) return [];
@@ -3775,6 +4193,51 @@
         }
       }
 
+      function normalizeManualTerms(rawTerms) {
+        if (!Array.isArray(rawTerms)) return [];
+        return rawTerms.flatMap(term => {
+          if (!term || typeof term !== 'object') return [];
+          const yearName = String(term.yearName || '').trim();
+          const name = String(term.name || '').trim();
+          const gpa = Number(term.gpa);
+          const units = Number(term.units);
+          const rawOverride = term.qualityPointsOverride;
+          const qualityPointsOverride = rawOverride === null || rawOverride === undefined || rawOverride === ''
+            ? null
+            : Number(rawOverride);
+          if (!yearName || !name || !Number.isFinite(gpa) || gpa < 0 || gpa > 4 ||
+            !Number.isFinite(units) || units <= 0 ||
+            (qualityPointsOverride !== null && (!Number.isFinite(qualityPointsOverride) || qualityPointsOverride < 0))) {
+            return [];
+          }
+          return [{
+            id: String(term.id || uid('manual_term')),
+            yearName,
+            name,
+            gpa,
+            units,
+            qualityPointsOverride,
+            note: String(term.note || '').trim()
+          }];
+        });
+      }
+
+      function normalizeManualYears(rawYears) {
+        if (!Array.isArray(rawYears)) return [];
+        const seen = new Set();
+        return rawYears.flatMap(year => {
+          if (!year || (typeof year !== 'object' && typeof year !== 'string')) return [];
+          const name = String(typeof year === 'string' ? year : year.name || '').trim();
+          const key = name.toLowerCase();
+          if (!name || seen.has(key)) return [];
+          seen.add(key);
+          return [{
+            id: String(typeof year === 'object' ? year.id || uid('manual_year') : uid('manual_year')),
+            name
+          }];
+        });
+      }
+
       function getTermWeekNumber(term, now = new Date()) {
         const startDate = normalizeTermDate(term?.startDate);
         const endDate = normalizeTermDate(term?.endDate);
@@ -3791,16 +4254,22 @@
       function normalizeState(raw) {
         const calDefaults = getDefaultCalendarSettings();
         const eventCategories = normalizeEventCategories(raw.eventCategories);
+        const assessmentCategoryAliases = getAssessmentCategoryAliases(raw.eventCategories);
         const data = {
           ...raw,
           appSettings: normalizeAppSettings(raw.appSettings),
+          goalRemainingUnits: normalizeGoalRemainingUnits(raw.goalRemainingUnits),
+          goalTargetCgpa: normalizeGoalTargetCgpa(raw.goalTargetCgpa),
+          manualYears: normalizeManualYears(raw.manualYears),
+          manualTerms: normalizeManualTerms(raw.manualTerms),
           templates: Array.isArray(raw.templates) ? raw.templates : getDefaultTemplates(),
           assessmentTemplates: Array.isArray(raw.assessmentTemplates) ? raw.assessmentTemplates : getDefaultAssessmentTemplates(),
           honorRules: Array.isArray(raw.honorRules) ? raw.honorRules : getDefaultHonorRules(),
           tasks: normalizeTasks(raw.tasks),
           eventStatVisibility: normalizeEventStatVisibility(raw.eventStatVisibility),
           eventCategories,
-          events: normalizeEvents(raw.events, eventCategories),
+          assessmentSubcategories: normalizeAssessmentSubcategories(raw.assessmentSubcategories),
+          events: normalizeEvents(raw.events, eventCategories, assessmentCategoryAliases),
           calendarSettings: {
             ...calDefaults,
             ...(raw.calendarSettings || {}),
@@ -4094,6 +4563,78 @@
           };
         });
 
+        const yearSummaryByLabel = new Map();
+        yearSummaries.forEach(yearSummary => {
+          const label = String(yearSummary.year.name || '').trim().toLowerCase();
+          if (label && !yearSummaryByLabel.has(label)) yearSummaryByLabel.set(label, yearSummary);
+        });
+
+        (state.manualYears || []).forEach(manualYear => {
+          const yearLabel = String(manualYear.name || '').trim();
+          const key = yearLabel.toLowerCase();
+          if (!yearLabel || yearSummaryByLabel.has(key)) return;
+          const yearSummary = {
+            year: { id: manualYear.id, name: yearLabel },
+            termSummaries: [],
+            yearUnits: 0,
+            yearQualityPoints: 0,
+            yearGpa: 0
+          };
+          yearSummaryByLabel.set(key, yearSummary);
+          yearSummaries.push(yearSummary);
+        });
+
+        (state.manualTerms || []).forEach(manualTerm => {
+          const yearLabel = String(manualTerm.yearName || '').trim();
+          const key = yearLabel.toLowerCase();
+          let yearSummary = yearSummaryByLabel.get(key);
+          if (!yearSummary) {
+            yearSummary = {
+              year: { id: '', name: yearLabel },
+              termSummaries: [],
+              yearUnits: 0,
+              yearQualityPoints: 0,
+              yearGpa: 0
+            };
+            yearSummaryByLabel.set(key, yearSummary);
+            yearSummaries.push(yearSummary);
+          }
+
+          const qualityPoints = manualTerm.qualityPointsOverride ?? (manualTerm.gpa * manualTerm.units);
+          yearSummary.termSummaries.push({
+            term: { id: manualTerm.id, name: manualTerm.name },
+            totalUnits: manualTerm.units,
+            totalQualityPoints: qualityPoints,
+            termGpa: manualTerm.gpa,
+            lowestCourseGpa: null,
+            rows: [],
+            manual: true,
+            note: manualTerm.note
+          });
+          yearSummary.yearUnits += manualTerm.units;
+          yearSummary.yearQualityPoints += qualityPoints;
+          grandUnits += manualTerm.units;
+          grandQualityPoints += qualityPoints;
+          if (manualTerm.units > 0) recordedTermsCount += 1;
+        });
+
+        if (state.manualTerms?.length || state.manualYears?.length) {
+          yearSummaries.sort((a, b) => {
+            const aYear = Number(String(a.year.name).match(/\d{4}/)?.[0]);
+            const bYear = Number(String(b.year.name).match(/\d{4}/)?.[0]);
+            if (Number.isFinite(aYear) && Number.isFinite(bYear) && aYear !== bYear) return aYear - bYear;
+            return String(a.year.name).localeCompare(String(b.year.name), undefined, { numeric: true, sensitivity: 'base' });
+          });
+          yearSummaries.forEach(yearSummary => {
+            yearSummary.termSummaries.sort((a, b) =>
+              String(a.term.name).localeCompare(String(b.term.name), undefined, { numeric: true, sensitivity: 'base' })
+            );
+            yearSummary.yearGpa = yearSummary.yearUnits > 0
+              ? yearSummary.yearQualityPoints / yearSummary.yearUnits
+              : 0;
+          });
+        }
+
         return {
           yearSummaries,
           grandUnits,
@@ -4146,6 +4687,134 @@
         return 'schedule';
       }
 
+      function moveTemplateButtonsToDock() {
+        const tabList = document.getElementById('templatesPanelTabs');
+        const scalePanel = document.getElementById('scaleTemplatesTabPanel');
+        const assessmentPanel = document.getElementById('assessmentTemplatesTabPanel');
+        const buttons = ['openTemplatesManagerBtn', 'openAssessTemplatesBtn']
+          .map(id => document.getElementById(id))
+          .filter(Boolean);
+        const scaleHeader = document.querySelector('#templatesManagerModal .px-5.py-4 > div');
+        const scaleBody = document.getElementById('templatesManagerBody');
+        const assessmentHeader = document.querySelector('#assessmentTemplatesModal .px-5.py-4 > div');
+        const assessmentBody = document.querySelector('#assessmentTemplatesModal .p-5.space-y-4');
+        if (!tabList || !scalePanel || !assessmentPanel || buttons.length !== 2) return;
+
+        const originalGroup = buttons[0].parentElement;
+        const originalToolbar = originalGroup?.parentElement;
+        buttons.forEach(button => tabList.appendChild(button));
+        if (scaleHeader) scalePanel.appendChild(scaleHeader);
+        if (scaleBody) scalePanel.appendChild(scaleBody);
+        if (assessmentHeader) assessmentPanel.appendChild(assessmentHeader);
+        if (assessmentBody) assessmentPanel.appendChild(assessmentBody);
+        if (originalGroup && originalGroup.children.length === 0) originalGroup.remove();
+        if (originalToolbar && originalToolbar.children.length === 0) originalToolbar.remove();
+      }
+
+      function updateTemplatesDockCount() {
+        const count = document.getElementById('templatesDockCount');
+        if (count) count.textContent = String(state.templates.length + (state.assessmentTemplates || []).length);
+      }
+
+      function setTemplatesDockTab(tabName, focusTab = false) {
+        const dock = document.getElementById('templatesDock');
+        const tabs = Array.from(document.querySelectorAll('#templatesPanelTabs [data-template-tab]'));
+        const selectedTab = tabs.find(tab => tab.dataset.templateTab === tabName) || tabs[0];
+        if (!dock || !selectedTab) return;
+
+        const selectedName = selectedTab.dataset.templateTab;
+        dock.dataset.activeTemplateTab = selectedName;
+        tabs.forEach(tab => {
+          const selected = tab === selectedTab;
+          tab.classList.toggle('active', selected);
+          tab.setAttribute('aria-selected', String(selected));
+          tab.tabIndex = selected ? 0 : -1;
+          const panel = document.getElementById(tab.getAttribute('aria-controls'));
+          if (panel) panel.hidden = !selected;
+        });
+        const panelBody = document.getElementById('templatesPanelBody');
+        if (panelBody) panelBody.scrollTop = 0;
+
+        if (selectedName === 'assessment') renderAssessmentTemplatesModal();
+        else renderTemplatesManagerModal();
+        if (focusTab) selectedTab.focus();
+      }
+
+      function setTemplatesDockOpen(open) {
+        const dock = document.getElementById('templatesDock');
+        const backdrop = document.getElementById('templatesBackdrop');
+        const tab = document.getElementById('templatesTab');
+        const panel = document.getElementById('templatesPanel');
+        if (!dock || !backdrop || !tab || !panel) return;
+
+        dock.dataset.open = String(open);
+        backdrop.dataset.open = String(open);
+        backdrop.setAttribute('aria-hidden', String(!open));
+        tab.setAttribute('aria-expanded', String(open));
+        panel.setAttribute('aria-hidden', String(!open));
+        panel.toggleAttribute('inert', !open);
+        if (open) {
+          const activeTab = dock.dataset.activeTemplateTab;
+          if (activeTab === 'assessment') renderAssessmentTemplatesModal();
+          else renderTemplatesManagerModal();
+        }
+      }
+
+      function syncTemplatesDockVisibility() {
+        const dock = document.getElementById('templatesDock');
+        if (!dock) return;
+        const visible = activeTab === 'grades';
+        if (!visible) setTemplatesDockOpen(false);
+        dock.hidden = !visible;
+      }
+
+      function bindTemplatesDock() {
+        const dock = document.getElementById('templatesDock');
+        const backdrop = document.getElementById('templatesBackdrop');
+        const tab = document.getElementById('templatesTab');
+        if (!dock || !backdrop || !tab) return;
+
+        tab.addEventListener('click', () => setTemplatesDockOpen(dock.dataset.open !== 'true'));
+        backdrop.addEventListener('click', () => setTemplatesDockOpen(false));
+        const tabList = document.getElementById('templatesPanelTabs');
+        tabList?.addEventListener('keydown', event => {
+          const currentTab = event.target.closest('[data-template-tab]');
+          if (!currentTab) return;
+          const tabs = Array.from(tabList.querySelectorAll('[data-template-tab]'));
+          const currentIndex = tabs.indexOf(currentTab);
+          let nextIndex = currentIndex;
+          if (event.key === 'ArrowRight' || event.key === 'ArrowDown') nextIndex = (currentIndex + 1) % tabs.length;
+          else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') nextIndex = (currentIndex - 1 + tabs.length) % tabs.length;
+          else if (event.key === 'Home') nextIndex = 0;
+          else if (event.key === 'End') nextIndex = tabs.length - 1;
+          else return;
+          event.preventDefault();
+          setTemplatesDockTab(tabs[nextIndex].dataset.templateTab, true);
+        });
+        setTemplatesDockTab(dock.dataset.activeTemplateTab || 'scale');
+        document.addEventListener('keydown', event => {
+          if (activeTab !== 'grades') return;
+          if (event.key === 'Escape') {
+            const visibleModal = Array.from(document.querySelectorAll('[id$="Modal"], #modal-wrapup, #modal-confirm'))
+              .find(modal => !modal.classList.contains('hidden'));
+            if (visibleModal) {
+              closeModal(visibleModal.id);
+              event.preventDefault();
+              event.stopPropagation();
+              return;
+            }
+            if (dock.dataset.open === 'true') setTemplatesDockOpen(false);
+            return;
+          }
+
+          if (event.key.toLowerCase() !== 't' || event.metaKey || event.ctrlKey || event.altKey) return;
+          const target = event.target instanceof Element ? event.target : null;
+          if (target?.closest('input, textarea, select, [contenteditable="true"]')) return;
+          event.preventDefault();
+          setTemplatesDockOpen(dock.dataset.open !== 'true');
+        }, true);
+      }
+
       function switchTab(tabName, shouldRender = true) {
         const previousTab = activeTab;
         if (previousTab !== tabName) {
@@ -4190,6 +4859,7 @@
         if (studyWorkspace) studyWorkspace.classList.toggle('hidden', groupName !== 'study');
 
         if (shouldRender) renderActiveTab();
+        syncTemplatesDockVisibility();
       }
 
       window.switchStudyHostTab = tabName => switchTab(tabName, false);
@@ -5175,6 +5845,7 @@
       function renderGradesTab() {
         document.getElementById('templateCountBadge').textContent = state.templates.length;
         document.getElementById('assessTemplateCountBadge').textContent = (state.assessmentTemplates || []).length;
+        updateTemplatesDockCount();
         const term = getActiveTerm();
         const classes = term ? term.classes : [];
         const container = document.getElementById('gradesCardsContainer');
@@ -5228,19 +5899,9 @@
             `;
           }).join('');
 
-          const templateBarHtml = assessTemplates.length > 0 ? `
-            <div class="flex flex-wrap sm:flex-nowrap items-center gap-1.5 pb-2 border-b border-slate-200/70">
-              <select data-template-select="${escapeHtml(cls.id)}" class="flex-1 min-w-[140px] bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-emerald-500">
-                ${assessTemplates.map(t => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name)} (${Number(t.weight)}%)</option>`).join('')}
-              </select>
-              <input type="number" data-template-score="${escapeHtml(cls.id)}" min="0" max="150" step="0.01" placeholder="Score % (0)" class="w-24 bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs text-right focus:outline-none focus:ring-2 focus:ring-emerald-500" />
-              <button type="button" data-apply-assess-template="${escapeHtml(cls.id)}" class="bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer shrink-0">+ Template</button>
-            </div>
-          ` : '';
-
           return `
-            <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden flex h-full flex-col">
-              <div>
+            <div data-grade-card class="bg-white rounded-2xl border border-slate-200 shadow-2xs relative flex h-full flex-col">
+              <div class="overflow-hidden rounded-t-2xl">
                 <!-- Class Card Header -->
                 <div class="p-4 border-b border-slate-100 flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4" style="border-left: 5px solid ${escapeHtml(cls.color)}">
                   <div class="flex-1 min-w-0">
@@ -5284,26 +5945,97 @@
               </div>
 
               <!-- Add Assessment Inline Form + Configure Scale Footer -->
-              <div class="mt-auto p-3.5 bg-slate-50/70 border-t border-slate-100 space-y-2.5">
-                ${templateBarHtml}
-                <form data-add-assess-form="${escapeHtml(cls.id)}" class="flex flex-wrap sm:flex-nowrap items-center gap-1.5">
-                  <input type="text" name="name" required placeholder="Name (e.g., QUIZ # or Exam)" class="flex-1 min-w-[130px] bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                  <input type="number" name="weight" required min="0.1" max="100" step="0.01" placeholder="Wt %" class="w-20 bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs text-right focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                  <input type="number" name="score" required min="0" max="150" step="0.01" placeholder="Score %" class="w-20 bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs text-right focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                  <button type="submit" class="bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-3 py-1.5 rounded-lg cursor-pointer shrink-0">+ Add</button>
+              <div class="mt-auto relative rounded-b-2xl p-2.5 sm:p-3 bg-slate-50/70 border-t border-slate-100 space-y-2">
+                <form data-add-assess-form="${escapeHtml(cls.id)}" class="flex flex-nowrap items-center gap-0.5 sm:gap-1">
+                  <input type="text" name="name" required placeholder="Name (e.g., QUIZ # or Exam)" class="flex-1 min-w-0 bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input type="number" name="weight" required min="0.1" max="100" step="0.01" placeholder="Wt %" class="w-11 sm:w-16 shrink-0 bg-white border border-slate-300 rounded-lg px-1.5 py-1.5 text-xs text-right focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <input type="number" name="score" required min="0" max="150" step="0.01" placeholder="Score %" class="w-11 sm:w-16 shrink-0 bg-white border border-slate-300 rounded-lg px-1.5 py-1.5 text-xs text-right focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                  <div data-assessment-template-root class="relative inline-flex shrink-0">
+                    <div class="inline-flex rounded-lg bg-indigo-600 shadow-xs">
+                      <button type="submit" class="inline-flex items-center justify-center rounded-l-lg bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white text-xs font-bold px-2 sm:px-2.5 py-1.5 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1">+ Add</button>
+                      <button type="button" data-toggle-assess-template-menu aria-label="Open assessment templates" aria-haspopup="menu" aria-expanded="false" aria-controls="assessmentTemplatesMenu-${escapeHtml(cls.id)}" class="inline-flex items-center justify-center rounded-r-lg border-l border-white/30 bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 text-white px-1 sm:px-1.5 py-1.5 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1">
+                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                      </button>
+                    </div>
+                    <div id="assessmentTemplatesMenu-${escapeHtml(cls.id)}" data-assessment-template-menu hidden role="menu" aria-label="Assessment templates for ${escapeHtml(cls.code)}" class="absolute right-0 top-full z-50 mt-1 w-56 max-w-[calc(100vw-1rem)] max-h-60 overflow-y-auto rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg">
+                      <p class="px-2 py-1.5 text-[10px] font-bold uppercase tracking-wider text-slate-400">Templates</p>
+                      ${assessTemplates.length > 0 ? assessTemplates.map(t => `
+                        <button type="button" role="menuitem" data-apply-assess-template="${escapeHtml(cls.id)}" data-assess-template-id="${escapeHtml(t.id)}" class="flex w-full items-center justify-between gap-3 rounded-lg px-2 py-1.5 text-left text-xs font-semibold text-slate-700 hover:bg-indigo-50 hover:text-indigo-700 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 cursor-pointer">
+                          <span class="min-w-0 truncate">${escapeHtml(t.name)}</span>
+                          <span class="shrink-0 text-[10px] font-bold text-slate-400">${Number(t.weight)}%</span>
+                        </button>
+                      `).join('') : `<p role="presentation" class="px-2 py-2 text-xs text-slate-500">No assessment templates yet.</p>`}
+                    </div>
+                  </div>
                 </form>
 
-                <div class="flex items-center justify-between pt-1">
-                  <span class="text-[11px] text-slate-500">4.0 &ge; ${cls.scale?.cutoffs?.['4.0'] ?? 95}% • 1.0 &ge; ${cls.scale?.cutoffs?.['1.0'] ?? 60}%</span>
-                  <button type="button" data-configure-scale="${escapeHtml(cls.id)}" class="inline-flex items-center gap-1 text-xs font-bold text-indigo-700 hover:text-indigo-900 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 px-3 py-1.5 rounded-lg transition cursor-pointer">
-                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/></svg>
-                    <span>Configure Scale</span>
-                  </button>
+                <div class="flex items-center pt-0.5">
+                  <button type="button" data-configure-scale="${escapeHtml(cls.id)}" title="Configure grading scale" aria-label="Configure grading scale for ${escapeHtml(cls.code)} — ${escapeHtml(cls.name)}" class="inline-flex max-w-full items-center gap-1.5 rounded-lg px-1.5 py-1 text-[11px] font-semibold text-slate-500 hover:bg-slate-100 hover:text-slate-700 transition cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1">
+                    <span class="truncate">4.0 &ge; ${cls.scale?.cutoffs?.['4.0'] ?? 95}% • 1.0 &ge; ${cls.scale?.cutoffs?.['1.0'] ?? 60}%</span>
+                    <svg class="w-3.5 h-3.5 shrink-0" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                    </svg>
+                    </button>
                 </div>
               </div>
             </div>
           `;
         }).join('');
+      }
+
+      function closeAssessmentTemplateMenus(returnFocus = false) {
+        let focusTarget = null;
+        document.querySelectorAll('[data-assessment-template-menu]').forEach(menu => {
+          if (!menu.hidden && !focusTarget) {
+            focusTarget = menu.parentElement.querySelector('[data-toggle-assess-template-menu]');
+          }
+          menu.hidden = true;
+          const toggle = menu.parentElement.querySelector('[data-toggle-assess-template-menu]');
+          toggle?.setAttribute('aria-expanded', 'false');
+          toggle?.closest('[data-grade-card]')?.classList.remove('z-30');
+        });
+        if (returnFocus) focusTarget?.focus();
+      }
+
+      function toggleAssessmentTemplateMenu(toggle) {
+        const menu = document.getElementById(toggle.getAttribute('aria-controls'));
+        if (!menu) return;
+        const shouldOpen = menu.hidden;
+        closeAssessmentTemplateMenus();
+        if (!shouldOpen) return;
+
+        menu.hidden = false;
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.closest('[data-grade-card]')?.classList.add('z-30');
+
+        const triggerRect = toggle.getBoundingClientRect();
+        const menuHeight = menu.getBoundingClientRect().height;
+        const spaceBelow = window.innerHeight - triggerRect.bottom;
+        const openUp = spaceBelow < menuHeight + 8 && triggerRect.top > menuHeight + 8;
+        menu.classList.toggle('top-full', !openUp);
+        menu.classList.toggle('mt-1', !openUp);
+        menu.classList.toggle('bottom-full', openUp);
+        menu.classList.toggle('mb-1', openUp);
+      }
+
+      function applyAssessmentTemplateToClass(classId, templateId) {
+        const term = getActiveTerm();
+        const cls = term?.classes.find(item => item.id === classId);
+        const template = (state.assessmentTemplates || []).find(item => item.id === templateId);
+        if (!cls || !template) return;
+
+        cls.assessments = cls.assessments || [];
+        const finalName = resolveAssessmentName(template.name, cls.assessments);
+        cls.assessments.push({
+          id: uid('assess'),
+          name: finalName,
+          weight: Number(template.weight) || 0,
+          score: 0
+        });
+        saveState();
+        renderGradesTab();
+        showToast(`Added "${finalName}" (${template.weight}%) to ${cls.code}`, 'success');
       }
 
       /* --------------------------------------------------------------------- */
@@ -5409,6 +6141,46 @@
       /* --------------------------------------------------------------------- */
       /* TAB 4: CUMULATIVE GPA (CGPA) OVERVIEW                                 */
       /* --------------------------------------------------------------------- */
+      function normalizeCgpaYearKey(name) {
+        return String(name || '').trim().toLowerCase();
+      }
+
+      function compareCgpaYearNames(aName, bName) {
+        const aYear = Number(String(aName).match(/\d{4}/)?.[0]);
+        const bYear = Number(String(bName).match(/\d{4}/)?.[0]);
+        if (Number.isFinite(aYear) && Number.isFinite(bYear) && aYear !== bYear) return aYear - bYear;
+        return String(aName).localeCompare(String(bName), undefined, { numeric: true, sensitivity: 'base' });
+      }
+
+      function closeCgpaDropdowns(returnFocus = false) {
+        const activeToggle = document.querySelector('#cgpaYearsContainer [data-cgpa-menu-toggle][aria-expanded="true"]');
+        document.querySelectorAll('#cgpaYearsContainer [data-cgpa-dropdown]').forEach(menu => menu.classList.add('hidden'));
+        document.querySelectorAll('#cgpaYearsContainer [data-cgpa-menu-toggle]').forEach(toggle => {
+          toggle.setAttribute('aria-expanded', 'false');
+        });
+        document.querySelectorAll('#cgpaYearsContainer .cgpa-menu-open').forEach(element => {
+          element.classList.remove('cgpa-menu-open');
+        });
+        if (returnFocus) activeToggle?.focus();
+      }
+
+      function toggleCgpaDropdown(toggle, focusFirstItem = false) {
+        const wasOpen = toggle.getAttribute('aria-expanded') === 'true';
+        closeCgpaDropdowns();
+        if (wasOpen) return;
+
+        const root = toggle.closest('[data-cgpa-menu-root]');
+        const menu = root?.querySelector('[data-cgpa-dropdown]');
+        if (!menu) return;
+
+        menu.classList.remove('hidden');
+        toggle.setAttribute('aria-expanded', 'true');
+        toggle.closest('.cgpa-year-card')?.classList.add('cgpa-menu-open');
+        toggle.closest('[data-cgpa-term-region]')?.classList.add('cgpa-menu-open');
+        toggle.closest('.cgpa-term-card')?.classList.add('cgpa-menu-open');
+        if (focusFirstItem) menu.querySelector('[role="menuitem"]')?.focus();
+      }
+
       function renderCgpaTab() {
         const stats = computeCumulativeStats();
         document.getElementById('overallCgpaDisplay').textContent = stats.cgpa.toFixed(3);
@@ -5416,43 +6188,116 @@
         document.getElementById('overallQpDisplay').textContent = stats.grandQualityPoints.toFixed(2);
         document.getElementById('overallTermsCountDisplay').textContent = stats.recordedTermsCount;
 
+        const sortSelect = document.getElementById('cgpaYearSortSelect');
+        if (sortSelect) sortSelect.value = cgpaYearSortMode;
         const container = document.getElementById('cgpaYearsContainer');
-        container.innerHTML = stats.yearSummaries.map(ys => `
-          <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-            <div class="px-5 py-4 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2">
-              <div class="flex items-center gap-2.5">
-                <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">${escapeHtml(ys.year.name)}</span>
-                <span class="text-xs font-semibold text-slate-500">${ys.termSummaries.length} Term(s)</span>
-              </div>
-              <div class="flex items-center gap-4 text-xs">
-                <span class="text-slate-600">Year Units: <strong class="text-slate-900">${ys.yearUnits.toFixed(1).replace(/\.0$/, '')}</strong></span>
-                <span class="text-slate-600">Year GPA: <strong class="text-indigo-700 text-sm">${ys.yearGpa.toFixed(3)}</strong></span>
+        const yearSummaries = [...stats.yearSummaries];
+        yearSummaries.sort((a, b) => {
+          const chronological = compareCgpaYearNames(a.year.name, b.year.name);
+          if (cgpaYearSortMode === 'newest') return -chronological;
+          if (cgpaYearSortMode === 'highest' || cgpaYearSortMode === 'lowest') {
+            const aUngraded = a.yearUnits <= 0;
+            const bUngraded = b.yearUnits <= 0;
+            if (aUngraded !== bUngraded) return aUngraded ? 1 : -1;
+            if (aUngraded && bUngraded) return -chronological;
+            const gpaOrder = cgpaYearSortMode === 'highest'
+              ? b.yearGpa - a.yearGpa
+              : a.yearGpa - b.yearGpa;
+            return gpaOrder || -chronological;
+          }
+          return chronological;
+        });
+
+        container.innerHTML = yearSummaries.map(ys => {
+          const yearName = String(ys.year.name || '').trim();
+          const yearKey = normalizeCgpaYearKey(yearName);
+          const yearDomId = `cgpa-year-${encodeURIComponent(yearKey)}`;
+          const isCollapsed = collapsedCgpaYearKeys.has(yearKey);
+          const isRegisteredYear = state.years.some(year =>
+            normalizeCgpaYearKey(year.name) === yearKey
+          );
+          const termSummaries = [...ys.termSummaries].sort((a, b) =>
+            String(a.term.name).localeCompare(String(b.term.name), undefined, { numeric: true, sensitivity: 'base' })
+          );
+          return `
+          <section class="cgpa-year-card relative rounded-2xl border border-slate-200 bg-white shadow-2xs">
+            <div class="cgpa-year-header rounded-t-2xl px-4 sm:px-5 py-3.5 bg-slate-50 border-b border-slate-200 flex flex-wrap items-center gap-2.5">
+              <button type="button" data-cgpa-year-toggle="${escapeHtml(yearKey)}" data-cgpa-year-name="${escapeHtml(yearName)}" aria-expanded="${!isCollapsed}" aria-controls="${yearDomId}" aria-label="${isCollapsed ? 'Expand' : 'Collapse'} ${escapeHtml(yearName)}" class="min-w-0 flex flex-1 flex-wrap items-center justify-between gap-x-4 gap-y-2 text-left cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 rounded-lg">
+                <span class="inline-flex flex-wrap items-center gap-x-2.5 gap-y-1">
+                  <span class="max-w-full break-words px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-xs font-extrabold">${escapeHtml(yearName)}</span>
+                  <span class="text-xs font-semibold text-slate-500">${termSummaries.length} ${termSummaries.length === 1 ? 'Term' : 'Terms'}</span>
+                </span>
+                <span class="inline-flex flex-wrap items-baseline gap-x-4 gap-y-1 text-xs tabular-nums">
+                  <span class="text-slate-500 leading-5 self-start">Units <strong class="inline-block min-w-[5ch] text-right font-semibold text-slate-900">${ys.yearUnits.toFixed(1).replace(/\.0$/, '')}</strong></span>
+                  <span class="text-slate-500 leading-5 self-start">Year GPA <strong class="inline-block min-w-[5ch] text-right font-semibold text-slate-900">${ys.yearGpa.toFixed(3)}</strong></span>
+                </span>
+                <svg data-cgpa-year-chevron aria-hidden="true" class="h-4 w-4 shrink-0 text-slate-500 transition-transform duration-200 ${isCollapsed ? '' : 'rotate-90'}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="m9 18 6-6-6-6"/>
+                </svg>
+              </button>
+              <div class="ml-auto flex shrink-0 items-center gap-2">
+                <button type="button" data-add-manual-term-year="${escapeHtml(yearName)}" class="inline-flex h-9 items-center rounded-lg border border-slate-300 bg-white px-3 text-[11px] font-semibold text-slate-700 transition hover:bg-slate-100 cursor-pointer">+ Add Term</button>
+                <div data-cgpa-menu-root class="relative">
+                  <button type="button" data-cgpa-menu-toggle aria-label="Options for ${escapeHtml(yearName)}" aria-haspopup="menu" aria-expanded="false" aria-controls="${yearDomId}-menu" class="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-slate-300 bg-white text-slate-600 transition hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 cursor-pointer">
+                    <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+                  </button>
+                  <div id="${yearDomId}-menu" data-cgpa-dropdown role="menu" class="cgpa-dropdown hidden absolute right-0 top-full z-50 mt-1 min-w-36 rounded-xl border border-slate-200 bg-white p-1 shadow-lg">
+                    <button type="button" role="menuitem" data-rename-cgpa-year="${escapeHtml(yearName)}" class="block w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">Rename</button>
+                    ${!isRegisteredYear ? `<button type="button" role="menuitem" data-delete-cgpa-year="${escapeHtml(yearName)}" class="block w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-rose-700 hover:bg-rose-50 cursor-pointer">Delete</button>` : ''}
+                  </div>
+                </div>
               </div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4">
-              ${ys.termSummaries.map(ts => {
+            <div id="${yearDomId}" data-cgpa-term-region class="cgpa-term-region ${isCollapsed ? 'is-collapsed' : ''}" aria-hidden="${isCollapsed}" ${isCollapsed ? 'inert' : ''}>
+              <div class="min-h-0">
+                ${termSummaries.length
+              ? `<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 p-4">
+              ${termSummaries.map(ts => {
+                const termMenuId = `cgpa-term-menu-${encodeURIComponent(ts.term.id)}`;
                 let matchedHonor = null;
-                for (const r of state.honorRules) {
-                  if (evaluateHonorRule(r, ts).passed) {
-                    matchedHonor = r;
-                    break;
+                if (!ts.manual) {
+                  for (const r of state.honorRules) {
+                    if (evaluateHonorRule(r, ts).passed) {
+                      matchedHonor = r;
+                      break;
+                    }
                   }
                 }
                 return `
-                  <div class="rounded-xl border border-slate-200 p-4 hover:border-indigo-300 transition flex flex-col justify-between bg-white">
+                  <div class="cgpa-term-card relative rounded-xl border border-slate-200 p-4 hover:border-indigo-300 transition flex flex-col justify-between bg-white">
                     <div>
-                      <div class="flex items-center justify-between">
-                        <h4 class="font-bold text-slate-900 text-sm">${escapeHtml(ts.term.name)}</h4>
-                        <button type="button" data-jump-term="${escapeHtml(ys.year.id)}|${escapeHtml(ts.term.id)}" class="text-[11px] font-semibold text-indigo-600 hover:underline cursor-pointer">Open Term →</button>
+                      <div class="flex items-center justify-between gap-2">
+                        <div class="flex items-center gap-2 min-w-0">
+                          <h4 class="min-w-0 break-words font-bold text-slate-900 text-sm">${escapeHtml(ts.term.name)}</h4>
+                          ${ts.manual ? '<span class="inline-flex shrink-0 items-center rounded-md bg-slate-100 px-1.5 py-0.5 text-[10px] font-semibold text-slate-500">Manual</span>' : ''}
+                        </div>
+                        <div data-cgpa-menu-root class="relative shrink-0">
+                          <button type="button" data-cgpa-menu-toggle aria-label="Options for ${escapeHtml(ts.term.name)} in ${escapeHtml(yearName)}" aria-haspopup="menu" aria-expanded="false" aria-controls="${termMenuId}" class="inline-flex h-8 w-8 items-center justify-center rounded-lg text-slate-500 transition hover:bg-slate-100 focus:outline-none focus-visible:ring-2 focus-visible:ring-slate-400 cursor-pointer">
+                            <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="19" cy="12" r="1.7"/></svg>
+                          </button>
+                          <div id="${termMenuId}" data-cgpa-dropdown role="menu" class="cgpa-dropdown hidden absolute right-0 top-full z-50 mt-1 min-w-36 rounded-xl border border-slate-200 bg-white p-1 shadow-lg">
+                            ${ts.manual
+                              ? `<button type="button" role="menuitem" data-manual-edit="${escapeHtml(ts.term.id)}" class="block w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">Edit</button>
+                                <button type="button" role="menuitem" data-manual-rename="${escapeHtml(ts.term.id)}" class="block w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">Rename</button>
+                                <button type="button" role="menuitem" data-manual-delete="${escapeHtml(ts.term.id)}" class="block w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-rose-700 hover:bg-rose-50 cursor-pointer">Delete</button>`
+                              : `<button type="button" role="menuitem" data-jump-term="${escapeHtml(ys.year.id)}|${escapeHtml(ts.term.id)}" class="block w-full rounded-lg px-3 py-2 text-left text-xs font-medium text-slate-700 hover:bg-slate-50 cursor-pointer">Open Term</button>`
+                            }
+                          </div>
+                        </div>
                       </div>
                       <div class="mt-2 flex items-baseline justify-between">
                         <span class="text-2xl font-extrabold ${ts.totalUnits > 0 ? 'text-slate-900' : 'text-slate-300'}">${ts.termGpa.toFixed(3)}</span>
-                        <span class="text-xs font-semibold text-slate-500">${ts.totalUnits.toFixed(1).replace(/\.0$/, '')} units • ${ts.rows.length} classes</span>
+                        <span class="text-xs font-semibold text-slate-500">${ts.totalUnits.toFixed(1).replace(/\.0$/, '')} units${ts.manual ? '' : ` • ${ts.rows.length} classes`}</span>
                       </div>
                     </div>
                     <div class="mt-3 pt-2.5 border-t border-slate-100">
-                      ${matchedHonor
+                      ${ts.manual
+                        ? `<div class="space-y-1">
+                            <span class="block text-[11px] font-semibold text-slate-500">${ts.totalQualityPoints.toFixed(2)} quality points</span>
+                            ${ts.note ? `<span class="block text-[11px] text-slate-500">${escapeHtml(ts.note)}</span>` : ''}
+                          </div>`
+                        : matchedHonor
                         ? `<span class="inline-flex items-center gap-1 text-[11px] font-bold text-amber-800 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-md">🏅 ${escapeHtml(matchedHonor.name)}</span>`
                         : `<span class="text-[11px] text-slate-400">${ts.totalUnits > 0 ? 'Regular Standing' : 'No graded units yet'}</span>`
                       }
@@ -5460,9 +6305,14 @@
                   </div>
                 `;
               }).join('')}
+            </div>`
+              : `<div class="px-5 py-5 text-xs text-slate-400">No past terms recorded for this year yet. Use + Add Term to add one.</div>`
+                }
+              </div>
             </div>
-          </div>
-        `).join('');
+          </section>
+        `;
+        }).join('');
       }
 
       /* --------------------------------------------------------------------- */
@@ -5473,9 +6323,18 @@
         const customToggle = document.getElementById('goalCustomBaselineToggle');
         const curUnitsEl = document.getElementById('goalCurrentUnitsInput');
         const curCgpaEl = document.getElementById('goalCurrentCgpaInput');
+        const remainingUnitsEl = document.getElementById('goalRemainingUnitsInput');
+        const targetInputEl = document.getElementById('goalTargetCgpaInput');
+        const targetRangeEl = document.getElementById('goalTargetCgpaRange');
 
         curUnitsEl.disabled = !customToggle.checked;
         curCgpaEl.disabled = !customToggle.checked;
+
+        if (syncFromActual) {
+          remainingUnitsEl.value = state.goalRemainingUnits;
+          targetInputEl.value = state.goalTargetCgpa;
+          targetRangeEl.value = state.goalTargetCgpa;
+        }
 
         const completedUnits = customToggle.checked
         ? Math.max(0, Number(curUnitsEl.value) || 0)
@@ -5489,15 +6348,17 @@
         curCgpaEl.value = currentCgpa.toFixed(3);
       }
 
-        const remainingUnits = Math.max(0.5, Number(document.getElementById('goalRemainingUnitsInput').value) || 0.5);
-        const targetInputEl = document.getElementById('goalTargetCgpaInput');
+        const remainingUnits = Math.max(0.5, Number(remainingUnitsEl.value) || 0.5);
         const targetCgpa = Math.min(4, Math.max(0, Number(targetInputEl.value) || 0));
         if (Number(targetInputEl.value) > 4) targetInputEl.value = '4.00';
+        targetRangeEl.value = targetCgpa;
 
         document.getElementById('goalSliderReadout').textContent = targetCgpa.toFixed(3);
 
         const totalUnits = completedUnits + remainingUnits;
-        const currentQp = completedUnits * currentCgpa;
+        const currentQp = customToggle.checked
+          ? completedUnits * currentCgpa
+          : stats.grandQualityPoints;
         const targetTotalQp = totalUnits * targetCgpa;
         const requiredAvgGpa = (targetTotalQp - currentQp) / remainingUnits;
 
@@ -5510,33 +6371,33 @@
 
         const banner = document.getElementById('goalResultBanner');
         if (requiredAvgGpa <= 0) {
-          banner.className = 'mt-3 p-5 rounded-2xl border bg-emerald-50 border-emerald-200 text-emerald-900';
+          banner.className = 'mt-3 p-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-700 text-white shadow-md';
           banner.innerHTML = `
-            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+            <div class="flex items-center gap-2 text-xs font-extrabold uppercase tracking-wider text-white">
               <span>✅ Goal Already Secured</span>
             </div>
             <div class="text-3xl font-extrabold mt-1">0.000 GPA Required</div>
-            <p class="text-xs mt-1.5 text-emerald-800">Even with 0.0 across your remaining ${remainingUnits} units, your CGPA will remain at or above ${targetCgpa.toFixed(3)}.</p>
+            <p class="text-xs mt-1.5 text-indigo-100">Even with 0.0 across your remaining ${remainingUnits} units, your CGPA will remain at or above ${targetCgpa.toFixed(3)}.</p>
           `;
         } else if (requiredAvgGpa <= 4.0) {
           const difficulty = requiredAvgGpa >= 3.7 ? 'Challenging — requires near-4.0 performance'
             : requiredAvgGpa >= 3.2 ? 'Achievable with strong, consistent grades'
               : 'Comfortably achievable';
-          banner.className = 'mt-3 p-5 rounded-2xl border bg-indigo-50 border-indigo-200 text-indigo-950';
+          banner.className = 'mt-3 p-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-700 text-white shadow-md';
           banner.innerHTML = `
             <div class="flex items-center justify-between gap-2">
-              <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-700">✅ Mathematically Achievable</span>
-              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-indigo-600 text-white">${difficulty}</span>
+              <span class="text-xs font-extrabold uppercase tracking-wider text-white">✅ Mathematically Achievable</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white/15 text-white">${difficulty}</span>
             </div>
-            <div class="text-3xl sm:text-4xl font-extrabold mt-1.5 text-indigo-700">${requiredAvgGpa.toFixed(3)} <span class="text-base font-bold text-indigo-500">Avg GPA Needed</span></div>
-            <p class="text-xs mt-1.5 text-indigo-900">You need an average GPA of at least <strong>${requiredAvgGpa.toFixed(3)}</strong> across your remaining <strong>${remainingUnits} units</strong> to graduate with a <strong>${targetCgpa.toFixed(3)} CGPA</strong>.</p>
+            <div class="text-3xl sm:text-4xl font-extrabold mt-1.5 text-white">${requiredAvgGpa.toFixed(3)} <span class="text-base font-bold text-indigo-100">Avg GPA Needed</span></div>
+            <p class="text-xs mt-1.5 text-indigo-100">You need an average GPA of at least <strong>${requiredAvgGpa.toFixed(3)}</strong> across your remaining <strong>${remainingUnits} units</strong> to graduate with a <strong>${targetCgpa.toFixed(3)} CGPA</strong>.</p>
           `;
         } else {
-          banner.className = 'mt-3 p-5 rounded-2xl border bg-rose-50 border-rose-200 text-rose-950';
+          banner.className = 'mt-3 p-5 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-700 text-white shadow-md';
           banner.innerHTML = `
-            <div class="text-xs font-extrabold uppercase tracking-wider text-rose-700">⚠️ Mathematically Unachievable (&gt; 4.000)</div>
-            <div class="text-3xl sm:text-4xl font-extrabold mt-1.5 text-rose-700">${requiredAvgGpa.toFixed(3)} <span class="text-base font-bold text-rose-500">Avg GPA Needed</span></div>
-            <p class="text-xs mt-1.5 text-rose-900">Because the maximum possible GPA is <strong>4.000</strong>, reaching <strong>${targetCgpa.toFixed(3)}</strong> within ${remainingUnits} units is not mathematically possible. Your highest reachable CGPA is <strong>${maxPossible.toFixed(3)}</strong>.</p>
+            <div class="text-xs font-extrabold uppercase tracking-wider text-white">⚠️ Mathematically Unachievable (&gt; 4.000)</div>
+            <div class="text-3xl sm:text-4xl font-extrabold mt-1.5 text-white">${requiredAvgGpa.toFixed(3)} <span class="text-base font-bold text-indigo-100">Avg GPA Needed</span></div>
+            <p class="text-xs mt-1.5 text-indigo-100">Because the maximum possible GPA is <strong>4.000</strong>, reaching <strong>${targetCgpa.toFixed(3)}</strong> within ${remainingUnits} units is not mathematically possible. Your highest reachable CGPA is <strong>${maxPossible.toFixed(3)}</strong>.</p>
           `;
         }
       }
@@ -5549,6 +6410,72 @@
       }
       function closeModal(id) {
         document.getElementById(id).classList.add('hidden');
+      }
+
+      function openManualTermModal(manualTermId = null, defaultYearName = null) {
+        const form = document.getElementById('manualTermForm');
+        const manualTerm = manualTermId
+          ? state.manualTerms.find(term => term.id === manualTermId)
+          : null;
+        if (manualTermId && !manualTerm) {
+          showToast('That manual term could not be found.', 'error');
+          return;
+        }
+
+        editingManualTermId = manualTerm?.id || null;
+        form.reset();
+        document.getElementById('manualTermFormError').classList.add('hidden');
+        document.getElementById('manualTermYearOptions').innerHTML = [...new Set(state.years.map(year => year.name))]
+          .map(yearName => `<option value="${escapeHtml(yearName)}"></option>`)
+          .join('');
+        document.getElementById('manualTermYearInput').value = manualTerm?.yearName || defaultYearName || getActiveYear()?.name || '';
+        document.getElementById('manualTermNameInput').value = manualTerm?.name || '';
+        document.getElementById('manualTermGpaInput').value = manualTerm ? String(manualTerm.gpa) : '';
+        document.getElementById('manualTermUnitsInput').value = manualTerm ? String(manualTerm.units) : '';
+        document.getElementById('manualTermQualityPointsInput').value =
+          manualTerm?.qualityPointsOverride === null || manualTerm?.qualityPointsOverride === undefined
+            ? ''
+            : String(manualTerm.qualityPointsOverride);
+        document.getElementById('manualTermNoteInput').value = manualTerm?.note || '';
+        document.getElementById('manualTermModalTitle').textContent = manualTerm ? 'Edit Past Term' : 'Add Past Term';
+        document.getElementById('saveManualTermBtn').textContent = manualTerm ? 'Save Changes' : 'Save Term';
+        openModal('manualTermModal');
+      }
+
+      function openRenameCgpaYearModal(yearName) {
+        editingCgpaYearKey = normalizeCgpaYearKey(yearName);
+        document.getElementById('manualYearForm').reset();
+        document.getElementById('manualYearFormError').classList.add('hidden');
+        document.getElementById('manualYearNameInput').value = yearName;
+        document.getElementById('manualYearModalTitle').textContent = 'Rename Academic Year';
+        document.getElementById('manualYearSubmitBtn').textContent = 'Save Changes';
+        openModal('manualYearModal');
+        document.getElementById('manualYearNameInput').focus();
+        document.getElementById('manualYearNameInput').select();
+      }
+
+      function findManualTermConflict(yearName, termName, excludeManualTermId = null) {
+        const yearKey = String(yearName).trim().toLowerCase();
+        const termKey = String(termName).trim().toLowerCase();
+        const duplicateManualTerm = state.manualTerms.some(term =>
+          term.id !== excludeManualTermId &&
+          term.yearName.trim().toLowerCase() === yearKey &&
+          term.name.trim().toLowerCase() === termKey
+        );
+        if (duplicateManualTerm) {
+          return 'A manual entry already exists for this Academic Year and Term Name.';
+        }
+
+        const gradedRegisteredTerm = state.years.some(year =>
+          year.name.trim().toLowerCase() === yearKey &&
+          year.terms.some(term =>
+            term.name.trim().toLowerCase() === termKey &&
+            computeTermGpaInfo(term).totalUnits > 0
+          )
+        );
+        return gradedRegisteredTerm
+          ? 'A registered term with graded units already uses this Academic Year and Term Name.'
+          : '';
       }
 
       function initClassModalPickers() {
@@ -5761,6 +6688,25 @@
         `).join('');
       }
 
+      function renderAssessmentTemplatesModal() {
+        const listEl = document.getElementById('assessmentTemplatesList');
+        const templates = state.assessmentTemplates || [];
+        if (templates.length === 0) {
+          listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No assessment templates yet. Create one above!</p>`;
+          return;
+        }
+        listEl.innerHTML = templates.map(tpl => `
+          <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
+            <input type="text" value="${escapeHtml(tpl.name)}" data-edit-assess-tpl-name="${escapeHtml(tpl.id)}" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900" />
+            <div class="flex items-center gap-1 shrink-0">
+              <input type="number" min="0.1" max="100" step="0.01" value="${Number(tpl.weight)}" data-edit-assess-tpl-weight="${escapeHtml(tpl.id)}" class="w-20 text-right bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-900" />
+              <span class="text-xs font-bold text-slate-500">%</span>
+            </div>
+            <button type="button" data-delete-assess-tpl="${escapeHtml(tpl.id)}" class="text-xs font-bold text-rose-600 hover:bg-rose-100 px-2.5 py-1.5 rounded-lg cursor-pointer shrink-0">Delete</button>
+          </div>
+        `).join('');
+      }
+
       /* Honors Rules Manager Modal */
       function renderHonorRulesModal() {
         const list = document.getElementById('honorRulesList');
@@ -5793,6 +6739,161 @@
       /* EVENT LISTENERS & DELEGATION                                          */
       /* --------------------------------------------------------------------- */
       function bindEvents() {
+        document.getElementById('cgpaYearSortSelect').addEventListener('change', e => {
+          cgpaYearSortMode = e.target.value;
+          renderCgpaTab();
+        });
+
+        document.addEventListener('click', e => {
+          if (!e.target.closest('#cgpaYearsContainer [data-cgpa-menu-root]')) closeCgpaDropdowns();
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') closeCgpaDropdowns(true);
+        });
+
+        document.getElementById('openAddYearFromCgpaBtn').addEventListener('click', () => {
+          editingCgpaYearKey = null;
+          document.getElementById('manualYearForm').reset();
+          document.getElementById('manualYearFormError').classList.add('hidden');
+          document.getElementById('manualYearModalTitle').textContent = 'Add Past Year';
+          document.getElementById('manualYearSubmitBtn').textContent = 'Add Year';
+          openModal('manualYearModal');
+          document.getElementById('manualYearNameInput').focus();
+        });
+        document.getElementById('manualYearForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const input = document.getElementById('manualYearNameInput');
+          const errorEl = document.getElementById('manualYearFormError');
+          const name = input.value.trim();
+          const key = normalizeCgpaYearKey(name);
+          let error = '';
+
+          if (editingCgpaYearKey !== null) {
+            const oldKey = editingCgpaYearKey;
+            const oldActualYear = state.years.find(year => normalizeCgpaYearKey(year.name) === oldKey);
+            const hasManualYear = state.manualYears.some(year => normalizeCgpaYearKey(year.name) === oldKey);
+            const hasManualTerm = state.manualTerms.some(term => normalizeCgpaYearKey(term.yearName) === oldKey);
+
+            if (!name) {
+              error = 'Academic Year is required.';
+            } else if (!oldActualYear && !hasManualYear && !hasManualTerm) {
+              error = 'This Cumulative GPA year no longer exists.';
+            } else if (
+              state.years.some(year => normalizeCgpaYearKey(year.name) === key && normalizeCgpaYearKey(year.name) !== oldKey) ||
+              state.manualYears.some(year => normalizeCgpaYearKey(year.name) === key && normalizeCgpaYearKey(year.name) !== oldKey) ||
+              state.manualTerms.some(term => normalizeCgpaYearKey(term.yearName) === key && normalizeCgpaYearKey(term.yearName) !== oldKey)
+            ) {
+              error = 'Another Academic Year already uses that label.';
+            }
+
+            if (error) {
+              errorEl.textContent = error;
+              errorEl.classList.remove('hidden');
+              return;
+            }
+
+            const wasCollapsed = collapsedCgpaYearKeys.delete(oldKey);
+            if (oldActualYear) oldActualYear.name = name;
+            state.manualYears.forEach(year => {
+              if (normalizeCgpaYearKey(year.name) === oldKey) year.name = name;
+            });
+            state.manualTerms.forEach(term => {
+              if (normalizeCgpaYearKey(term.yearName) === oldKey) term.yearName = name;
+            });
+            if (wasCollapsed) collapsedCgpaYearKeys.add(key);
+            saveState();
+            closeModal('manualYearModal');
+            editingCgpaYearKey = null;
+            renderGlobalSelectors();
+            renderCgpaTab();
+            renderGoalTab();
+            showToast(`Academic Year renamed to ${name}.`, 'success');
+            return;
+          }
+
+          if (!name) {
+            error = 'Academic Year is required.';
+          } else if (state.years.some(year => normalizeCgpaYearKey(year.name) === key)) {
+            error = 'That Academic Year is already registered. Use its existing year card instead.';
+          } else if (state.manualYears.some(year => normalizeCgpaYearKey(year.name) === key) ||
+            state.manualTerms.some(term => normalizeCgpaYearKey(term.yearName) === key)) {
+            error = 'A Cumulative GPA year card already exists with that label.';
+          }
+
+          if (error) {
+            errorEl.textContent = error;
+            errorEl.classList.remove('hidden');
+            return;
+          }
+
+          state.manualYears.push({ id: uid('manual_year'), name });
+          saveState();
+          closeModal('manualYearModal');
+          renderCgpaTab();
+          showToast(`Added past year ${name}.`, 'success');
+        });
+        document.getElementById('manualTermForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const errorEl = document.getElementById('manualTermFormError');
+          const yearName = document.getElementById('manualTermYearInput').value.trim();
+          const name = document.getElementById('manualTermNameInput').value.trim();
+          const gpaValue = document.getElementById('manualTermGpaInput').value.trim();
+          const unitsValue = document.getElementById('manualTermUnitsInput').value.trim();
+          const qualityPointsValue = document.getElementById('manualTermQualityPointsInput').value.trim();
+          const note = document.getElementById('manualTermNoteInput').value.trim();
+          const gpa = Number(gpaValue);
+          const units = Number(unitsValue);
+          const qualityPointsOverride = qualityPointsValue === '' ? null : Number(qualityPointsValue);
+          let error = '';
+
+          if (!yearName || !name) {
+            error = 'Academic Year and Term Name are required.';
+          } else if (!gpaValue || !Number.isFinite(gpa) || gpa < 0 || gpa > 4) {
+            error = 'Enter a Term GPA from 0.000 to 4.000.';
+          } else if (!unitsValue || !Number.isFinite(units) || units <= 0) {
+            error = 'Total Units must be a number greater than 0.';
+          } else if (qualityPointsValue !== '' &&
+            (!Number.isFinite(qualityPointsOverride) || qualityPointsOverride < 0)) {
+            error = 'Exact Quality Points must be a non-negative number.';
+          } else {
+            error = findManualTermConflict(yearName, name, editingManualTermId);
+          }
+
+          if (error) {
+            errorEl.textContent = error;
+            errorEl.classList.remove('hidden');
+            return;
+          }
+
+          const manualTerm = {
+            id: editingManualTermId || uid('manual_term'),
+            yearName,
+            name,
+            gpa,
+            units,
+            qualityPointsOverride,
+            note
+          };
+          if (editingManualTermId) {
+            const index = state.manualTerms.findIndex(term => term.id === editingManualTermId);
+            if (index < 0) {
+              errorEl.textContent = 'This manual term no longer exists. Close the form and try again.';
+              errorEl.classList.remove('hidden');
+              return;
+            }
+            state.manualTerms[index] = manualTerm;
+          } else {
+            state.manualTerms.push(manualTerm);
+          }
+          collapsedCgpaYearKeys.delete(normalizeCgpaYearKey(yearName));
+          saveState();
+          closeModal('manualTermModal');
+          renderCgpaTab();
+          renderGoalTab();
+          showToast(editingManualTermId ? 'Past term updated.' : 'Past term added.', 'success');
+          editingManualTermId = null;
+        });
+
         // Global Year & Term dropdowns
         document.getElementById('globalYearSelect').addEventListener('change', e => {
           state.selectedYearId = e.target.value;
@@ -5830,7 +6931,7 @@
           if (btn.closest('#studyWorkspaceRoot')) return;
           btn.addEventListener('click', () => closeModal(btn.dataset.closeModal));
         });
-        ['classModal', 'yearsTermsModal', 'scaleModal', 'templatesManagerModal', 'honorsModal', 'planNameModal', 'implementPlanModal', 'assessmentTemplatesModal', 'taskModal', 'eventModal', 'eventCategoriesModal'].forEach(mid => {
+        ['classModal', 'yearsTermsModal', 'manualYearModal', 'manualTermModal', 'scaleModal', 'templatesManagerModal', 'honorsModal', 'planNameModal', 'implementPlanModal', 'assessmentTemplatesModal', 'taskModal', 'eventModal', 'assessmentGradeModal', 'eventCategoriesModal'].forEach(mid => {
           document.getElementById(mid).addEventListener('click', e => {
             if (e.target.id === mid) closeModal(mid);
           });
@@ -5896,6 +6997,7 @@
               if (yr) {
                 const newTerm = { id: uid('term'), name: `Term ${yr.terms.length + 1}`, startDate: '', endDate: '', classes: [] };
                 yr.terms.push(newTerm);
+                collapsedCgpaYearKeys.delete(normalizeCgpaYearKey(yr.name));
                 state.selectedYearId = yr.id;
                 state.selectedTermId = newTerm.id;
                 saveState();
@@ -6075,18 +7177,24 @@
            const rawCal = imported.calendarSettings && typeof imported.calendarSettings === 'object' ? imported.calendarSettings : {};
            const rawFields = rawCal.visibleFields && typeof rawCal.visibleFields === 'object' ? rawCal.visibleFields : {};
            const eventCategories = normalizeEventCategories(imported.eventCategories);
+           const assessmentCategoryAliases = getAssessmentCategoryAliases(imported.eventCategories);
            const { studyData: importedStudyData, ...academicBackup } = imported;
            const merged = {
              ...createSeedState(),
              ...academicBackup,
              appSettings: normalizeAppSettings(academicBackup.appSettings),
+             goalRemainingUnits: normalizeGoalRemainingUnits(academicBackup.goalRemainingUnits),
+             goalTargetCgpa: normalizeGoalTargetCgpa(academicBackup.goalTargetCgpa),
+             manualYears: normalizeManualYears(imported.manualYears),
+             manualTerms: normalizeManualTerms(imported.manualTerms),
              templates: Array.isArray(imported.templates) ? imported.templates : getDefaultTemplates(),
              assessmentTemplates: Array.isArray(imported.assessmentTemplates) ? imported.assessmentTemplates : getDefaultAssessmentTemplates(),
              honorRules: Array.isArray(imported.honorRules) ? imported.honorRules : getDefaultHonorRules(),
              tasks: normalizeTasks(imported.tasks),
              eventStatVisibility: normalizeEventStatVisibility(imported.eventStatVisibility),
              eventCategories,
-             events: normalizeEvents(imported.events, eventCategories),
+             assessmentSubcategories: normalizeAssessmentSubcategories(imported.assessmentSubcategories),
+             events: normalizeEvents(imported.events, eventCategories, assessmentCategoryAliases),
              calendarSettings: {
                ...calDefaults,
                ...rawCal,
@@ -6108,6 +7216,7 @@
              });
            });
            state = merged;
+           syncAssessmentEventGradeLinks();
            applyAppearance();
            getActiveYear();
            getActiveTerm();
@@ -6311,6 +7420,19 @@
           }
         });
 
+        const todayScheduleList = document.getElementById('todayScheduleList');
+        todayScheduleList.addEventListener('click', e => {
+          const editTarget = e.target.closest('[data-edit-class]');
+          if (editTarget) openClassModal(editTarget.dataset.editClass);
+        });
+        todayScheduleList.addEventListener('keydown', e => {
+          if (e.key !== 'Enter' && e.key !== ' ') return;
+          const editTarget = e.target.closest('[data-edit-class]');
+          if (!editTarget) return;
+          e.preventDefault();
+          openClassModal(editTarget.dataset.editClass);
+        });
+
         // Class Modal Form Interactions
         document.querySelectorAll('#classDaysSelector .day-toggle-btn').forEach(btn => {
           btn.addEventListener('click', () => {
@@ -6466,6 +7588,7 @@
             } else {
               const maxVal = field === 'weight' ? 100 : 150;
               assess[field] = Math.min(maxVal, Math.max(0, Number(e.target.value) || 0));
+              if (assess.sourceEventId) assess.gradeLogged = true;
             }
             saveState();
             renderGradesTab();
@@ -6473,32 +7596,18 @@
         });
 
         document.getElementById('gradesCardsContainer').addEventListener('click', e => {
-          const applyTplBtn = e.target.closest('[data-apply-assess-template]');
-          if (applyTplBtn) {
-            const classId = applyTplBtn.dataset.applyAssessTemplate;
-            const term = getActiveTerm();
-            const cls = term?.classes.find(c => c.id === classId);
-            if (!cls) return;
+          const templateToggle = e.target.closest('[data-toggle-assess-template-menu]');
+          if (templateToggle) {
+            toggleAssessmentTemplateMenu(templateToggle);
+            return;
+          }
 
-            const selectEl = document.querySelector(`[data-template-select="${classId}"]`);
-            const scoreEl = document.querySelector(`[data-template-score="${classId}"]`);
-            const tpl = (state.assessmentTemplates || []).find(t => t.id === selectEl?.value);
-            if (!tpl) return;
-
-            cls.assessments = cls.assessments || [];
-            const finalName = resolveAssessmentName(tpl.name, cls.assessments);
-            const rawScore = scoreEl && scoreEl.value !== '' ? Number(scoreEl.value) : 0;
-            const score = Math.min(150, Math.max(0, Number.isNaN(rawScore) ? 0 : rawScore));
-
-            cls.assessments.push({
-              id: uid('assess'),
-              name: finalName,
-              weight: Number(tpl.weight) || 0,
-              score
-            });
-            saveState();
-            renderGradesTab();
-            showToast(`Added "${finalName}" (${tpl.weight}%) to ${cls.code}`, 'success');
+          const templateOption = e.target.closest('[data-apply-assess-template]');
+          if (templateOption) {
+            const classId = templateOption.dataset.applyAssessTemplate;
+            const templateId = templateOption.dataset.assessTemplateId;
+            closeAssessmentTemplateMenus();
+            applyAssessmentTemplateToClass(classId, templateId);
             return;
           }
 
@@ -6521,29 +7630,17 @@
           }
         });
 
-        // Assessment Templates Modal Logic
-        function renderAssessmentTemplatesModal() {
-          const listEl = document.getElementById('assessmentTemplatesList');
-          const templates = state.assessmentTemplates || [];
-          if (templates.length === 0) {
-            listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-6">No assessment templates yet. Create one above!</p>`;
-            return;
+        document.addEventListener('click', e => {
+          if (!e.target.closest('[data-assessment-template-root]')) {
+            closeAssessmentTemplateMenus();
           }
-          listEl.innerHTML = templates.map(tpl => `
-            <div class="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-              <input type="text" value="${escapeHtml(tpl.name)}" data-edit-assess-tpl-name="${escapeHtml(tpl.id)}" class="flex-1 bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900" />
-              <div class="flex items-center gap-1 shrink-0">
-                <input type="number" min="0.1" max="100" step="0.01" value="${Number(tpl.weight)}" data-edit-assess-tpl-weight="${escapeHtml(tpl.id)}" class="w-20 text-right bg-white border border-slate-300 rounded-lg px-2 py-1.5 text-xs font-bold text-slate-900" />
-                <span class="text-xs font-bold text-slate-500">%</span>
-              </div>
-              <button type="button" data-delete-assess-tpl="${escapeHtml(tpl.id)}" class="text-xs font-bold text-rose-600 hover:bg-rose-100 px-2.5 py-1.5 rounded-lg cursor-pointer shrink-0">Delete</button>
-            </div>
-          `).join('');
-        }
+        });
+        document.addEventListener('keydown', e => {
+          if (e.key === 'Escape') closeAssessmentTemplateMenus(true);
+        });
 
         document.getElementById('openAssessTemplatesBtn').addEventListener('click', () => {
-          renderAssessmentTemplatesModal();
-          openModal('assessmentTemplatesModal');
+          setTemplatesDockTab('assessment');
         });
 
         document.getElementById('addAssessTemplateForm').addEventListener('submit', e => {
@@ -6659,6 +7756,8 @@
           populateScaleTemplatePicker();
           document.getElementById('scaleTemplatePicker').value = newTpl.id;
           document.getElementById('templateCountBadge').textContent = state.templates.length;
+          updateTemplatesDockCount();
+          renderTemplatesManagerModal();
           showToast(`Saved template "${name}"`, 'success');
         });
         
@@ -6698,8 +7797,7 @@
         });
 
         document.getElementById('openTemplatesManagerBtn').addEventListener('click', () => {
-          renderTemplatesManagerModal();
-          openModal('templatesManagerModal');
+          setTemplatesDockTab('scale');
         });
 
         document.getElementById('templatesManagerBody').addEventListener('change', e => {
@@ -6745,6 +7843,7 @@
             saveState();
             renderTemplatesManagerModal();
             document.getElementById('templateCountBadge').textContent = state.templates.length;
+            updateTemplatesDockCount();
             showToast('Template deleted.', 'info');
           }
         });
@@ -6825,10 +7924,129 @@
           showToast('Restored default Dean’s Lister rules.', 'info');
         });
 
-        // Tab 4: Jump to Term link
+        // Tab 4: Cumulative GPA year and term controls
         document.getElementById('cgpaYearsContainer').addEventListener('click', e => {
+          const menuToggle = e.target.closest('[data-cgpa-menu-toggle]');
+          if (menuToggle) {
+            e.preventDefault();
+            e.stopPropagation();
+            toggleCgpaDropdown(menuToggle, e.detail === 0);
+            return;
+          }
+
+          const yearToggle = e.target.closest('[data-cgpa-year-toggle]');
+          if (yearToggle) {
+            e.preventDefault();
+            e.stopPropagation();
+            closeCgpaDropdowns();
+            const yearKey = yearToggle.dataset.cgpaYearToggle;
+            const isCollapsed = !collapsedCgpaYearKeys.has(yearKey);
+            if (isCollapsed) collapsedCgpaYearKeys.add(yearKey);
+            else collapsedCgpaYearKeys.delete(yearKey);
+
+            const region = document.getElementById(yearToggle.getAttribute('aria-controls'));
+            yearToggle.setAttribute('aria-expanded', String(!isCollapsed));
+            yearToggle.setAttribute('aria-label', `${isCollapsed ? 'Expand' : 'Collapse'} ${yearToggle.dataset.cgpaYearName}`);
+            region?.classList.toggle('is-collapsed', isCollapsed);
+            region?.setAttribute('aria-hidden', String(isCollapsed));
+            if (isCollapsed) region?.setAttribute('inert', '');
+            else region?.removeAttribute('inert');
+            yearToggle.querySelector('[data-cgpa-year-chevron]')?.classList.toggle('rotate-90', !isCollapsed);
+            return;
+          }
+
+          const addManualYearName = e.target.closest('[data-add-manual-term-year]')?.dataset.addManualTermYear;
+          if (addManualYearName) {
+            e.stopPropagation();
+            closeCgpaDropdowns();
+            openManualTermModal(null, addManualYearName);
+            return;
+          }
+
+          const renameCgpaYearName = e.target.closest('[data-rename-cgpa-year]')?.dataset.renameCgpaYear;
+          if (renameCgpaYearName) {
+            e.stopPropagation();
+            closeCgpaDropdowns();
+            openRenameCgpaYearModal(renameCgpaYearName);
+            return;
+          }
+
+          const editManualId = e.target.closest('[data-manual-edit]')?.dataset.manualEdit;
+          if (editManualId) {
+            e.stopPropagation();
+            closeCgpaDropdowns();
+            openManualTermModal(editManualId);
+            return;
+          }
+
+          const renameManualId = e.target.closest('[data-manual-rename]')?.dataset.manualRename;
+          if (renameManualId) {
+            e.stopPropagation();
+            closeCgpaDropdowns();
+            openManualTermModal(renameManualId);
+            const nameInput = document.getElementById('manualTermNameInput');
+            nameInput.focus();
+            nameInput.select();
+            return;
+          }
+
+          const deleteManualId = e.target.closest('[data-manual-delete]')?.dataset.manualDelete;
+          if (deleteManualId) {
+            e.stopPropagation();
+            closeCgpaDropdowns();
+            const manualTerm = state.manualTerms.find(term => term.id === deleteManualId);
+            if (!manualTerm) return;
+            if (!window.confirm(`Delete ${manualTerm.name} (${manualTerm.yearName}) from your cumulative GPA?`)) return;
+            state.manualTerms = state.manualTerms.filter(term => term.id !== deleteManualId);
+            saveState();
+            renderCgpaTab();
+            renderGoalTab();
+            showToast('Past term deleted.', 'info');
+            return;
+          }
+
+          const deleteCgpaYearName = e.target.closest('[data-delete-cgpa-year]')?.dataset.deleteCgpaYear;
+          if (deleteCgpaYearName) {
+            e.stopPropagation();
+            closeCgpaDropdowns();
+            const yearKey = normalizeCgpaYearKey(deleteCgpaYearName);
+            if (state.years.some(year => String(year.name || '').trim().toLowerCase() === yearKey)) {
+              showToast('Actual academic years cannot be deleted from Cumulative GPA.', 'error');
+              return;
+            }
+
+            const manualTermsForYear = state.manualTerms.filter(term =>
+              String(term.yearName || '').trim().toLowerCase() === yearKey
+            );
+            const hasManualYear = state.manualYears.some(year =>
+              String(year.name || '').trim().toLowerCase() === yearKey
+            );
+            if (!hasManualYear && manualTermsForYear.length === 0) return;
+
+            const termCount = manualTermsForYear.length;
+            const confirmation = termCount > 0
+              ? `Delete ${deleteCgpaYearName} from Cumulative GPA? This will also delete ${termCount} manual term${termCount === 1 ? '' : 's'}.`
+              : `Delete ${deleteCgpaYearName} from Cumulative GPA?`;
+            if (!window.confirm(confirmation)) return;
+
+            state.manualYears = state.manualYears.filter(year =>
+              String(year.name || '').trim().toLowerCase() !== yearKey
+            );
+            state.manualTerms = state.manualTerms.filter(term =>
+              String(term.yearName || '').trim().toLowerCase() !== yearKey
+            );
+            collapsedCgpaYearKeys.delete(yearKey);
+            saveState();
+            renderCgpaTab();
+            renderGoalTab();
+            showToast(`Cumulative GPA year ${deleteCgpaYearName} deleted.`, 'info');
+            return;
+          }
+
           const jump = e.target.closest('[data-jump-term]')?.dataset.jumpTerm;
           if (jump) {
+            e.stopPropagation();
+            closeCgpaDropdowns();
             const [yId, tId] = jump.split('|');
             state.selectedYearId = yId;
             state.selectedTermId = tId;
@@ -6842,13 +8060,33 @@
         document.getElementById('goalCustomBaselineToggle').addEventListener('change', () => renderGoalTab(true));
         document.getElementById('goalCurrentUnitsInput').addEventListener('input', () => renderGoalTab(false));
         document.getElementById('goalCurrentCgpaInput').addEventListener('input', () => renderGoalTab(false));
-        document.getElementById('goalRemainingUnitsInput').addEventListener('input', () => renderGoalTab(false));
-        document.getElementById('goalTargetCgpaInput').addEventListener('input', e => {
-          document.getElementById('goalTargetCgpaRange').value = e.target.value;
+        const updateGoalRemainingUnits = e => {
+          const value = Number(e.target.value);
+          if (e.target.value !== '' && Number.isFinite(value) && value >= 0.5 && value <= 300) {
+            state.goalRemainingUnits = value;
+            saveState();
+          }
           renderGoalTab(false);
-        });
+        };
+        document.getElementById('goalRemainingUnitsInput').addEventListener('input', updateGoalRemainingUnits);
+        document.getElementById('goalRemainingUnitsInput').addEventListener('change', updateGoalRemainingUnits);
+        const updateGoalTargetCgpa = e => {
+          const rawValue = e.target.value;
+          const value = Number(rawValue);
+          if (rawValue !== '' && Number.isFinite(value)) {
+            state.goalTargetCgpa = Math.min(4, Math.max(0, value));
+            document.getElementById('goalTargetCgpaRange').value = state.goalTargetCgpa;
+            if (value !== state.goalTargetCgpa) e.target.value = state.goalTargetCgpa.toFixed(2);
+            saveState();
+          }
+          renderGoalTab(false);
+        };
+        document.getElementById('goalTargetCgpaInput').addEventListener('input', updateGoalTargetCgpa);
+        document.getElementById('goalTargetCgpaInput').addEventListener('change', updateGoalTargetCgpa);
         document.getElementById('goalTargetCgpaRange').addEventListener('input', e => {
-          document.getElementById('goalTargetCgpaInput').value = Number(e.target.value).toFixed(2);
+          state.goalTargetCgpa = normalizeGoalTargetCgpa(e.target.value);
+          document.getElementById('goalTargetCgpaInput').value = state.goalTargetCgpa.toFixed(2);
+          saveState();
           renderGoalTab(false);
         });
         // Tab 6: Schedule Planner Listeners
@@ -7425,7 +8663,7 @@
           const duration = Math.max(44, (parseTimeToMinutes(cls.endTime, true) - parseTimeToMinutes(cls.startTime)) * pxPerHour / 60);
           const color = /^#[0-9a-fA-F]{6}$/.test(String(cls.color || '')) ? cls.color : '#4f46e5';
           return `
-            <article class="absolute left-14 right-2 rounded-xl border border-slate-200/80 border-l-4 bg-white shadow-xs px-3 py-1.5 overflow-hidden flex flex-col justify-center" style="top:${top}px;height:${duration}px;border-left-color:${color}">
+            <article data-edit-class="${escapeHtml(cls.id)}" role="button" tabindex="0" aria-label="Edit class ${escapeHtml(cls.code)} — ${escapeHtml(cls.name)}" class="absolute left-14 right-2 rounded-xl border border-slate-200/80 border-l-4 bg-white shadow-xs px-3 py-1.5 overflow-hidden flex flex-col justify-center cursor-pointer transition-all duration-200 ease-out hover:-translate-y-0.5 hover:shadow-md hover:z-10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-indigo-500" style="top:${top}px;height:${duration}px;border-left-color:${color}">
               <div class="flex items-start justify-between gap-2 min-w-0">
                 <div class="min-w-0">
                   <div class="flex items-center gap-1.5 flex-wrap">
@@ -7577,9 +8815,61 @@
           : `<div class="py-8 text-center text-xs text-slate-400">${todayEventFilter === 'today' ? 'No events scheduled today.' : todayEventFilter === 'week' ? 'No events scheduled this week.' : 'No upcoming events.'}</div>`;
       }
 
-      function updateTodayTimelineMarker() {
+      function getTodayMinuteTimestamp(date, minuteOfDay) {
+        return new Date(
+          date.getFullYear(),
+          date.getMonth(),
+          date.getDate(),
+          Math.floor(minuteOfDay / 60),
+          minuteOfDay % 60
+        ).getTime();
+      }
+
+      function syncSmoothProgressBar(barEl, startMs, endMs, force = false) {
+        if (!barEl) return;
+        const totalMs = endMs - startMs;
+        if (!Number.isFinite(startMs) || !Number.isFinite(endMs) || totalMs <= 0) {
+          delete barEl.dataset.periodKey;
+          delete barEl.dataset.startMs;
+          delete barEl.dataset.endMs;
+          barEl.style.transition = 'none';
+          barEl.style.transform = 'translateX(-100%)';
+          return;
+        }
+
+        const periodKey = `${startMs}-${endMs}`;
+        if (!force && barEl.dataset.periodKey === periodKey) return;
+
+        const nowMs = Date.now();
+        const ratio = Math.max(0, Math.min(1, (nowMs - startMs) / totalMs));
+        const remainingMs = Math.max(0, endMs - nowMs);
+        barEl.dataset.periodKey = periodKey;
+        barEl.style.transition = 'none';
+        barEl.style.transform = `translateX(${(ratio - 1) * 100}%)`;
+        void barEl.offsetWidth;
+
+        if (remainingMs > 0 && ratio < 1) {
+          barEl.style.transition = `transform ${remainingMs}ms linear`;
+          barEl.style.transform = 'translateX(0%)';
+        } else {
+          barEl.style.transform = 'translateX(0%)';
+        }
+      }
+
+      let todayProgressVisibilityHandler = null;
+      function bindTodayProgressVisibility() {
+        if (todayProgressVisibilityHandler) {
+          document.removeEventListener('visibilitychange', todayProgressVisibilityHandler);
+        }
+        todayProgressVisibilityHandler = () => {
+          if (!document.hidden) updateTodayTimelineMarker(true);
+        };
+        document.addEventListener('visibilitychange', todayProgressVisibilityHandler);
+      }
+
+      function updateTodayTimelineMarker(forceProgress = false) {
         const now = new Date();
-        renderTodayCurrentClass(now);
+        renderTodayCurrentClass(now, null, forceProgress);
         const indicator = document.getElementById('todayTimeIndicator');
         const timeline = indicator?.closest('[data-today-timeline]');
         if (!indicator || !timeline) return;
@@ -7902,7 +9192,7 @@
         document.fonts?.ready.then(scheduleDraw);
       }
 
-      function renderTodayCurrentClass(now = new Date(), todayClasses = null) {
+      function renderTodayCurrentClass(now = new Date(), todayClasses = null, forceProgress = false) {
         const container = document.getElementById('todayCurrentClassContent');
         if (!container) return;
         const title = document.getElementById('todayCurrentClassTitle');
@@ -7936,43 +9226,45 @@
             .sort((a, b) => parseTimeToMinutes(b.endTime, true) - parseTimeToMinutes(a.endTime, true))[0]
           : null;
 
-        const activeDuration = activeEnd - activeStart;
-        const progress = activeClass && activeDuration > 0
-          ? Math.round(Math.max(0, Math.min(100, ((minuteOfDay - activeStart) / activeDuration) * 100)))
-          : 0;
-        const minutesRemaining = activeClass ? Math.max(0, Math.ceil(activeEnd - minuteOfDay)) : 0;
         const breakStart = previousClass ? parseTimeToMinutes(previousClass.endTime, true) : -1;
         const breakEnd = nextClass ? parseTimeToMinutes(nextClass.startTime) : -1;
         const breakDuration = breakEnd - breakStart;
-        const breakProgress = !activeClass && previousClass && nextClass && breakDuration > 0
-          ? Math.round(Math.max(0, Math.min(100, ((minuteOfDay - breakStart) / breakDuration) * 100)))
+        const hasBreakPeriod = !activeClass && previousClass && nextClass && breakDuration > 0;
+        const periodStartMinute = activeClass ? activeStart : hasBreakPeriod ? breakStart : null;
+        const periodEndMinute = activeClass ? activeEnd : hasBreakPeriod ? breakEnd : null;
+        const startMs = periodStartMinute === null ? null : getTodayMinuteTimestamp(now, periodStartMinute);
+        const endMs = periodEndMinute === null ? null : getTodayMinuteTimestamp(now, periodEndMinute);
+        const totalMs = startMs === null || endMs === null ? 0 : endMs - startMs;
+        const hasProgressPeriod = Number.isFinite(totalMs) && totalMs > 0;
+        const progressRatio = hasProgressPeriod
+          ? Math.max(0, Math.min(1, (now.getTime() - startMs) / totalMs))
           : null;
-        const minutesUntilNext = nextClass ? Math.max(0, Math.ceil(breakEnd - minuteOfDay)) : 0;
+        const progressPercent = progressRatio === null ? null : Math.round(progressRatio * 100);
+        const remainingMs = hasProgressPeriod ? Math.max(0, endMs - now.getTime()) : 0;
+        const minutesRemaining = activeClass ? Math.ceil(remainingMs / 60_000) : 0;
+        const minutesUntilNext = nextClass ? Math.ceil(remainingMs / 60_000) : 0;
         const classColor = activeClass && /^#[0-9a-fA-F]{6}$/.test(String(activeClass.color || ''))
           ? activeClass.color
           : '#4f46e5';
-        const breakColor = nextClass && /^#[0-9a-fA-F]{6}$/.test(String(nextClass.color || ''))
-          ? nextClass.color
-          : classColor;
-        const statusHeading = activeClass ? escapeHtml(activeClass.name) : 'Between classes';
+        const breakColor = 'var(--app-accent, #4f46e5)';
+        const statusHeading = activeClass ? activeClass.name : 'Between classes';
         const statusDescription = activeClass
-          ? `${escapeHtml(formatTime12h(activeClass.startTime))} – ${escapeHtml(formatTime12h(activeClass.endTime))}${activeClass.room ? ` · ${escapeHtml(activeClass.room)}` : ''}${activeClass.professor ? ` · ${escapeHtml(activeClass.professor)}` : ''}`
+          ? `${formatTime12h(activeClass.startTime)} – ${formatTime12h(activeClass.endTime)}${activeClass.room ? ` · ${activeClass.room}` : ''}${activeClass.professor ? ` · ${activeClass.professor}` : ''}`
           : nextClass ? 'Enjoy the break before your next class.' : 'There are no more classes on today’s schedule.';
-        const progressValue = activeClass ? progress : breakProgress;
         const progressLabel = activeClass
-          ? `${progress}% elapsed`
-          : breakProgress !== null ? `${breakProgress}% break elapsed` : '';
+          ? `${progressPercent ?? 0}% elapsed`
+          : progressPercent !== null ? `${progressPercent}% break elapsed` : '';
         const progressTimeLabel = activeClass
           ? `${minutesRemaining} min${minutesRemaining === 1 ? '' : 's'} remaining`
           : `${minutesUntilNext} min${minutesUntilNext === 1 ? '' : 's'} until next class`;
         const progressColor = activeClass ? classColor : breakColor;
-        const progressMarkup = progressValue === null ? '' : `
+        const progressMarkup = progressRatio === null ? '' : `
           <div class="mt-4">
             <div class="mb-1.5 flex items-center justify-between text-[10px] font-semibold text-slate-500 dark:text-slate-400">
-              <span>${progressLabel}</span><span>${progressTimeLabel}</span>
+              <span data-progress-label>${progressLabel}</span><span data-progress-time>${progressTimeLabel}</span>
             </div>
             <div class="h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-              <div class="h-full rounded-full transition-[width] duration-500" style="width:${progressValue}%;background:${progressColor}"></div>
+              <div data-smooth-progress data-start-ms="${startMs}" data-end-ms="${endMs}" class="h-full w-full rounded-full will-change-transform" style="background:${escapeHtml(progressColor)}"></div>
             </div>
           </div>`;
         const titleLabel = activeClass ? 'HAPPENING NOW' : nextClass ? 'UP NEXT' : 'ALL DONE';
@@ -8006,25 +9298,60 @@
         const upNextPanel = `
           <div class="min-w-0 sm:w-64 sm:shrink-0 sm:border-l sm:border-slate-100 sm:pl-4 sm:text-right dark:border-slate-800">
             <p class="text-[10px] font-bold uppercase tracking-wide text-slate-400 dark:text-slate-500">Up Next</p>
-            ${nextClass
-              ? `<div class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:justify-end"><span class="font-bold text-slate-800 dark:text-slate-200">${escapeHtml(nextClass.code)}</span><span class="text-slate-600 dark:text-slate-400">${escapeHtml(nextClass.name)}</span><span class="text-slate-500 dark:text-slate-400">${escapeHtml(formatTime12h(nextClass.startTime))}${nextClass.room ? ` · ${escapeHtml(nextClass.room)}` : ''}</span></div>`
-              : '<p class="mt-1 text-xs text-slate-500 dark:text-slate-400">No more classes today</p>'}
+            <div data-next-details class="mt-1 flex flex-wrap items-center gap-x-2 gap-y-1 text-xs sm:justify-end${nextClass ? '' : ' hidden'}"><span data-next-code class="font-bold text-slate-800 dark:text-slate-200">${escapeHtml(nextClass?.code || '')}</span><span data-next-name class="text-slate-600 dark:text-slate-400">${escapeHtml(nextClass?.name || '')}</span><span data-next-time class="text-slate-500 dark:text-slate-400">${nextClass ? `${escapeHtml(formatTime12h(nextClass.startTime))}${nextClass.room ? ` · ${escapeHtml(nextClass.room)}` : ''}` : ''}</span></div>
+            <p data-next-empty class="mt-1 text-xs text-slate-500 dark:text-slate-400${nextClass ? ' hidden' : ''}">No more classes today</p>
           </div>`;
 
-        container.innerHTML = `
-          <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-            <div class="min-w-0 flex-1 ${activeClass ? '' : 'sm:-translate-y-2'}">
-              ${activeClass ? `
-                <div class="flex flex-wrap items-center gap-2">
-                  <span class="text-xs font-bold text-slate-500 dark:text-slate-400">${escapeHtml(activeClass.code)}</span>
-                </div>` : ''}
-              <h3 class="mt-2 text-lg font-bold text-slate-900 dark:text-slate-100">${statusHeading}</h3>
-              <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">${statusDescription}</p>
-              ${progressMarkup}
+        const periodKey = activeClass
+          ? `class:${activeClass.id}:${startMs}:${endMs}`
+          : progressRatio !== null
+            ? `break:${previousClass.id}:${nextClass.id}:${startMs}:${endMs}`
+            : `none:${getLocalDateStr(now)}:${nextClass?.id || ''}`;
+        if (container.dataset.periodKey !== periodKey) {
+          container.innerHTML = `
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+              <div class="min-w-0 flex-1 ${activeClass ? '' : 'sm:-translate-y-2'}">
+                ${activeClass ? `
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span data-active-code class="text-xs font-bold text-slate-500 dark:text-slate-400">${escapeHtml(activeClass.code)}</span>
+                  </div>` : ''}
+                <h3 data-status-heading class="mt-2 text-lg font-bold text-slate-900 dark:text-slate-100">${escapeHtml(statusHeading)}</h3>
+                <p data-status-description class="mt-1 text-xs text-slate-500 dark:text-slate-400">${escapeHtml(statusDescription)}</p>
+                ${progressMarkup}
+              </div>
+              ${upNextPanel}
             </div>
-            ${upNextPanel}
-          </div>
-        `;
+          `;
+          container.dataset.periodKey = periodKey;
+        }
+
+        const statusHeadingEl = container.querySelector('[data-status-heading]');
+        if (statusHeadingEl) statusHeadingEl.textContent = statusHeading;
+        const statusDescriptionEl = container.querySelector('[data-status-description]');
+        if (statusDescriptionEl) statusDescriptionEl.textContent = statusDescription;
+        const activeCodeEl = container.querySelector('[data-active-code]');
+        if (activeCodeEl && activeClass) activeCodeEl.textContent = activeClass.code;
+        const nextCodeEl = container.querySelector('[data-next-code]');
+        if (nextCodeEl && nextClass) nextCodeEl.textContent = nextClass.code;
+        const nextNameEl = container.querySelector('[data-next-name]');
+        if (nextNameEl && nextClass) nextNameEl.textContent = nextClass.name;
+        const nextTimeEl = container.querySelector('[data-next-time]');
+        if (nextTimeEl && nextClass) {
+          nextTimeEl.textContent = `${formatTime12h(nextClass.startTime)}${nextClass.room ? ` · ${nextClass.room}` : ''}`;
+        }
+        container.querySelector('[data-next-details]')?.classList.toggle('hidden', !nextClass);
+        container.querySelector('[data-next-empty]')?.classList.toggle('hidden', Boolean(nextClass));
+        const progressLabelEl = container.querySelector('[data-progress-label]');
+        if (progressLabelEl) progressLabelEl.textContent = progressLabel;
+        const progressTimeEl = container.querySelector('[data-progress-time]');
+        if (progressTimeEl) progressTimeEl.textContent = progressTimeLabel;
+        const progressBarEl = container.querySelector('[data-smooth-progress]');
+        if (progressBarEl && startMs !== null && endMs !== null) {
+          progressBarEl.style.backgroundColor = progressColor;
+          progressBarEl.dataset.startMs = String(startMs);
+          progressBarEl.dataset.endMs = String(endMs);
+          syncSmoothProgressBar(progressBarEl, startMs, endMs, forceProgress);
+        }
       }
 
       function updateTasksNavBadge() {
@@ -8621,12 +9948,11 @@
       }
 
       /* --------------------------------------------------------------------- */
-      /* TAB 8: EVENTS (QUIZZES, BREAKS, ORG MEETINGS, ETC.)                   */
+      /* TAB 8: EVENTS (ASSESSMENTS, BREAKS, ORG MEETINGS, ETC.)               */
       /* --------------------------------------------------------------------- */
       function getDefaultEventCategories() {
         return [
-          { id: 'quiz',  label: 'Quiz',          emoji: '📝', color: '#e11d48', showCounter: false },
-          { id: 'exam',  label: 'Exam',          emoji: '🎓', color: '#9333ea', showCounter: false },
+          { id: 'assessment', label: 'Assessment', emoji: '📝', color: '#9333ea', showCounter: true },
           { id: 'break', label: 'Break',         emoji: '☕', color: '#0d9488', showCounter: false },
           { id: 'org',   label: 'Org Meeting',   emoji: '👥', color: '#d97706', showCounter: false },
           { id: 'study', label: 'Study Session', emoji: '📖', color: '#0284c7', showCounter: false },
@@ -8634,24 +9960,61 @@
         ];
       }
 
+      function getDefaultAssessmentSubcategories() {
+        return ['Quiz', 'Midterm', 'Final'];
+      }
+
+      function normalizeAssessmentSubcategories(rawSubcategories) {
+        if (!Array.isArray(rawSubcategories)) return getDefaultAssessmentSubcategories();
+        const seen = new Set();
+        return rawSubcategories
+          .filter(value => typeof value === 'string')
+          .map(value => value.trim().slice(0, 40))
+          .filter(value => {
+            const key = value.toLocaleLowerCase();
+            if (!value || seen.has(key)) return false;
+            seen.add(key);
+            return true;
+          });
+      }
+
       function normalizeEventCategories(rawCats) {
         if (!Array.isArray(rawCats) || rawCats.length === 0) return getDefaultEventCategories();
         const seen = new Set();
         const cleaned = rawCats
           .filter(c => c && typeof c === 'object' && String(c.label || '').trim())
-          .map(c => ({
-            id: String(c.id || uid('ecat')).trim(),
-            label: String(c.label).trim(),
-            emoji: String(c.emoji || '📌').trim() || '📌',
-            color: /^#[0-9a-fA-F]{6}$/.test(String(c.color || '').trim()) ? String(c.color).trim() : '#4f46e5',
-            showCounter: c.showCounter === true
-          }))
+          .filter(c => {
+            const id = String(c.id || '').trim();
+            return id !== 'quiz' && id !== 'exam';
+          })
+          .map(c => {
+            const label = String(c.label).trim();
+            const isAssessment = String(c.id || '').trim() === 'assessment' || label.toLocaleLowerCase() === 'assessment';
+            return {
+              id: isAssessment ? 'assessment' : String(c.id || uid('ecat')).trim(),
+              label: isAssessment ? 'Assessment' : label,
+              emoji: String(c.emoji || (isAssessment ? '📝' : '📌')).trim() || (isAssessment ? '📝' : '📌'),
+              color: /^#[0-9a-fA-F]{6}$/.test(String(c.color || '').trim()) ? String(c.color).trim() : (isAssessment ? '#9333ea' : '#4f46e5'),
+              showCounter: typeof c.showCounter === 'boolean' ? c.showCounter : isAssessment
+            };
+          })
           .filter(c => {
             if (seen.has(c.id)) return false;
             seen.add(c.id);
             return true;
           });
-        return cleaned.length > 0 ? cleaned : getDefaultEventCategories();
+        if (!cleaned.some(c => c.id === 'assessment')) {
+          cleaned.unshift(getDefaultEventCategories()[0]);
+        }
+        return cleaned;
+      }
+
+      function getAssessmentCategoryAliases(rawCats) {
+        return new Set((Array.isArray(rawCats) ? rawCats : [])
+          .filter(category => category && typeof category === 'object'
+            && (String(category.id || '').trim() === 'assessment' || String(category.label || '').trim().toLocaleLowerCase() === 'assessment'))
+          .map(category => String(category.id || '').trim())
+          .filter(Boolean));
       }
 
       function getEventCategories() {
@@ -8675,7 +10038,7 @@
         return `background-color: rgba(${r},${g},${b},0.12); border-color: rgba(${r},${g},${b},0.35); color: ${textColor};`;
       }
 
-      function normalizeEvents(rawEvents, categories = null) {
+      function normalizeEvents(rawEvents, categories = null, assessmentCategoryAliases = new Set()) {
         if (!Array.isArray(rawEvents)) return [];
         const cats = Array.isArray(categories) && categories.length > 0
           ? categories
@@ -8685,9 +10048,22 @@
         return rawEvents
           .filter(ev => ev && typeof ev === 'object' && String(ev.title || '').trim())
           .map(ev => {
+            const oldCategory = String(ev.category || '');
+            const isLegacyAssessment = oldCategory === 'quiz' || oldCategory === 'exam';
+            const category = isLegacyAssessment || assessmentCategoryAliases.has(oldCategory)
+              ? 'assessment'
+              : (validIds.has(oldCategory) ? oldCategory : fallbackId);
+            const isAssessment = category === 'assessment';
             let scheduleType = ['once', 'range', 'weekly'].includes(ev.scheduleType) ? ev.scheduleType : 'once';
-            const date = /^\d{4}-\d{2}-\d{2}$/.test(String(ev.date || '')) ? String(ev.date) : '';
+            const rawDate = /^\d{4}-\d{2}-\d{2}$/.test(String(ev.date || '')) ? String(ev.date) : '';
+            let date = rawDate;
             let endDate = /^\d{4}-\d{2}-\d{2}$/.test(String(ev.endDate || '')) ? String(ev.endDate) : '';
+            if (isAssessment) {
+              const createdDate = /^\d{4}-\d{2}-\d{2}/.test(String(ev.createdAt || '')) ? String(ev.createdAt).slice(0, 10) : '';
+              date = rawDate || endDate || createdDate || getLocalDateStr();
+              scheduleType = 'once';
+              endDate = '';
+            }
             if (scheduleType === 'range') {
               if (!endDate || (date && endDate < date)) endDate = date;
               if (date && endDate === date) {
@@ -8701,10 +10077,14 @@
             const startTime = /^\d{2}:\d{2}$/.test(String(ev.startTime || '')) ? String(ev.startTime) : '';
             const endTime = /^\d{2}:\d{2}$/.test(String(ev.endTime || '')) ? String(ev.endTime) : '';
             const allDay = scheduleType !== 'weekly' ? (Boolean(ev.allDay) || (!startTime && !endTime)) : false;
+            const rawAssessmentWeight = ev.assessmentWeight === '' || ev.assessmentWeight == null ? null : Number(ev.assessmentWeight);
+            const assessmentWeight = isAssessment && Number.isFinite(rawAssessmentWeight) && rawAssessmentWeight >= 0.1 && rawAssessmentWeight <= 100
+              ? rawAssessmentWeight
+              : null;
             return {
               id: ev.id || uid('evt'),
               title: String(ev.title).trim(),
-              category: validIds.has(ev.category) ? ev.category : fallbackId,
+              category,
               scheduleType,
               date: scheduleType === 'weekly' ? '' : date,
               endDate: scheduleType === 'range' ? endDate : '',
@@ -8719,9 +10099,103 @@
               yearId: ev.yearId ? String(ev.yearId) : '',
               termId: ev.termId ? String(ev.termId) : '',
               notes: ev.notes ? String(ev.notes) : '',
+              assessmentSubcategory: isAssessment
+                ? (String(ev.assessmentSubcategory || '').trim() || (oldCategory === 'quiz' ? 'Quiz' : oldCategory === 'exam' ? 'Exam' : ''))
+                : '',
+              assessmentWeight,
+              gradeAssessmentId: ev.gradeAssessmentId ? String(ev.gradeAssessmentId) : '',
               createdAt: ev.createdAt || new Date().toISOString()
             };
           });
+      }
+
+      function ensureAssessmentGradeLink(event) {
+        if (!event || event.category !== 'assessment' || !event.classId) return false;
+        const found = findClassById(event.classId);
+        if (!found) return false;
+        found.cls.assessments = Array.isArray(found.cls.assessments) ? found.cls.assessments : [];
+
+        let assessment = found.cls.assessments.find(item => item.id === event.gradeAssessmentId)
+          || found.cls.assessments.find(item => item.sourceEventId === event.id);
+        let changed = false;
+        if (!assessment) {
+          assessment = {
+            id: uid('assess'),
+            name: event.title,
+            weight: Number(event.assessmentWeight) || 0,
+            score: 0,
+            sourceEventId: event.id,
+            gradeLogged: false
+          };
+          found.cls.assessments.push(assessment);
+          changed = true;
+        }
+        if (event.gradeAssessmentId !== assessment.id) {
+          event.gradeAssessmentId = assessment.id;
+          changed = true;
+        }
+        if (assessment.sourceEventId !== event.id) {
+          assessment.sourceEventId = event.id;
+          changed = true;
+        }
+        if (assessment.name !== event.title) {
+          assessment.name = event.title;
+          changed = true;
+        }
+        const eventWeight = event.assessmentWeight == null ? 0 : Number(event.assessmentWeight);
+        if (!assessment.gradeLogged && Number(assessment.weight) !== eventWeight) {
+          assessment.weight = eventWeight;
+          changed = true;
+        }
+        if (assessment.gradeLogged !== true && assessment.gradeLogged !== false) {
+          assessment.gradeLogged = false;
+          changed = true;
+        }
+        return changed;
+      }
+
+      function removeUnloggedAssessmentGradeLink(event) {
+        if (!event?.classId) return;
+        const found = findClassById(event.classId);
+        if (!found || !Array.isArray(found.cls.assessments)) return;
+        const index = found.cls.assessments.findIndex(item =>
+          item.id === event.gradeAssessmentId || item.sourceEventId === event.id
+        );
+        if (index < 0) return;
+        const assessment = found.cls.assessments[index];
+        if (assessment.gradeLogged === true || (assessment.sourceEventId && assessment.sourceEventId !== event.id)) return;
+        found.cls.assessments.splice(index, 1);
+      }
+
+      function syncAssessmentEventGradeLinks() {
+        return (Array.isArray(state.events) ? state.events : [])
+          .reduce((changed, event) => ensureAssessmentGradeLink(event) || changed, false);
+      }
+
+      function openAssessmentGradeModal(eventId) {
+        const event = (state.events || []).find(item => item.id === eventId && item.category === 'assessment');
+        if (!event) return;
+        const linked = findClassById(event.classId);
+        if (!linked) {
+          showToast('Assign this Assessment to a class before logging a grade.', 'error');
+          return;
+        }
+        const linkChanged = ensureAssessmentGradeLink(event);
+        if (linkChanged) saveState();
+        const assessment = linked.cls.assessments.find(item => item.id === event.gradeAssessmentId);
+        if (!assessment) {
+          showToast('Unable to prepare the linked class assessment.', 'error');
+          return;
+        }
+        document.getElementById('assessmentGradeEventId').value = event.id;
+        document.getElementById('assessmentGradeEventLabel').textContent = `${event.title} · ${linked.cls.code}`;
+        document.getElementById('assessmentGradeWeightInput').value = Number(assessment.weight) > 0
+          ? assessment.weight
+          : (event.assessmentWeight || '');
+        document.getElementById('assessmentGradeScoreInput').value = assessment.gradeLogged === true
+          ? assessment.score
+          : (Number(assessment.score) > 0 ? assessment.score : '');
+        openModal('assessmentGradeModal');
       }
 
       function getEventAccentColor(ev) {
@@ -8839,6 +10313,9 @@
       function getSpanningEventPillHtml(ev, seg = null) {
         const color = getEventAccentColor(ev);
         const meta = getEventCategoryMeta(ev.category);
+        const categoryLabel = ev.category === 'assessment' && ev.assessmentSubcategory
+          ? `${meta.label} · ${ev.assessmentSubcategory}`
+          : meta.label;
         const textColor = getHexLuminance(color) > 180 ? '#0f172a' : '#ffffff';
         const contLeft = Boolean(seg?.continuesLeft);
         const contRight = Boolean(seg?.continuesRight);
@@ -8852,7 +10329,7 @@
           : '';
         return `
           <div data-edit-event="${escapeHtml(ev.id)}"
-               title="${escapeHtml(meta.label + ': ' + ev.title + rangeHint)}${ev.location ? ' — ' + ev.location : ''}"
+               title="${escapeHtml(categoryLabel + ': ' + ev.title + rangeHint)}${ev.location ? ' — ' + ev.location : ''}"
                style="background-color:${escapeHtml(color)}; color:${textColor};"
                class="flex items-center gap-1 px-2 py-0.5 h-[20px] ${roundCls} ${marginCls} text-[10px] font-bold leading-tight cursor-pointer transition hover:brightness-110 shadow-2xs overflow-hidden select-none">
             ${contLeft ? `<span class="opacity-80 shrink-0 text-[9px]">◀</span>` : ''}
@@ -8867,6 +10344,9 @@
       function getEventChipHtml(ev, dark = false) {
         const color = getEventAccentColor(ev);
         const meta = getEventCategoryMeta(ev.category);
+        const categoryLabel = ev.category === 'assessment' && ev.assessmentSubcategory
+          ? `${meta.label} · ${ev.assessmentSubcategory}`
+          : meta.label;
         const surface = dark
           ? 'bg-slate-800/90 text-slate-100 border-slate-500/80 hover:bg-slate-700'
           : 'bg-white/95 text-slate-800 border-slate-300/90 hover:bg-indigo-50/70';
@@ -8875,7 +10355,7 @@
           : '';
         return `
           <div data-edit-event="${escapeHtml(ev.id)}"
-               title="${escapeHtml(meta.label + ': ' + ev.title)}${ev.location ? ' — ' + ev.location : ''}"
+               title="${escapeHtml(categoryLabel + ': ' + ev.title)}${ev.location ? ' — ' + ev.location : ''}"
                style="border-left: 3px solid ${escapeHtml(color)};"
                class="flex items-center gap-1 px-1.5 py-0.5 rounded-md border border-dashed text-[10px] leading-tight cursor-pointer transition shadow-2xs ${surface}">
             <span class="shrink-0">${meta.emoji}</span>
@@ -9092,7 +10572,7 @@
             if (classFilter === 'unlinked' && ev.classId) return false;
             if (classFilter !== 'all' && classFilter !== 'unlinked' && ev.classId !== classFilter) return false;
             if (searchTerm) {
-              const hay = `${ev.title} ${ev.location || ''} ${ev.notes || ''}`.toLowerCase();
+              const hay = `${ev.title} ${ev.assessmentSubcategory || ''} ${ev.location || ''} ${ev.notes || ''}`.toLowerCase();
               if (!hay.includes(searchTerm)) return false;
             }
             return true;
@@ -9131,6 +10611,9 @@
           const color = getEventAccentColor(ev);
           const meta = getEventCategoryMeta(ev.category);
           const linked = findClassById(ev.classId);
+          const categoryLabel = ev.category === 'assessment' && ev.assessmentSubcategory
+            ? `${meta.label} · ${ev.assessmentSubcategory}`
+            : meta.label;
           const scopeYr = state.years.find(y => y.id === ev.yearId);
           const scopeTm = scopeYr?.terms?.find(tm => tm.id === ev.termId);
           const scopeLabel = ev.scope === 'general' ? 'General' : (scopeTm ? scopeTm.name : 'Term');
@@ -9141,7 +10624,10 @@
               <div class="flex-1 min-w-0 space-y-1.5">
                 <div class="flex flex-wrap items-start justify-between gap-2">
                   <button type="button" data-edit-event="${escapeHtml(ev.id)}" class="text-left text-sm font-bold text-slate-900 hover:text-indigo-700 cursor-pointer break-words">${escapeHtml(ev.title)}</button>
-                  <div class="flex items-center gap-1 shrink-0">
+                  <div class="flex flex-wrap justify-end items-center gap-1 shrink-0 max-w-full">
+                    ${ev.category === 'assessment' ? `
+                      <button type="button" data-log-assessment-grade="${escapeHtml(ev.id)}" aria-label="Log grade for ${escapeHtml(ev.title)}" ${linked ? '' : 'disabled'} title="${linked ? 'Log this assessment grade in the linked class' : 'Assign this assessment to a class to log a grade'}" class="text-[11px] font-semibold px-2 py-1 rounded-lg transition ${linked ? 'text-violet-700 hover:bg-violet-50 cursor-pointer' : 'text-slate-400 bg-slate-50 cursor-not-allowed'}">Log Grade</button>
+                    ` : ''}
                     <button type="button" data-edit-event="${escapeHtml(ev.id)}" class="text-[11px] font-semibold text-slate-600 hover:text-indigo-700 hover:bg-indigo-50 px-2 py-1 rounded-lg transition cursor-pointer">Edit</button>
                     <button type="button" data-delete-event="${escapeHtml(ev.id)}" class="text-[11px] font-semibold text-rose-600 hover:bg-rose-50 px-2 py-1 rounded-lg transition cursor-pointer">Delete</button>
                   </div>
@@ -9149,7 +10635,7 @@
                 ${ev.notes ? `<p class="text-xs text-slate-500 line-clamp-2 whitespace-pre-line">${escapeHtml(ev.notes)}</p>` : ''}
                 <div class="flex flex-wrap items-center gap-1.5 text-[11px]">
                   <span class="font-semibold px-2 py-0.5 rounded-lg border font-mono ${whenInfo.cls}">${escapeHtml(whenInfo.label)}</span>
-                  <span class="font-bold px-2 py-0.5 rounded-lg border" style="${getEventCategoryBadgeStyle(meta.color)}">${escapeHtml(meta.label)}</span>
+                  <span class="font-bold px-2 py-0.5 rounded-lg border" style="${getEventCategoryBadgeStyle(meta.color)}">${escapeHtml(categoryLabel)}</span>
                   ${ev.location ? `<span class="font-medium px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">📍 ${escapeHtml(ev.location)}</span>` : ''}
                   ${linked ? `
                     <span class="inline-flex items-center gap-1 font-semibold px-2 py-0.5 rounded-lg bg-slate-100 text-slate-700 border border-slate-200">
@@ -9186,11 +10672,15 @@
       }
 
       function setEventModalScheduleType(type) {
-        const resolved = ['once', 'range', 'weekly'].includes(type) ? type : 'once';
+        const isAssessment = document.getElementById('eventCategorySelect').value === 'assessment';
+        const resolved = isAssessment ? 'once' : (['once', 'range', 'weekly'].includes(type) ? type : 'once');
         const isRange = resolved === 'range';
         const isWeekly = resolved === 'weekly';
         document.getElementById('eventScheduleTypeInput').value = resolved;
         document.querySelectorAll('.event-type-btn').forEach(btn => {
+          const isOnce = btn.dataset.eventScheduleType === 'once';
+          btn.disabled = isAssessment && !isOnce;
+          btn.classList.toggle('hidden', isAssessment && !isOnce);
           const active = btn.dataset.eventScheduleType === resolved;
           btn.classList.toggle('bg-indigo-600', active);
           btn.classList.toggle('text-white', active);
@@ -9213,6 +10703,34 @@
           endEl.min = startEl.value || '';
         }
         syncEventTimeVisibility();
+      }
+
+      function populateAssessmentSubcategorySelect(selectedValue = null) {
+        const select = document.getElementById('eventAssessmentSubcategorySelect');
+        const subcategories = normalizeAssessmentSubcategories(state.assessmentSubcategories);
+        const selected = selectedValue == null ? (subcategories[0] || '') : String(selectedValue).trim();
+        const options = ['<option value="">No sub-category</option>'];
+        subcategories.forEach(value => options.push(`<option value="${escapeHtml(value)}">${escapeHtml(value)}</option>`));
+        if (selected && !subcategories.some(value => value.toLocaleLowerCase() === selected.toLocaleLowerCase())) {
+          options.push(`<option value="${escapeHtml(selected)}">${escapeHtml(selected)} (saved)</option>`);
+        }
+        select.innerHTML = options.join('');
+        select.value = selected;
+      }
+
+      function syncEventAssessmentFields() {
+        const isAssessment = document.getElementById('eventCategorySelect').value === 'assessment';
+        document.getElementById('eventAssessmentFields').classList.toggle('hidden', !isAssessment);
+        document.getElementById('eventScheduleTypeControls').classList.toggle('hidden', isAssessment);
+        if (isAssessment && document.getElementById('eventScheduleTypeInput').value !== 'once') {
+          setEventModalScheduleType('once');
+        } else {
+          document.querySelectorAll('.event-type-btn').forEach(btn => {
+            const disabled = isAssessment && btn.dataset.eventScheduleType !== 'once';
+            btn.disabled = disabled;
+            btn.classList.toggle('hidden', disabled);
+          });
+        }
       }
 
       function setEventModalSelectedDays(daysArr) {
@@ -9238,7 +10756,8 @@
         ).join('');
         catSelect.value = editingEvent && cats.some(c => c.id === editingEvent.category)
           ? editingEvent.category
-          : cats[0].id;
+          : (cats.find(c => c.id === 'other') || cats[0]).id;
+        populateAssessmentSubcategorySelect(editingEvent?.assessmentSubcategory || '');
 
         const scopeSelect = document.getElementById('eventScopeSelect');
         const scopeOpts = [];
@@ -9310,6 +10829,8 @@
           document.getElementById('eventIdInput').value = editing.id;
           document.getElementById('eventTitleInput').value = editing.title;
           document.getElementById('eventCategorySelect').value = getEventCategoryMeta(editing.category).id;
+          populateAssessmentSubcategorySelect(editing.assessmentSubcategory || '');
+          document.getElementById('eventAssessmentWeightInput').value = editing.assessmentWeight == null ? '' : editing.assessmentWeight;
           document.getElementById('eventLocationInput').value = editing.location || '';
           document.getElementById('eventDateInput').value = editing.date || getLocalDateStr();
           document.getElementById('eventEndDateInput').value = editing.endDate || editing.date || getLocalDateStr();
@@ -9325,7 +10846,9 @@
           document.getElementById('eventModalTitle').textContent = 'New Event';
           document.getElementById('eventForm').reset();
           document.getElementById('eventIdInput').value = '';
-          document.getElementById('eventCategorySelect').value = getEventCategories()[0].id;
+          document.getElementById('eventCategorySelect').value = (getEventCategories().find(c => c.id === 'other') || getEventCategories()[0]).id;
+          populateAssessmentSubcategorySelect();
+          document.getElementById('eventAssessmentWeightInput').value = '';
           document.getElementById('eventDateInput').value = getLocalDateStr();
           document.getElementById('eventEndDateInput').value = getLocalDateStr();
           document.getElementById('eventAllDayInput').checked = false;
@@ -9337,6 +10860,7 @@
           setEventModalScheduleType('once');
           delBtn.classList.add('hidden');
         }
+        syncEventAssessmentFields();
         syncEventColorPreview();
         openModal('eventModal');
       }
@@ -9346,6 +10870,7 @@
         const idx = state.events.findIndex(ev => ev.id === eventId);
         if (idx === -1) return;
         const [removed] = state.events.splice(idx, 1);
+        if (removed.category === 'assessment') removeUnloggedAssessmentGradeLink(removed);
         saveState();
         renderActiveTab();
         showToast(`Deleted "${removed.title}"`, 'info', {
@@ -9353,6 +10878,7 @@
           onClick: () => {
             if (!state.events.some(ev => ev.id === removed.id)) {
               state.events.splice(Math.min(idx, state.events.length), 0, removed);
+              if (removed.category === 'assessment' && removed.classId) ensureAssessmentGradeLink(removed);
               saveState();
               renderActiveTab();
             }
@@ -9362,6 +10888,7 @@
 
       function bindEventListeners() {
         document.getElementById('openAddEventBtn').addEventListener('click', () => openEventModal(null));
+        document.getElementById('openAddEventToolbarBtn').addEventListener('click', () => openEventModal(null));
 
         const eventFiltersToggle = document.getElementById('eventFiltersToggle');
         const eventFiltersPanel = document.getElementById('eventFiltersPanel');
@@ -9424,29 +10951,75 @@
           if (eventTarget) openEventModal(eventTarget.dataset.editEvent);
         });
 
-        function renderEventCategoriesModal() {
+        function renderEventCategoriesModal(keepAssessmentSubcategoriesOpen = false) {
           const listEl = document.getElementById('eventCategoriesList');
           const cats = getEventCategories();
           const events = Array.isArray(state.events) ? state.events : [];
+          const subcategories = normalizeAssessmentSubcategories(state.assessmentSubcategories);
+          state.assessmentSubcategories = subcategories;
           listEl.innerHTML = cats.map(cat => {
             const count = events.filter(ev => ev.category === cat.id).length;
             return `
-              <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl p-2.5">
-                <input type="text" maxlength="12" value="${escapeHtml(cat.emoji)}" data-edit-event-cat-emoji="${escapeHtml(cat.id)}" title="Emoji icon" class="w-11 text-center bg-white border border-slate-300 rounded-lg px-1 py-1.5 text-sm shrink-0" />
-                <input type="text" value="${escapeHtml(cat.label)}" data-edit-event-cat-label="${escapeHtml(cat.id)}" title="Category name" class="flex-1 min-w-[120px] bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900" />
-                <input type="color" value="${escapeHtml(cat.color)}" data-edit-event-cat-color="${escapeHtml(cat.id)}" title="Category color" class="w-8 h-8 rounded-lg border border-slate-300 bg-white cursor-pointer p-0.5 shrink-0" />
-                <label class="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-600 whitespace-nowrap cursor-pointer" title="Show a counter for ${escapeHtml(cat.label)}">
-                  <input type="checkbox" data-event-cat-counter="${escapeHtml(cat.id)}" aria-label="Show ${escapeHtml(cat.label)} counter" ${cat.showCounter ? 'checked' : ''} class="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
-                  <span>Counter</span>
-                </label>
-                <span class="text-[11px] font-semibold text-slate-500 whitespace-nowrap shrink-0">${count} event${count === 1 ? '' : 's'}</span>
-                ${cats.length > 1
-                  ? `<button type="button" data-delete-event-cat="${escapeHtml(cat.id)}" class="text-xs font-bold text-rose-600 hover:bg-rose-100 px-2.5 py-1.5 rounded-lg cursor-pointer shrink-0">Delete</button>`
-                  : `<span class="text-[10px] font-semibold text-slate-400 px-2 shrink-0">Required</span>`
-                }
+              <div class="bg-slate-50 border border-slate-200 rounded-xl overflow-hidden">
+                <div class="flex flex-wrap sm:flex-nowrap items-center gap-2 p-2.5">
+                  <input type="text" maxlength="12" value="${escapeHtml(cat.emoji)}" data-edit-event-cat-emoji="${escapeHtml(cat.id)}" title="Emoji icon" class="w-11 text-center bg-white border border-slate-300 rounded-lg px-1 py-1.5 text-sm shrink-0" />
+                  <input type="text" value="${escapeHtml(cat.label)}" data-edit-event-cat-label="${escapeHtml(cat.id)}" title="${cat.id === 'assessment' ? 'Permanent category name' : 'Category name'}" ${cat.id === 'assessment' ? 'readonly' : ''} class="flex-1 min-w-[120px] bg-white border border-slate-300 rounded-lg px-2.5 py-1.5 text-xs font-bold text-slate-900 ${cat.id === 'assessment' ? 'bg-slate-100 cursor-not-allowed' : ''}" />
+                  <input type="color" value="${escapeHtml(cat.color)}" data-edit-event-cat-color="${escapeHtml(cat.id)}" title="Category color" class="w-8 h-8 rounded-lg border border-slate-300 bg-white cursor-pointer p-0.5 shrink-0" />
+                  <label class="inline-flex items-center gap-1 text-[10px] font-semibold text-slate-600 whitespace-nowrap cursor-pointer" title="Show a counter for ${escapeHtml(cat.label)}">
+                    <input type="checkbox" data-event-cat-counter="${escapeHtml(cat.id)}" aria-label="Show ${escapeHtml(cat.label)} counter" ${cat.showCounter ? 'checked' : ''} class="rounded text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+                    <span>Counter</span>
+                  </label>
+                  <span class="text-[11px] font-semibold text-slate-500 whitespace-nowrap shrink-0">${count} event${count === 1 ? '' : 's'}</span>
+                  ${cat.id === 'assessment'
+                    ? ''
+                    : cats.length > 1
+                    ? `<button type="button" data-delete-event-cat="${escapeHtml(cat.id)}" class="text-xs font-bold text-rose-600 hover:bg-rose-100 px-2.5 py-1.5 rounded-lg cursor-pointer shrink-0">Delete</button>`
+                    : `<span class="text-[10px] font-semibold text-slate-400 px-2 shrink-0">Required</span>`
+                  }
+                </div>
+                ${cat.id === 'assessment' ? `
+                  <details id="assessmentSubcategoryDetails" class="border-t border-slate-200/80 bg-white/70">
+                    <summary class="list-none flex items-center justify-between gap-2 px-3 py-2 text-xs font-bold text-slate-700 cursor-pointer select-none hover:bg-violet-50/60">
+                      <span>Assessment Sub-categories</span>
+                      <span class="inline-flex items-center gap-1.5 text-[10px] font-semibold text-slate-500">
+                        <span>${subcategories.length}</span>
+                        <svg class="w-3.5 h-3.5 transition-transform" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+                      </span>
+                    </summary>
+                    <div class="px-3 pb-3 pt-1 space-y-3">
+                      <p class="text-[11px] text-slate-500">Presets start as Quiz, Midterm, and Final. Changes apply to the shared list.</p>
+                      <div id="assessmentSubcategoriesList" class="flex flex-wrap gap-1.5">
+                        ${subcategories.length
+                          ? subcategories.map((value, index) => `
+                            <span class="inline-flex items-center gap-1 bg-white border border-violet-200 rounded-lg pl-2.5 pr-1.5 py-1 text-[11px] font-semibold text-violet-900">
+                              ${escapeHtml(value)}
+                              <button type="button" data-delete-assessment-subcategory="${index}" aria-label="Remove ${escapeHtml(value)} sub-category" class="text-violet-500 hover:text-rose-600 p-0.5 rounded cursor-pointer">×</button>
+                            </span>
+                          `).join('')
+                          : '<span class="text-[11px] text-slate-500">No sub-categories. Assessment events can have no sub-category.</span>'
+                        }
+                      </div>
+                      <div class="flex justify-end">
+                        <form id="assessmentSubcategoryForm" class="hidden w-full items-center gap-2">
+                          <label for="newAssessmentSubcategory" class="sr-only">New Assessment sub-category</label>
+                          <input id="newAssessmentSubcategory" type="text" required maxlength="40" placeholder="New sub-category" class="flex-1 min-w-0 bg-white border border-violet-200 rounded-lg px-3 py-2 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-violet-500" />
+                          <button type="submit" class="bg-violet-600 hover:bg-violet-700 text-white text-xs font-bold px-3 py-2 rounded-lg cursor-pointer shrink-0">Add</button>
+                          <button type="button" data-cancel-assessment-subcategory class="text-xs font-semibold text-slate-500 hover:bg-slate-100 px-2 py-2 rounded-lg cursor-pointer shrink-0">Cancel</button>
+                        </form>
+                        <button type="button" data-show-assessment-subcategory-form class="inline-flex items-center gap-1 text-xs font-bold text-violet-700 hover:bg-violet-50 border border-violet-200 px-3 py-1.5 rounded-lg cursor-pointer">
+                          <span aria-hidden="true">+</span> Add New
+                        </button>
+                      </div>
+                    </div>
+                  </details>
+                ` : ''}
               </div>
             `;
           }).join('');
+          if (keepAssessmentSubcategoriesOpen) {
+            const details = document.getElementById('assessmentSubcategoryDetails');
+            if (details) details.open = true;
+          }
         }
 
         document.getElementById('openEventCategoriesBtn').addEventListener('click', () => {
@@ -9461,6 +11034,10 @@
           const colorEl = document.getElementById('newEventCatColor');
           const label = labelEl.value.trim();
           if (!label) return;
+          if (label.toLocaleLowerCase() === 'assessment') {
+            showToast('Assessment is a permanent category and cannot be added again.', 'error');
+            return;
+          }
           const emoji = emojiEl.value.trim() || '📌';
           const color = /^#[0-9a-fA-F]{6}$/.test(colorEl.value) ? colorEl.value : '#4f46e5';
 
@@ -9472,6 +11049,25 @@
           renderEventCategoriesModal();
           renderEventsTab();
           showToast(`Added category "${label}"`, 'success');
+        });
+
+        const eventCategoriesList = document.getElementById('eventCategoriesList');
+        eventCategoriesList.addEventListener('submit', e => {
+          const form = e.target.closest('#assessmentSubcategoryForm');
+          if (!form) return;
+          e.preventDefault();
+          const input = form.querySelector('#newAssessmentSubcategory');
+          const value = input.value.trim().slice(0, 40);
+          if (!value) return;
+          const current = normalizeAssessmentSubcategories(state.assessmentSubcategories);
+          if (current.some(item => item.toLocaleLowerCase() === value.toLocaleLowerCase())) {
+            showToast(`"${value}" is already an Assessment sub-category.`, 'error');
+            return;
+          }
+          state.assessmentSubcategories = [...current, value];
+          saveState();
+          renderEventCategoriesModal(true);
+          showToast(`Added Assessment sub-category "${value}".`, 'success');
         });
 
         document.getElementById('eventCategoriesList').addEventListener('change', e => {
@@ -9500,6 +11096,10 @@
           const labelId = e.target.dataset.editEventCatLabel;
           if (labelId) {
             const cat = cats.find(c => c.id === labelId);
+            if (cat?.id === 'assessment') {
+              e.target.value = 'Assessment';
+              return;
+            }
             const val = e.target.value.trim();
             if (!val) {
               renderEventCategoriesModal();
@@ -9526,9 +11126,43 @@
         });
 
         document.getElementById('eventCategoriesList').addEventListener('click', e => {
+          const addSubcategoryBtn = e.target.closest('[data-show-assessment-subcategory-form]');
+          if (addSubcategoryBtn) {
+            const form = document.getElementById('assessmentSubcategoryForm');
+            form.classList.remove('hidden');
+            form.classList.add('flex');
+            addSubcategoryBtn.classList.add('hidden');
+            form.querySelector('#newAssessmentSubcategory').focus();
+            return;
+          }
+          const cancelSubcategoryBtn = e.target.closest('[data-cancel-assessment-subcategory]');
+          if (cancelSubcategoryBtn) {
+            const form = document.getElementById('assessmentSubcategoryForm');
+            form.reset();
+            form.classList.add('hidden');
+            form.classList.remove('flex');
+            document.querySelector('[data-show-assessment-subcategory-form]')?.classList.remove('hidden');
+            return;
+          }
+          const removeSubcategoryBtn = e.target.closest('[data-delete-assessment-subcategory]');
+          if (removeSubcategoryBtn) {
+            const index = Number(removeSubcategoryBtn.dataset.deleteAssessmentSubcategory);
+            const subcategories = normalizeAssessmentSubcategories(state.assessmentSubcategories);
+            if (!Number.isInteger(index) || index < 0 || index >= subcategories.length) return;
+            const [removed] = subcategories.splice(index, 1);
+            state.assessmentSubcategories = subcategories;
+            saveState();
+            renderEventCategoriesModal(true);
+            showToast(`Removed "${removed}" from shared sub-categories. Existing events keep their saved value.`, 'info');
+            return;
+          }
           const delId = e.target.closest('[data-delete-event-cat]')?.dataset.deleteEventCat;
           if (!delId) return;
           const cats = getEventCategories();
+          if (delId === 'assessment') {
+            showToast('Assessment is a permanent category and cannot be deleted.', 'error');
+            return;
+          }
           if (cats.length <= 1) {
             showToast('You must keep at least one category.', 'error');
             return;
@@ -9560,7 +11194,7 @@
         });
 
         document.getElementById('restoreDefaultEventCatsBtn').addEventListener('click', () => {
-          if (!window.confirm('Reset event categories back to the 6 defaults? Events using custom categories will be moved to "Other".')) {
+          if (!window.confirm('Reset event categories back to the 5 defaults? Events using custom categories will be moved to "Other".')) {
             return;
           }
           state.eventCategories = getDefaultEventCategories();
@@ -9582,6 +11216,11 @@
         document.getElementById('eventSearchInput').addEventListener('input', renderEventsTab);
 
         document.getElementById('eventsListContainer').addEventListener('click', e => {
+          const logGradeBtn = e.target.closest('[data-log-assessment-grade]');
+          if (logGradeBtn) {
+            if (!logGradeBtn.disabled) openAssessmentGradeModal(logGradeBtn.dataset.logAssessmentGrade);
+            return;
+          }
           const editBtn = e.target.closest('[data-edit-event]');
           if (editBtn) {
             openEventModal(editBtn.dataset.editEvent);
@@ -9613,7 +11252,10 @@
           syncEventColorPreview();
         });
         document.getElementById('eventClassSelect').addEventListener('change', syncEventColorPreview);
-        document.getElementById('eventCategorySelect').addEventListener('change', syncEventColorPreview);
+        document.getElementById('eventCategorySelect').addEventListener('change', () => {
+          syncEventColorPreview();
+          syncEventAssessmentFields();
+        });
 
         document.getElementById('eventModal').addEventListener('click', e => {
           const typeBtn = e.target.closest('[data-event-schedule-type]');
@@ -9680,7 +11322,9 @@
           }
 
           const rawType = document.getElementById('eventScheduleTypeInput').value;
-          let scheduleType = ['once', 'range', 'weekly'].includes(rawType) ? rawType : 'once';
+          const category = document.getElementById('eventCategorySelect').value || getEventCategories()[0].id;
+          const isAssessment = category === 'assessment';
+          let scheduleType = isAssessment ? 'once' : (['once', 'range', 'weekly'].includes(rawType) ? rawType : 'once');
           const date = scheduleType !== 'weekly' ? document.getElementById('eventDateInput').value : '';
           let endDate = scheduleType === 'range' ? document.getElementById('eventEndDateInput').value : '';
           const days = scheduleType === 'weekly'
@@ -9710,6 +11354,13 @@
           }
           if (scheduleType === 'weekly' && days.length === 0) {
             showEventFormError('Please select at least one day of the week.');
+            return;
+          }
+          const rawAssessmentWeight = document.getElementById('eventAssessmentWeightInput').value;
+          const assessmentWeight = rawAssessmentWeight === '' ? null : Number(rawAssessmentWeight);
+          if (isAssessment && assessmentWeight !== null
+            && (!Number.isFinite(assessmentWeight) || assessmentWeight < 0.1 || assessmentWeight > 100)) {
+            showEventFormError('Assessment weight must be between 0.1 and 100%.', 'eventAssessmentWeightInput');
             return;
           }
           if (!allDay) {
@@ -9743,7 +11394,7 @@
 
           const payload = {
             title,
-            category: document.getElementById('eventCategorySelect').value || getEventCategories()[0].id,
+            category,
             scheduleType,
             date,
             endDate,
@@ -9757,24 +11408,76 @@
             scope,
             yearId,
             termId,
-            notes: document.getElementById('eventNotesInput').value.trim()
+            notes: document.getElementById('eventNotesInput').value.trim(),
+            assessmentSubcategory: isAssessment ? document.getElementById('eventAssessmentSubcategorySelect').value : '',
+            assessmentWeight: isAssessment ? assessmentWeight : null
           };
 
           if (existing) {
+            const previousLink = { ...existing };
+            const linkChanged = previousLink.category === 'assessment'
+              && (payload.category !== 'assessment' || previousLink.classId !== payload.classId);
+            if (linkChanged) removeUnloggedAssessmentGradeLink(previousLink);
             Object.assign(existing, payload);
+            if (linkChanged || existing.category !== 'assessment' || !existing.classId) {
+              existing.gradeAssessmentId = '';
+            }
+            if (existing.category === 'assessment' && existing.classId) ensureAssessmentGradeLink(existing);
             showToast(`Updated "${title}"`, 'success');
           } else {
-            state.events.push({
+            const newEvent = {
               id: uid('evt'),
               ...payload,
               createdAt: new Date().toISOString()
-            });
+            };
+            state.events.push(newEvent);
+            if (newEvent.category === 'assessment' && newEvent.classId) ensureAssessmentGradeLink(newEvent);
             showToast(`Added "${title}"`, 'success');
           }
 
           saveState();
           closeModal('eventModal');
           renderActiveTab();
+        });
+
+        document.getElementById('assessmentGradeForm').addEventListener('submit', e => {
+          e.preventDefault();
+          const event = (state.events || []).find(item => item.id === document.getElementById('assessmentGradeEventId').value);
+          if (!event || event.category !== 'assessment') {
+            showToast('This Assessment event could not be found.', 'error');
+            closeModal('assessmentGradeModal');
+            return;
+          }
+          const weight = Number(document.getElementById('assessmentGradeWeightInput').value);
+          const score = Number(document.getElementById('assessmentGradeScoreInput').value);
+          if (!Number.isFinite(weight) || weight < 0.1 || weight > 100) {
+            showToast('Weight must be between 0.1 and 100%.', 'error');
+            return;
+          }
+          if (!Number.isFinite(score) || score < 0 || score > 150) {
+            showToast('Score must be between 0 and 150%.', 'error');
+            return;
+          }
+          ensureAssessmentGradeLink(event);
+          const linked = findClassById(event.classId);
+          if (!linked || !event.gradeAssessmentId) {
+            showToast('Assign this Assessment to a valid class before logging a grade.', 'error');
+            return;
+          }
+          const assessment = linked?.cls?.assessments?.find(item => item.id === event.gradeAssessmentId);
+          if (!assessment) {
+            showToast('Unable to find the linked class assessment.', 'error');
+            return;
+          }
+          assessment.weight = weight;
+          assessment.score = score;
+          assessment.gradeLogged = true;
+          assessment.sourceEventId = event.id;
+          event.assessmentWeight = weight;
+          saveState();
+          closeModal('assessmentGradeModal');
+          renderActiveTab();
+          showToast(`Logged grade for "${event.title}".`, 'success');
         });
 
         document.getElementById('deleteEventModalBtn').addEventListener('click', () => {
@@ -9790,14 +11493,19 @@
       /* --------------------------------------------------------------------- */
       function init() {
         initClassModalPickers();
+        if (syncAssessmentEventGradeLinks()) saveState();
         applyAppearance();
+        moveTemplateButtonsToDock();
         bindEvents();
+        bindTemplatesDock();
         bindTaskEvents();
         bindEventListeners();
         renderGlobalSelectors();
+        updateTemplatesDockCount();
         switchTab('today');
         renderFloatingTitles();
         observeFloatingTitleTheme();
+        bindTodayProgressVisibility();
         setInterval(updateTodayTimelineMarker, 30_000);
         updateTasksNavBadge();
       }
