@@ -842,13 +842,15 @@
       #globalYearTermToolbar {
         align-items: center;
         box-sizing: border-box;
-        display: flex;
-        flex: 1 1 auto;
+        display: inline-flex;
+        flex: 0 0 auto;
         flex-direction: row;
         flex-wrap: nowrap;
         gap: 8px;
         justify-content: flex-start;
+        max-width: 100%;
         padding: 8px;
+        width: fit-content;
       }
       #globalYearTermToolbar > #todayDashboardBtn,
       #globalYearTermToolbar > #manageTermsBtn {
@@ -877,9 +879,13 @@
         align-items: center;
         display: flex;
         flex: 0 0 auto;
-        gap: 6px;
+        gap: 0;
         height: 36px;
-        min-width: max-content;
+        min-width: 0;
+      }
+      #globalYearTermToolbar .global-year-select-control > label,
+      #globalYearTermToolbar .global-term-select-control > label {
+        display: none;
       }
       #globalYearSelect,
       #globalTermSelect {
@@ -895,9 +901,6 @@
         padding: 0 30px 0 12px;
         white-space: nowrap;
         width: auto;
-      }
-      #globalYearTermToolbar > #manageTermsBtn {
-        margin-left: auto;
       }
     }
 
