@@ -633,6 +633,10 @@
 
       <!-- Tasks Sub-Tabs -->
       <div id="subnav-tasks" class="subnav-group hidden max-w-7xl mx-auto px-3 sm:px-6 py-2 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+        <button type="button" data-tab="calendar" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900 whitespace-nowrap transition cursor-pointer">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="2"/><path stroke-linecap="round" stroke-linejoin="round" d="M16 2v4M8 2v4M3 10h18"/></svg>
+          <span>Calendar</span>
+        </button>
         <button type="button" data-tab="tasks" class="nav-tab flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold border border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900 whitespace-nowrap transition cursor-pointer">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
           <span>To-Do List</span>
@@ -1185,6 +1189,65 @@
       </div>
     </section>
 
+    <!-- TASKS CALENDAR -->
+    <section id="tab-calendar" class="tab-panel hidden space-y-4">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
+        <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-100 px-3 py-2.5 sm:px-4">
+          <h2 class="text-sm font-bold text-slate-900">Tasks &amp; Events Calendar</h2>
+          <div class="flex flex-wrap items-center gap-1.5">
+            <button type="button" id="tasksCalendarPrevMonthBtn" class="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-700 transition hover:bg-slate-100 cursor-pointer" title="Previous month" aria-label="Previous month">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
+            </button>
+            <input id="tasksCalendarMonthInput" type="month" class="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer" aria-label="Calendar month" />
+            <button type="button" id="tasksCalendarNextMonthBtn" class="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-700 transition hover:bg-slate-100 cursor-pointer" title="Next month" aria-label="Next month">
+              <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
+            </button>
+            <button type="button" id="tasksCalendarTodayBtn" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-amber-200 hover:bg-amber-50 hover:text-amber-800 cursor-pointer">Today</button>
+          </div>
+        </div>
+        <div class="flex flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 sm:px-4">
+          <div class="flex min-w-0 flex-wrap items-center gap-2">
+            <div class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5" role="group" aria-label="Filter calendar items">
+              <button type="button" data-calendar-filter="all" aria-pressed="true" class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition">All</button>
+              <button type="button" data-calendar-filter="todo" aria-pressed="false" class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition">To-Dos</button>
+              <button type="button" data-calendar-filter="event" aria-pressed="false" class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition">Events</button>
+            </div>
+            <label class="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-slate-600 cursor-pointer">
+              <input id="tasksCalendarShowCompleted" type="checkbox" checked class="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+              Show Completed
+            </label>
+            <div class="flex items-center gap-2 text-[10px] text-slate-500" aria-label="Calendar legend">
+              <span class="inline-flex items-center gap-1"><span class="h-3 w-5 rounded border border-slate-200 border-l-[3px] border-l-emerald-500 bg-white"></span>Event</span>
+              <span class="inline-flex items-center gap-1"><span class="inline-flex h-3.5 w-4 items-center justify-center rounded border border-slate-200 bg-slate-50 text-[9px]">✓</span>To-do</span>
+            </div>
+          </div>
+          <div class="ml-auto flex flex-wrap items-center gap-1.5">
+            <button id="tasksCalendarManageCategoriesBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer">
+              <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+              Manage Categories
+            </button>
+            <details id="tasksCalendarAddMenu" class="relative">
+              <summary id="tasksCalendarAddMenuToggle" class="inline-flex list-none items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-xs transition hover:bg-indigo-700 cursor-pointer [&::-webkit-details-marker]:hidden">
+                <span aria-hidden="true">+</span> Add
+                <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+              </summary>
+              <div class="absolute right-0 z-20 mt-1 min-w-36 rounded-xl border border-slate-200 bg-white p-1.5 shadow-lg">
+                <button id="tasksCalendarAddTaskBtn" type="button" class="block w-full rounded-lg px-2.5 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-50">+ New Task</button>
+                <button id="tasksCalendarAddEventBtn" type="button" class="block w-full rounded-lg px-2.5 py-2 text-left text-xs font-semibold text-slate-700 transition hover:bg-slate-50">+ New Event</button>
+              </div>
+            </details>
+          </div>
+        </div>
+        <div id="tasksCalendarViewport"></div>
+      </div>
+      <div id="tasksCalendarDayDrawer" class="hidden fixed inset-0 z-30" role="presentation">
+        <button type="button" data-calendar-day-backdrop aria-label="Close day details" class="absolute inset-0 h-full w-full bg-slate-950/30 cursor-default"></button>
+        <aside class="absolute inset-y-0 right-0 flex w-[92vw] max-w-md flex-col overflow-y-auto border-l border-slate-200 bg-white shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="tasksCalendarDayTitle">
+          <div id="tasksCalendarDayDrawerContent" class="p-4 sm:p-5"></div>
+        </aside>
+      </div>
+    </section>
+
     <!-- ===================================================================== -->
     <!-- TAB 7: TASKS & TO-DO LIST                                             -->
     <!-- ===================================================================== -->
@@ -1278,6 +1341,27 @@
     </section>
     <!-- TAB 8: EVENTS (ASSESSMENTS, BREAKS, ORG MEETINGS, ETC.) -->
     <section id="tab-events" class="tab-panel hidden space-y-4">
+      <div class="flex flex-wrap items-start gap-3">
+        <div class="grid flex-1 min-w-0 grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Events</p>
+            <p id="eventStatTotal" class="text-2xl font-extrabold text-indigo-600 mt-0.5">0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">This Week</p>
+            <p id="eventStatWeek" class="text-2xl font-extrabold text-amber-600 mt-0.5">0</p>
+          </div>
+          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Weekly Repeating</p>
+            <p id="eventStatWeekly" class="text-2xl font-extrabold text-teal-600 mt-0.5">0</p>
+          </div>
+          <div id="eventCategoryStatsContainer" class="contents"></div>
+        </div>
+        <button type="button" id="toggleEventStatsSettingsBtn" aria-expanded="false" aria-controls="eventStatsSettingsPanel" class="inline-flex shrink-0 items-center gap-1.5 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+          <span>Customize Stats</span>
+        </button>
+      </div>
+
       <div id="eventStatsSettingsPanel" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
         <div class="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -1301,56 +1385,15 @@
         </div>
       </div>
 
-      <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-        <div class="flex flex-wrap items-center justify-between gap-3 p-4 sm:p-5 border-b border-slate-100">
-          <div class="flex flex-wrap items-center gap-2">
-            <button id="openAddEventBtn" type="button" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-indigo-600 hover:border-indigo-700 shadow-xs transition cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
-              <span>New Event</span>
-            </button>
-            <button id="openEventCategoriesBtn" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
-              <span>Manage Categories</span>
-            </button>
-            <button id="toggleEventStatsSettingsBtn" type="button" aria-expanded="false" aria-controls="eventStatsSettingsPanel" class="inline-flex items-center gap-1.5 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
-              <span>Customize Stats</span>
-            </button>
-          </div>
-          <div class="ml-auto flex items-center gap-1.5">
-            <button type="button" id="eventsCalendarPrevMonthBtn" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer" title="Previous month" aria-label="Previous month">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
-            </button>
-            <input id="eventsCalendarMonthInput" type="month" class="bg-white border border-slate-200 text-slate-700 text-xs font-semibold rounded-lg px-2 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer" aria-label="Event calendar month" />
-            <button type="button" id="eventsCalendarNextMonthBtn" class="p-1.5 rounded-lg bg-white border border-slate-200 hover:bg-slate-100 text-slate-700 cursor-pointer" title="Next month" aria-label="Next month">
-              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
-            </button>
-            <button type="button" id="eventsCalendarTodayBtn" class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-200 hover:bg-indigo-50 hover:text-indigo-700 hover:border-indigo-200 text-xs font-semibold text-slate-700 cursor-pointer">Today</button>
-          </div>
-        </div>
-        <div id="eventsCalendarViewport"></div>
-      </div>
-
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Events</p>
-          <p id="eventStatTotal" class="text-2xl font-extrabold text-indigo-600 mt-0.5">0</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">This Week</p>
-          <p id="eventStatWeek" class="text-2xl font-extrabold text-amber-600 mt-0.5">0</p>
-        </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Weekly Repeating</p>
-          <p id="eventStatWeekly" class="text-2xl font-extrabold text-teal-600 mt-0.5">0</p>
-        </div>
-        <div id="eventCategoryStatsContainer" class="contents"></div>
-      </div>
-
       <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-2xs flex flex-wrap items-center gap-2">
         <input id="eventSearchInput" type="search" placeholder="Search events..." class="flex-1 min-w-[160px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         <button id="openAddEventToolbarBtn" type="button" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-indigo-600 hover:border-indigo-700 shadow-xs transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
           <span>New Event</span>
+        </button>
+        <button id="openEventCategoriesBtn" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+          <span>Manage Categories</span>
         </button>
         <button id="eventFiltersToggle" type="button" aria-expanded="false" aria-controls="eventFiltersPanel" class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10m-7 6h4" /></svg>
@@ -4142,6 +4185,9 @@
       let taskProgressReplayPending = false;
       let todayEventFilter = 'today';
       let todayEventFilterManuallySelected = false;
+      let tasksCalendarSelectedDate = '';
+      let tasksCalendarFilter = 'all';
+      let tasksCalendarShowCompleted = true;
       const expandedTaskIds = new Set();
       const expandedTermDateIds = new Set();
       const collapsedCgpaYearKeys = new Set();
@@ -4669,13 +4715,13 @@
    const TAB_GROUPS = {
         schedule: ['schedule', 'planner'],
         grades: ['grades', 'termGpa', 'cgpa', 'goal'],
-        tasks: ['tasks', 'events'],
+        tasks: ['calendar', 'tasks', 'events'],
         study: ['study', 'study-focus', 'study-timers', 'study-history']
       };
       const lastTabByGroup = {
         schedule: 'schedule',
         grades: 'grades',
-        tasks: 'tasks',
+        tasks: 'calendar',
         study: 'study'
       };
 
@@ -4872,6 +4918,7 @@
         else if (activeTab === 'cgpa') renderCgpaTab();
         else if (activeTab === 'goal') renderGoalTab();
         else if (activeTab === 'planner') renderPlannerTab();
+        else if (activeTab === 'calendar') renderTasksCalendar();
         else if (activeTab === 'tasks') renderTasksTab();
         else if (activeTab === 'events') renderEventsTab();
         else if (TAB_GROUPS.study.includes(activeTab) && typeof window.renderStudyModule === 'function') {
@@ -9459,6 +9506,337 @@
         `;
       }
 
+      function getUnifiedCalendarItems(monthKey) {
+        const [year, month] = monthKey.split('-').map(Number);
+        const monthStart = `${monthKey}-01`;
+        const monthEnd = getLocalDateStr(new Date(year, month, 0));
+        const getScopeLabel = item => {
+          if (item.scope === 'general') return 'General';
+          const scopedYear = state.years.find(entry => entry.id === item.yearId);
+          const scopedTerm = scopedYear?.terms?.find(entry => entry.id === item.termId);
+          return scopedYear && scopedTerm ? `${scopedYear.name} · ${scopedTerm.name}` : 'Term';
+        };
+        const taskItems = (state.tasks || [])
+          .filter(task => task.dueDate && doesTaskMatchActiveTerm(task))
+          .filter(task => task.dueDate >= monthStart && task.dueDate <= monthEnd)
+          .map(task => ({
+            id: `todo-${task.id}`,
+            source: 'todo',
+            title: task.title,
+            startDate: task.dueDate,
+            endDate: task.dueDate,
+            time: task.dueTime || null,
+            isAllDay: !task.dueTime,
+            isMultiDay: false,
+            color: getTaskAccentColor(task),
+            completed: Boolean(task.completed),
+            category: `${task.priority || 'medium'} priority`,
+            term: getScopeLabel(task),
+            originalItem: task
+          }));
+        const eventItems = [];
+        (state.events || []).filter(doesEventMatchActiveTerm).forEach(event => {
+          const meta = getEventCategoryMeta(event.category);
+          const category = event.category === 'assessment' && event.assessmentSubcategory
+            ? `${meta.label} · ${event.assessmentSubcategory}`
+            : meta.label;
+          const base = {
+            source: 'event',
+            title: event.title,
+            time: event.allDay ? null : (event.startTime || null),
+            isAllDay: Boolean(event.allDay || !event.startTime),
+            color: getEventAccentColor(event),
+            completed: false,
+            category,
+            term: getScopeLabel(event),
+            originalItem: event
+          };
+          if (event.scheduleType === 'weekly') {
+            const date = new Date(year, month - 1, 1);
+            while (getLocalDateStr(date) <= monthEnd) {
+              const dateString = getLocalDateStr(date);
+              if ((event.days || []).includes(getWeekdayShortFromDate(dateString))) {
+                eventItems.push({
+                  ...base,
+                  id: `event-${event.id}-${dateString}`,
+                  startDate: dateString,
+                  endDate: dateString,
+                  isMultiDay: false
+                });
+              }
+              date.setDate(date.getDate() + 1);
+            }
+            return;
+          }
+          const startDate = event.date;
+          const endDate = event.scheduleType === 'range' ? event.endDate : event.date;
+          if (!startDate || !endDate || endDate < monthStart || startDate > monthEnd) return;
+          eventItems.push({
+            ...base,
+            id: `event-${event.id}`,
+            startDate,
+            endDate,
+            isMultiDay: startDate !== endDate
+          });
+        });
+
+        return [...taskItems, ...eventItems].sort((a, b) =>
+          a.startDate.localeCompare(b.startDate)
+          || Number(b.isAllDay) - Number(a.isAllDay)
+          || (a.time ? parseTimeToMinutes(a.time) : -1) - (b.time ? parseTimeToMinutes(b.time) : -1)
+          || a.title.localeCompare(b.title)
+        );
+      }
+
+      function packUnifiedCalendarRanges(items, visibleDates) {
+        const visible = visibleDates.map((date, index) => ({ date, index })).filter(entry => entry.date);
+        if (visible.length === 0) return [];
+        const firstDate = visible[0].date;
+        const lastDate = visible[visible.length - 1].date;
+        const segments = items.filter(item =>
+          item.source === 'event'
+          && (item.isMultiDay || item.isAllDay)
+          && item.endDate >= firstDate
+          && item.startDate <= lastDate
+        )
+          .map(item => {
+            const covered = visible.filter(entry => entry.date >= item.startDate && entry.date <= item.endDate);
+            if (covered.length === 0) return null;
+            const startCol = covered[0].index;
+            const endCol = covered[covered.length - 1].index;
+            return {
+              item,
+              startCol,
+              span: endCol - startCol + 1,
+              endCol,
+              continuesLeft: item.startDate < firstDate,
+              continuesRight: item.endDate > lastDate
+            };
+          })
+          .filter(Boolean)
+          .sort((a, b) => a.startCol - b.startCol || b.span - a.span || a.item.title.localeCompare(b.item.title));
+        const laneEnds = [];
+        segments.forEach(segment => {
+          let lane = laneEnds.findIndex(lastCol => lastCol < segment.startCol);
+          if (lane === -1) {
+            lane = laneEnds.length;
+            laneEnds.push(segment.endCol);
+          } else {
+            laneEnds[lane] = segment.endCol;
+          }
+          segment.lane = lane;
+        });
+        return segments;
+      }
+
+      function renderUnifiedCalendarItemPill(item, segment = null) {
+        const color = item.color || '#64748b';
+        const emoji = item.source === 'event' ? getEventCategoryMeta(item.originalItem.category).emoji : '';
+        const time = item.time ? formatCompactTime(item.time) : '';
+        const title = escapeHtml(item.title);
+        const itemId = escapeHtml(item.originalItem.id);
+        const itemLabel = escapeHtml(`${item.title} · ${item.category} · ${item.term}`);
+
+        if (segment) {
+          const textColor = getHexLuminance(color) > 180 ? '#0f172a' : '#ffffff';
+          const leftRound = segment.continuesLeft ? 'rounded-l-none' : 'rounded-l-md';
+          const rightRound = segment.continuesRight ? 'rounded-r-none' : 'rounded-r-md';
+          const margins = `${segment.continuesLeft ? 'ml-0' : 'ml-1'} ${segment.continuesRight ? 'mr-0' : 'mr-1'}`;
+          return `
+            <button type="button" data-calendar-item-source="event" data-calendar-item-id="${itemId}"
+              aria-label="Edit event: ${title}" title="${itemLabel}"
+              style="background-color:${escapeHtml(color)};color:${textColor};"
+              class="flex h-[22px] w-full min-w-0 items-center gap-1 overflow-hidden px-2 py-0.5 ${leftRound} ${rightRound} ${margins} text-left text-[10px] font-bold leading-tight shadow-2xs transition hover:brightness-110 cursor-pointer">
+              ${segment.continuesLeft ? '<span aria-hidden="true" class="shrink-0 text-[9px]">◀</span>' : ''}
+              <span class="shrink-0">${emoji}</span>
+              <span class="min-w-0 flex-1 truncate">${title}</span>
+              ${segment.continuesRight ? '<span aria-hidden="true" class="shrink-0 text-[9px]">▶</span>' : ''}
+            </button>
+          `;
+        }
+
+        if (item.source === 'todo') {
+          const overdue = !item.completed && item.startDate < getLocalDateStr();
+          const chipStyle = item.completed
+            ? 'border-slate-200 bg-slate-50 opacity-60'
+            : overdue
+              ? 'border-rose-200 bg-rose-50/80'
+              : 'border-slate-200 bg-slate-50';
+          return `
+            <div class="grid w-full min-w-0 grid-cols-[12px_minmax(0,1fr)] items-center gap-x-1 gap-y-0.5 rounded-md border px-1 py-1 ${chipStyle} sm:grid-cols-[12px_minmax(0,1fr)_auto]" title="${itemLabel}">
+              <input type="checkbox" data-calendar-task-checkbox data-calendar-complete-task="${itemId}" ${item.completed ? 'checked' : ''}
+                aria-label="Mark ${title} ${item.completed ? 'incomplete' : 'complete'}"
+                class="row-span-2 h-3 w-3 shrink-0 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer sm:row-span-1" />
+              <button type="button" data-calendar-item-source="todo" data-calendar-item-id="${itemId}" aria-label="Edit task: ${title}"
+                class="min-w-0 truncate text-left text-[9px] font-semibold leading-tight text-slate-800 hover:text-indigo-700 cursor-pointer sm:text-[10px] ${item.completed ? 'line-through' : ''}">${title}</button>
+              ${time ? `<span class="col-start-2 text-right font-mono text-[8px] leading-none text-slate-500 sm:col-start-3 sm:text-[9px]">${escapeHtml(time)}</span>` : ''}
+            </div>
+          `;
+        }
+
+        return `
+          <button type="button" data-calendar-item-source="event" data-calendar-item-id="${itemId}"
+            aria-label="Edit event: ${title}" title="${itemLabel}"
+            style="border-left-color:${escapeHtml(color)}"
+            class="grid w-full min-w-0 grid-cols-[12px_minmax(0,1fr)] items-center gap-x-1 gap-y-0.5 rounded-md border border-slate-200 border-l-[4px] bg-white px-1 py-1 text-left text-[10px] font-semibold leading-tight text-slate-800 transition hover:bg-slate-50 cursor-pointer sm:grid-cols-[12px_minmax(0,1fr)_auto] sm:px-1.5">
+            <span class="row-span-2 shrink-0 sm:row-span-1">${emoji}</span>
+            <span class="min-w-0 truncate text-[9px] sm:text-[10px]">${title}</span>
+            ${time ? `<span class="col-start-2 text-right font-mono text-[8px] font-medium leading-none text-slate-500 sm:col-start-3 sm:text-[9px]">${escapeHtml(time)}</span>` : ''}
+          </button>
+        `;
+      }
+
+      function renderTasksCalendarDayDrawer(items) {
+        const drawer = document.getElementById('tasksCalendarDayDrawer');
+        if (!tasksCalendarSelectedDate) {
+          drawer.classList.add('hidden');
+          document.getElementById('tasksCalendarDayDrawerContent').innerHTML = '';
+          return;
+        }
+
+        const dateLabel = parseLocalDate(tasksCalendarSelectedDate).toLocaleDateString('en-US', {
+          weekday: 'long', month: 'long', day: 'numeric', year: 'numeric'
+        });
+        const dayItems = items.filter(item =>
+          item.startDate <= tasksCalendarSelectedDate && item.endDate >= tasksCalendarSelectedDate
+        );
+        const dayEvents = dayItems.filter(item => item.source === 'event');
+        const dayTasks = dayItems.filter(item => item.source === 'todo');
+        const renderDrawerItem = item => `
+          <div class="flex min-w-0 items-center gap-2 rounded-xl border border-slate-200 bg-white p-2.5">
+            ${item.source === 'todo' ? `<input type="checkbox" data-calendar-complete-task="${escapeHtml(item.originalItem.id)}" ${item.completed ? 'checked' : ''} aria-label="Mark ${escapeHtml(item.title)} ${item.completed ? 'incomplete' : 'complete'}" class="h-4 w-4 shrink-0 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />` : `<span class="h-3 w-1 shrink-0 rounded-full" style="background:${escapeHtml(item.color)}" aria-hidden="true"></span>`}
+            <div class="min-w-0 flex-1">
+              <button type="button" data-calendar-item-source="${item.source}" data-calendar-item-id="${escapeHtml(item.originalItem.id)}" class="block max-w-full truncate text-left text-xs font-bold text-slate-900 hover:text-indigo-700 cursor-pointer ${item.completed ? 'line-through opacity-60' : ''}">${escapeHtml(item.title)}</button>
+              <p class="mt-0.5 truncate text-[10px] text-slate-500">
+                ${escapeHtml(item.category)} · ${escapeHtml(item.term)}
+                ${item.time ? ` · ${escapeHtml(formatTime12h(item.time))}` : ' · All day'}
+                ${item.isMultiDay ? ` · ${escapeHtml(formatShortMonthDay(item.startDate))}–${escapeHtml(formatShortMonthDay(item.endDate))}` : ''}
+              </p>
+            </div>
+            <div class="flex shrink-0 items-center gap-0.5">
+              <button type="button" data-calendar-edit-source="${item.source}" data-calendar-edit-id="${escapeHtml(item.originalItem.id)}" class="rounded-lg px-2 py-1 text-[11px] font-semibold text-slate-600 transition hover:bg-slate-50 hover:text-indigo-700 cursor-pointer">Edit</button>
+              <button type="button" data-calendar-delete-source="${item.source}" data-calendar-delete-id="${escapeHtml(item.originalItem.id)}" class="rounded-lg px-2 py-1 text-[11px] font-semibold text-rose-600 transition hover:bg-rose-50 cursor-pointer">Delete</button>
+            </div>
+          </div>
+        `;
+        drawer.classList.remove('hidden');
+        document.getElementById('tasksCalendarDayDrawerContent').innerHTML = `
+          <div class="flex items-start justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <h2 id="tasksCalendarDayTitle" class="text-base font-bold text-slate-900">${escapeHtml(dateLabel)}</h2>
+              <p class="mt-0.5 text-xs text-slate-500">${dayItems.length} scheduled item${dayItems.length === 1 ? '' : 's'}</p>
+            </div>
+            <button type="button" data-calendar-day-close aria-label="Close day details" class="rounded-lg p-1.5 text-lg leading-none text-slate-400 transition hover:bg-slate-100 hover:text-slate-700 cursor-pointer">×</button>
+          </div>
+          <div class="mt-4 flex items-center gap-2">
+            <button type="button" data-calendar-add-task class="rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white transition hover:bg-indigo-700 cursor-pointer">+ Task</button>
+            <button type="button" data-calendar-add-event class="rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 cursor-pointer">+ Event</button>
+          </div>
+          <div class="mt-5 space-y-5">
+            <section aria-labelledby="tasksCalendarDayEventsHeading">
+              <h3 id="tasksCalendarDayEventsHeading" class="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">Events <span class="font-medium normal-case">(${dayEvents.length})</span></h3>
+              <div class="space-y-2">${dayEvents.length ? dayEvents.map(renderDrawerItem).join('') : '<p class="rounded-xl border border-dashed border-slate-200 px-3 py-3 text-xs text-slate-500">No events scheduled.</p>'}</div>
+            </section>
+            <section aria-labelledby="tasksCalendarDayTasksHeading">
+              <h3 id="tasksCalendarDayTasksHeading" class="mb-2 text-xs font-bold uppercase tracking-wide text-slate-500">To-Dos <span class="font-medium normal-case">(${dayTasks.length})</span></h3>
+              <div class="space-y-2">${dayTasks.length ? dayTasks.map(renderDrawerItem).join('') : '<p class="rounded-xl border border-dashed border-slate-200 px-3 py-3 text-xs text-slate-500">No to-dos due.</p>'}</div>
+            </section>
+          </div>
+        `;
+      }
+
+      function renderTasksCalendar() {
+        const monthInput = document.getElementById('tasksCalendarMonthInput');
+        const monthKey = /^\d{4}-\d{2}$/.test(monthInput.value)
+          ? monthInput.value
+          : getLocalDateStr().slice(0, 7);
+        monthInput.value = monthKey;
+        if (tasksCalendarSelectedDate && !tasksCalendarSelectedDate.startsWith(`${monthKey}-`)) {
+          tasksCalendarSelectedDate = '';
+        }
+
+        const [year, month] = monthKey.split('-').map(Number);
+        const firstWeekday = new Date(year, month - 1, 1).getDay();
+        const daysInMonth = new Date(year, month, 0).getDate();
+        const weekCount = Math.ceil((firstWeekday + daysInMonth) / 7);
+        const today = getLocalDateStr();
+        const allItems = getUnifiedCalendarItems(monthKey);
+        const items = allItems.filter(item =>
+          (tasksCalendarFilter === 'all' || item.source === tasksCalendarFilter)
+          && (item.source !== 'todo' || tasksCalendarShowCompleted || !item.completed)
+        );
+        document.getElementById('tasksCalendarShowCompleted').checked = tasksCalendarShowCompleted;
+        document.querySelectorAll('[data-calendar-filter]').forEach(button => {
+          const selected = button.dataset.calendarFilter === tasksCalendarFilter;
+          button.setAttribute('aria-pressed', String(selected));
+          button.className = `rounded-md px-2.5 py-1 text-[11px] font-semibold transition ${selected ? 'bg-white text-indigo-700 shadow-2xs' : 'text-slate-600 hover:bg-white/70 hover:text-slate-900'}`;
+        });
+        const weekHeaders = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+        let weeksHtml = '';
+
+        for (let week = 0; week < weekCount; week++) {
+          const dates = [];
+          for (let col = 0; col < 7; col++) {
+            const dayNumber = week * 7 + col - firstWeekday + 1;
+            dates.push(dayNumber >= 1 && dayNumber <= daysInMonth
+              ? `${monthKey}-${String(dayNumber).padStart(2, '0')}`
+              : '');
+          }
+          const rangeSegments = packUnifiedCalendarRanges(items, dates);
+          const rangeHtml = rangeSegments.length ? `
+            <div class="grid grid-cols-7 gap-y-1 py-1">
+              ${rangeSegments.map(segment => `
+                <div class="min-w-0" style="grid-column:${segment.startCol + 1} / span ${segment.span};grid-row:${segment.lane + 1}">
+                  ${renderUnifiedCalendarItemPill(segment.item, segment)}
+                </div>
+              `).join('')}
+            </div>
+          ` : '';
+          const dayCells = dates.map(date => {
+            if (!date) return '<div class="min-h-[104px] border-r last:border-r-0 border-slate-200/80 bg-slate-100/40"></div>';
+            const dayItems = items.filter(item =>
+              item.startDate === date
+              && !(item.source === 'event' && (item.isMultiDay || item.isAllDay))
+            );
+            const selected = date === tasksCalendarSelectedDate;
+            return `
+              <div data-calendar-select-date="${date}" role="group" aria-label="${escapeHtml(parseLocalDate(date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))}" class="min-h-[82px] min-w-0 border-r last:border-r-0 border-slate-200/80 p-1 transition-colors hover:bg-amber-50/40 cursor-pointer sm:min-h-[104px] sm:p-1.5 ${selected ? 'bg-amber-50/60' : ''}">
+                <div class="space-y-1">
+                  ${dayItems.slice(0, 3).map(item => renderUnifiedCalendarItemPill(item)).join('')}
+                  ${dayItems.length > 3 ? `<button type="button" data-calendar-select-date="${date}" class="w-full truncate px-1 text-left text-[9px] font-semibold text-slate-500 hover:text-indigo-700 sm:px-1.5 sm:text-[10px]">+${dayItems.length - 3} more</button>` : ''}
+                </div>
+              </div>
+            `;
+          }).join('');
+          weeksHtml += `
+            <div class="relative border-b last:border-b-0 border-slate-200/80">
+              <div class="relative">
+                <div class="grid grid-cols-7">${dates.map(date => {
+                  if (!date) return '<div class="h-7"></div>';
+                  const isToday = date === today;
+                  return `<div class="flex justify-end px-1 pt-1.5"><button type="button" data-calendar-select-date="${date}" aria-label="Show tasks and events for ${date}" class="rounded-full px-1.5 py-0.5 text-xs font-bold leading-none transition ${isToday ? 'bg-amber-100 text-amber-800 ring-1 ring-amber-200' : 'text-slate-700 hover:bg-amber-50 hover:text-amber-800'}">${Number(date.slice(-2))}</button></div>`;
+                }).join('')}</div>
+                ${rangeHtml}
+                <div class="grid grid-cols-7">${dayCells}</div>
+              </div>
+            </div>
+          `;
+        }
+
+        document.getElementById('tasksCalendarViewport').innerHTML = `
+          <div class="w-full min-w-0">
+            <div class="grid grid-cols-7 border-b border-slate-200 bg-slate-50/70">
+              ${weekHeaders.map(day => `<div class="border-r last:border-r-0 border-slate-200/80 py-2 text-center text-[10px] font-extrabold text-slate-600 sm:text-xs">${day}</div>`).join('')}
+            </div>
+            ${weeksHtml}
+          </div>
+        `;
+        document.querySelectorAll('#tasksCalendarViewport [data-calendar-task-checkbox]').forEach(checkbox => {
+          checkbox.addEventListener('click', event => event.stopPropagation());
+        });
+        renderTasksCalendarDayDrawer(items);
+      }
+
       function renderTasksTab() {
         state.tasks = Array.isArray(state.tasks) ? state.tasks : [];
         const progressSummary = document.getElementById('tasksProgressSummary');
@@ -9688,6 +10066,138 @@
 
       function bindTaskEvents() {
         document.getElementById('openAddTaskBtn').addEventListener('click', () => openTaskModal(null));
+
+        const calendarMonthInput = document.getElementById('tasksCalendarMonthInput');
+        const shiftCalendarMonth = offset => {
+          const [year, month] = (calendarMonthInput.value || getLocalDateStr().slice(0, 7)).split('-').map(Number);
+          const nextMonth = new Date(year, month - 1 + offset, 1);
+          calendarMonthInput.value = `${nextMonth.getFullYear()}-${String(nextMonth.getMonth() + 1).padStart(2, '0')}`;
+          tasksCalendarSelectedDate = '';
+          renderTasksCalendar();
+        };
+        document.getElementById('tasksCalendarPrevMonthBtn').addEventListener('click', () => shiftCalendarMonth(-1));
+        document.getElementById('tasksCalendarNextMonthBtn').addEventListener('click', () => shiftCalendarMonth(1));
+        document.getElementById('tasksCalendarTodayBtn').addEventListener('click', () => {
+          calendarMonthInput.value = getLocalDateStr().slice(0, 7);
+          tasksCalendarSelectedDate = '';
+          renderTasksCalendar();
+        });
+        calendarMonthInput.addEventListener('change', () => {
+          tasksCalendarSelectedDate = '';
+          renderTasksCalendar();
+        });
+        const calendarAddMenu = document.getElementById('tasksCalendarAddMenu');
+        const openCalendarTask = () => {
+          calendarAddMenu.open = false;
+          const dueDate = tasksCalendarSelectedDate || getLocalDateStr();
+          openTaskModal(null);
+          document.getElementById('taskDueDateInput').value = dueDate;
+        };
+        const openCalendarEvent = () => {
+          calendarAddMenu.open = false;
+          const date = tasksCalendarSelectedDate || getLocalDateStr();
+          openEventModal(null);
+          document.getElementById('eventDateInput').value = date;
+          document.getElementById('eventEndDateInput').value = date;
+        };
+        document.getElementById('tasksCalendarAddTaskBtn').addEventListener('click', openCalendarTask);
+        document.getElementById('tasksCalendarAddEventBtn').addEventListener('click', openCalendarEvent);
+        document.getElementById('tasksCalendarManageCategoriesBtn').addEventListener('click', () => {
+          calendarAddMenu.open = false;
+          document.getElementById('openEventCategoriesBtn').click();
+        });
+        document.addEventListener('click', event => {
+          if (!calendarAddMenu.contains(event.target)) calendarAddMenu.open = false;
+        });
+        document.addEventListener('keydown', event => {
+          if (event.key !== 'Escape') return;
+          const visibleModal = ['taskModal', 'eventModal', 'eventCategoriesModal']
+            .some(id => !document.getElementById(id).classList.contains('hidden'));
+          let handled = false;
+          if (calendarAddMenu.open) {
+            calendarAddMenu.open = false;
+            handled = true;
+          }
+          if (activeTab === 'calendar' && tasksCalendarSelectedDate && !visibleModal) {
+            tasksCalendarSelectedDate = '';
+            renderTasksCalendar();
+            handled = true;
+          }
+          if (handled) {
+            event.preventDefault();
+            event.stopPropagation();
+          }
+        }, true);
+        document.querySelectorAll('[data-calendar-filter]').forEach(button => {
+          button.addEventListener('click', () => {
+            tasksCalendarFilter = button.dataset.calendarFilter;
+            renderTasksCalendar();
+          });
+        });
+        document.getElementById('tasksCalendarShowCompleted').addEventListener('change', event => {
+          tasksCalendarShowCompleted = event.target.checked;
+          renderTasksCalendar();
+        });
+        const calendarViewport = document.getElementById('tasksCalendarViewport');
+        calendarViewport.addEventListener('click', e => {
+          if (e.target.closest('[data-calendar-task-checkbox]')) return;
+          const itemButton = e.target.closest('[data-calendar-item-source]');
+          if (itemButton) {
+            if (itemButton.dataset.calendarItemSource === 'todo') openTaskModal(itemButton.dataset.calendarItemId);
+            else openEventModal(itemButton.dataset.calendarItemId);
+            return;
+          }
+          const dateButton = e.target.closest('[data-calendar-select-date]');
+          if (dateButton) {
+            tasksCalendarSelectedDate = dateButton.dataset.calendarSelectDate;
+            renderTasksCalendar();
+          }
+        });
+        const updateCalendarTaskCompletion = e => {
+          const taskId = e.target.dataset.calendarCompleteTask;
+          if (!taskId) return;
+          const task = (state.tasks || []).find(item => item.id === taskId);
+          if (!task) return;
+          task.completed = e.target.checked;
+          saveState();
+          renderTasksTab();
+          renderTasksCalendar();
+        };
+        calendarViewport.addEventListener('change', updateCalendarTaskCompletion);
+        const calendarDayDrawer = document.getElementById('tasksCalendarDayDrawer');
+        calendarDayDrawer.addEventListener('click', e => {
+          if (e.target === calendarDayDrawer || e.target.closest('[data-calendar-day-backdrop]') || e.target.closest('[data-calendar-day-close]')) {
+            tasksCalendarSelectedDate = '';
+            renderTasksCalendar();
+            return;
+          }
+          if (e.target.closest('[data-calendar-add-task]')) {
+            openCalendarTask();
+            return;
+          }
+          if (e.target.closest('[data-calendar-add-event]')) {
+            openCalendarEvent();
+            return;
+          }
+          const itemButton = e.target.closest('[data-calendar-item-source]');
+          if (itemButton) {
+            if (itemButton.dataset.calendarItemSource === 'todo') openTaskModal(itemButton.dataset.calendarItemId);
+            else openEventModal(itemButton.dataset.calendarItemId);
+            return;
+          }
+          const editButton = e.target.closest('[data-calendar-edit-source]');
+          if (editButton) {
+            if (editButton.dataset.calendarEditSource === 'todo') openTaskModal(editButton.dataset.calendarEditId);
+            else openEventModal(editButton.dataset.calendarEditId);
+            return;
+          }
+          const deleteButton = e.target.closest('[data-calendar-delete-source]');
+          if (deleteButton) {
+            if (deleteButton.dataset.calendarDeleteSource === 'todo') deleteTaskWithUndo(deleteButton.dataset.calendarDeleteId);
+            else deleteEventWithUndo(deleteButton.dataset.calendarDeleteId);
+          }
+        });
+        calendarDayDrawer.addEventListener('change', updateCalendarTaskCompletion);
 
         const taskFiltersToggle = document.getElementById('taskFiltersToggle');
         const taskFiltersPanel = document.getElementById('taskFiltersPanel');
@@ -10579,23 +11089,6 @@
           })
           .sort((a, b) => compareEvents(a, b, sortMode));
 
-        const monthInput = document.getElementById('eventsCalendarMonthInput');
-        const monthCursor = /^\d{4}-\d{2}$/.test(monthInput.value) ? monthInput.value : getLocalDateStr().slice(0, 7);
-        monthInput.value = monthCursor;
-        const [calendarYear, calendarMonth] = monthCursor.split('-').map(Number);
-        const { dark, borderCol, textCol, mutedCol } = getSurfaceTheme();
-        renderMonthlyGridView(
-          document.getElementById('eventsCalendarViewport'),
-          calendarYear,
-          calendarMonth - 1,
-          [],
-          dark,
-          borderCol,
-          textCol,
-          mutedCol,
-          visibleEvents
-        );
-
         const container = document.getElementById('eventsListContainer');
         if (visibleEvents.length === 0) {
           container.innerHTML = `
@@ -10887,7 +11380,6 @@
       }
 
       function bindEventListeners() {
-        document.getElementById('openAddEventBtn').addEventListener('click', () => openEventModal(null));
         document.getElementById('openAddEventToolbarBtn').addEventListener('click', () => openEventModal(null));
 
         const eventFiltersToggle = document.getElementById('eventFiltersToggle');
@@ -10930,25 +11422,6 @@
           state.eventStatVisibility[statKey] = e.target.checked;
           saveState();
           renderEventsTab();
-        });
-
-        const eventsMonthInput = document.getElementById('eventsCalendarMonthInput');
-        const shiftEventsCalendarMonth = offset => {
-          const [year, month] = (eventsMonthInput.value || getLocalDateStr().slice(0, 7)).split('-').map(Number);
-          const nextMonth = new Date(year, month - 1 + offset, 1);
-          eventsMonthInput.value = `${nextMonth.getFullYear()}-${String(nextMonth.getMonth() + 1).padStart(2, '0')}`;
-          renderEventsTab();
-        };
-        document.getElementById('eventsCalendarPrevMonthBtn').addEventListener('click', () => shiftEventsCalendarMonth(-1));
-        document.getElementById('eventsCalendarNextMonthBtn').addEventListener('click', () => shiftEventsCalendarMonth(1));
-        document.getElementById('eventsCalendarTodayBtn').addEventListener('click', () => {
-          eventsMonthInput.value = getLocalDateStr().slice(0, 7);
-          renderEventsTab();
-        });
-        eventsMonthInput.addEventListener('change', renderEventsTab);
-        document.getElementById('eventsCalendarViewport').addEventListener('click', e => {
-          const eventTarget = e.target.closest('[data-edit-event]');
-          if (eventTarget) openEventModal(eventTarget.dataset.editEvent);
         });
 
         function renderEventCategoriesModal(keepAssessmentSubcategoriesOpen = false) {
