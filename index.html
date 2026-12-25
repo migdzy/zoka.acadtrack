@@ -360,6 +360,10 @@
     }
     .task-progress-arc { transition: stroke 0.25s ease; }
     .task-progress-value { transition: color 0.25s ease; }
+    .tasks-calendar-month-picker { display: contents; }
+    .tasks-calendar-month-picker > span,
+    .tasks-calendar-todo-label-mobile,
+    .tasks-calendar-done-label-mobile { display: none; }
     @media (prefers-reduced-motion: reduce) {
       .task-progress-arc,
       .task-progress-value { transition: none; }
@@ -407,6 +411,495 @@
     body[data-accent] [class~="ring-indigo-500"] { --tw-ring-color: var(--app-accent); }
     body[data-accent] [class~="from-indigo-600"] { --tw-gradient-from: var(--app-accent); }
     body[data-accent] .settings-accent-choice[aria-pressed="true"] { border-color: var(--app-accent) !important; box-shadow: 0 0 0 1px var(--app-accent); }
+
+    @media (max-width: 640px) {
+      #tasksProgressSummary .tasks-progress-overview-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.25rem;
+      }
+      #tasksProgressSummary .tasks-progress-overview-grid > section {
+        min-width: 0;
+      }
+      #tasksProgressSummary .tasks-progress-overview-grid [data-task-progress-ring] {
+        width: clamp(4.5rem, 27vw, 7rem);
+        height: clamp(4.5rem, 27vw, 7rem);
+      }
+      #tasksProgressSummary .tasks-progress-overview-grid .task-progress-value {
+        font-size: clamp(1rem, 5vw, 1.5rem);
+      }
+      #tab-tasks .tasks-stat-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.375rem;
+      }
+      #tab-events .tasks-stat-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.375rem;
+      }
+      #tab-tasks .tasks-stat-card,
+      #tab-events .tasks-stat-card {
+        min-width: 0;
+        padding: 0.5rem 0.375rem;
+        text-align: center;
+      }
+      #tab-tasks .tasks-stat-label,
+      #tab-events .tasks-stat-label {
+        font-size: clamp(7px, 2.4vw, 8px);
+        letter-spacing: 0.03em;
+        line-height: 1.2;
+        white-space: nowrap;
+      }
+      #tab-calendar .tasks-calendar-header {
+        align-items: center;
+        column-gap: 4px;
+        display: grid;
+        grid-template-areas:
+          "prev month next today add"
+          "tools tools tools tools tools";
+        grid-template-columns: 28px minmax(0, 1fr) 28px auto auto;
+        padding: 5px 8px 4px;
+        row-gap: 4px;
+      }
+      #tab-calendar .tasks-calendar-header-row-one,
+      #tab-calendar .tasks-calendar-header-row-two,
+      #tab-calendar .tasks-calendar-month-controls,
+      #tab-calendar .tasks-calendar-action-controls {
+        display: contents;
+      }
+      #tab-calendar .tasks-calendar-centered-controls {
+        align-items: center;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 6px;
+        grid-area: tools;
+        justify-content: center;
+        max-width: 100%;
+        min-width: 0;
+      }
+      #tab-calendar .tasks-calendar-filter-controls {
+        align-items: center;
+        display: flex;
+        flex-wrap: nowrap;
+        gap: 6px;
+        min-width: 0;
+      }
+      #tab-calendar .tasks-calendar-title,
+      #tab-calendar .tasks-calendar-legacy-legend {
+        display: none;
+      }
+      #tab-calendar #tasksCalendarPrevMonthBtn,
+      #tab-calendar #tasksCalendarNextMonthBtn {
+        align-items: center;
+        display: inline-flex;
+        height: 28px;
+        justify-content: center;
+        padding: 5px;
+        width: 28px;
+      }
+      #tab-calendar #tasksCalendarPrevMonthBtn { grid-area: prev; }
+      #tab-calendar #tasksCalendarNextMonthBtn { grid-area: next; }
+      #tab-calendar .tasks-calendar-month-picker {
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 0.5rem;
+        display: block;
+        grid-area: month;
+        height: 28px;
+        min-width: 0;
+        position: relative;
+        width: 100%;
+      }
+      #tab-calendar .tasks-calendar-month-picker > span {
+        align-items: center;
+        display: flex;
+        font-size: 11px;
+        font-weight: 600;
+        height: 100%;
+        justify-content: center;
+        overflow: hidden;
+        padding: 0 4px;
+        text-overflow: clip;
+        white-space: nowrap;
+      }
+      #tab-calendar .tasks-calendar-month-label-short { display: none; }
+      #tab-calendar .tasks-calendar-month-picker:focus-within {
+        border-color: var(--app-accent-border, #fbbf24);
+        box-shadow: 0 0 0 2px var(--app-accent-soft, #fef3c7);
+      }
+      #tab-calendar #tasksCalendarMonthInput {
+        cursor: pointer;
+        height: 100%;
+        inset: 0;
+        opacity: 0;
+        padding: 0;
+        position: absolute;
+        width: 100%;
+      }
+      #tab-calendar #tasksCalendarTodayBtn {
+        background: transparent !important;
+        border-color: transparent !important;
+        color: #64748b !important;
+        font-size: 10px;
+        grid-area: today;
+        padding: 5px 4px;
+        white-space: nowrap;
+      }
+      #tab-calendar #tasksCalendarTodayBtn:hover {
+        background: #fff7ed !important;
+        color: #9a3412 !important;
+      }
+      #tab-calendar .tasks-calendar-add-menu {
+        grid-area: add;
+        justify-self: end;
+        position: relative;
+        z-index: 20;
+      }
+      #tab-calendar #tasksCalendarAddMenuToggle {
+        background-color: #f97316 !important;
+        gap: 3px;
+        padding: 6px 8px;
+        white-space: nowrap;
+      }
+      #tab-calendar #tasksCalendarAddMenuToggle:hover {
+        background-color: #ea580c !important;
+      }
+      #tab-calendar .tasks-calendar-filter-group {
+        flex: 0 0 auto;
+        max-width: 100%;
+        white-space: nowrap;
+      }
+      #tab-calendar .tasks-calendar-filter-group [data-calendar-filter] {
+        padding: 4px 7px;
+        white-space: nowrap;
+      }
+      #tab-calendar .tasks-calendar-todo-label-mobile {
+        display: inline;
+      }
+      #tab-calendar .tasks-calendar-todo-label-desktop,
+      #tab-calendar .tasks-calendar-done-label-desktop {
+        display: none;
+      }
+      #tab-calendar #tasksCalendarShowCompleted {
+        height: 1px;
+        opacity: 0;
+        position: absolute;
+        width: 1px;
+      }
+      #tab-calendar .tasks-calendar-done-control {
+        align-items: center;
+        background: #ffffff;
+        border: 1px solid #e2e8f0;
+        border-radius: 9999px;
+        color: #64748b;
+        display: inline-flex;
+        font-size: 10px;
+        gap: 3px;
+        justify-content: center;
+        min-height: 28px;
+        padding: 0 8px;
+        position: relative;
+        flex: 0 0 auto;
+      }
+      #tab-calendar .tasks-calendar-done-control.is-checked {
+        background: #fff7ed;
+        border-color: #fed7aa;
+        color: #9a3412;
+      }
+      #tab-calendar .tasks-calendar-done-control:focus-within {
+        outline: 2px solid #fdba74;
+        outline-offset: 1px;
+      }
+      #tab-calendar .tasks-calendar-done-label-mobile {
+        align-items: center;
+        display: inline-flex;
+        gap: 3px;
+      }
+      #tab-calendar .tasks-calendar-done-check {
+        display: none;
+        height: 11px;
+        width: 11px;
+      }
+      #tab-calendar .tasks-calendar-done-control.is-checked .tasks-calendar-done-check {
+        display: block;
+      }
+      #tab-calendar .tasks-calendar-manage-categories {
+        align-items: center;
+        display: inline-flex;
+        flex: 0 0 28px;
+        height: 28px;
+        justify-content: center;
+        padding: 0;
+        width: 28px;
+      }
+      #tab-calendar .tasks-calendar-manage-categories svg {
+        height: 14px;
+        width: 14px;
+      }
+      #tab-calendar .tasks-calendar-manage-categories-label {
+        display: none;
+      }
+      @media (max-width: 399px) {
+        #tab-calendar .tasks-calendar-month-label-long { display: none; }
+        #tab-calendar .tasks-calendar-month-label-short { display: inline; }
+      }
+      #tasksCalendarViewport .tasks-calendar-seven-cols {
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        min-width: 0;
+      }
+      #tasksCalendarViewport .tasks-calendar-seven-cols > *,
+      #tasksCalendarViewport .tasks-calendar-day-cell {
+        min-width: 0;
+      }
+      #tasksCalendarViewport .tasks-calendar-day-cell {
+        padding-left: 1px !important;
+        padding-right: 1px !important;
+      }
+      #tasksCalendarViewport .calendar-item-chip {
+        box-sizing: border-box !important;
+        border-radius: 3px !important;
+        font-size: 9.5px !important;
+        letter-spacing: -0.015em !important;
+        line-height: 1.25 !important;
+        overflow: hidden !important;
+        padding: 1px 2px !important;
+        text-overflow: clip !important;
+        white-space: nowrap !important;
+      }
+      #tasksCalendarViewport .tasks-calendar-mobile-legend {
+        align-items: center;
+        color: #64748b;
+        display: flex !important;
+        font-size: 10px;
+        gap: 12px;
+        height: 20px;
+        justify-content: center;
+        line-height: 1;
+        padding-bottom: 2px;
+      }
+      #tasksCalendarViewport .tasks-calendar-mobile-legend-item {
+        align-items: center;
+        display: inline-flex;
+        gap: 4px;
+      }
+      #tasksCalendarViewport .tasks-calendar-mobile-swatch {
+        border-radius: 3px;
+        box-sizing: border-box;
+        height: 9px;
+        width: 14px;
+      }
+      #tasksCalendarViewport .tasks-calendar-mobile-swatch-event {
+        background-color: var(--calendar-item-color);
+        border: 1.5px solid transparent;
+      }
+      #tasksCalendarViewport .tasks-calendar-mobile-swatch-task {
+        background-color: #f8fafc;
+        background-color: color-mix(in srgb, var(--calendar-item-color) 10%, #ffffff);
+        border: 1.5px dashed var(--calendar-item-color);
+      }
+      #tasksCalendarViewport .calendar-item-icon,
+      #tasksCalendarViewport .calendar-item-time,
+      #tasksCalendarViewport .calendar-task-checkbox,
+      #tasksCalendarViewport .calendar-continuation {
+        display: none !important;
+      }
+      #tasksCalendarViewport .calendar-item-title {
+        display: block !important;
+        font-size: 9.5px !important;
+        letter-spacing: -0.015em !important;
+        line-height: 1.25 !important;
+        min-width: 0;
+        overflow: hidden !important;
+        padding: 0 !important;
+        text-overflow: clip !important;
+        white-space: nowrap !important;
+        width: 100%;
+      }
+      #tasksCalendarViewport .calendar-event-timed,
+      #tasksCalendarViewport .calendar-event-banner {
+        background-color: var(--calendar-item-color) !important;
+        border: 1.5px solid transparent !important;
+        color: #ffffff !important;
+        display: block !important;
+        height: auto !important;
+        min-height: 0;
+        font-weight: 600 !important;
+        padding: 1px 2px !important;
+        text-align: left !important;
+      }
+      #tasksCalendarViewport .calendar-task-chip {
+        background-color: #f8fafc !important;
+        background-color: color-mix(in srgb, var(--calendar-item-color) 10%, #ffffff) !important;
+        border: 1.5px dashed var(--calendar-item-color) !important;
+        color: var(--calendar-item-color) !important;
+        color: color-mix(in srgb, var(--calendar-item-color) 85%, #000000) !important;
+        display: block !important;
+        font-weight: 600 !important;
+      }
+      #tasksCalendarViewport .calendar-task-chip .calendar-item-title {
+        color: var(--calendar-item-color) !important;
+        color: color-mix(in srgb, var(--calendar-item-color) 85%, #000000) !important;
+      }
+      #tasksCalendarViewport .calendar-task-chip.calendar-task-overdue {
+        --calendar-item-color: #be123c !important;
+      }
+      #tasksCalendarViewport .calendar-task-chip.calendar-item-completed {
+        background-color: #f1f5f9 !important;
+        background-color: color-mix(in srgb, var(--calendar-item-color) 5.5%, #ffffff) !important;
+        opacity: 0.55 !important;
+      }
+      #tasksCalendarViewport .calendar-task-chip.calendar-item-completed .calendar-item-title {
+        text-decoration: line-through !important;
+      }
+    }
+    @media (min-width: 640px) {
+      #tab-calendar .tasks-calendar-centered-controls {
+        display: contents;
+      }
+    }
+    @media (max-width: 639px) {
+      #globalYearTermToolbar {
+        align-items: center;
+        box-sizing: border-box;
+        display: flex;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 6px;
+        justify-content: flex-start;
+        padding: 6px;
+        width: 100%;
+      }
+      #globalYearTermToolbar > #todayDashboardBtn,
+      #globalYearTermToolbar > #manageTermsBtn {
+        align-items: center;
+        border-radius: 10px;
+        display: inline-flex;
+        flex: 0 0 36px;
+        height: 36px;
+        justify-content: center;
+        min-height: 36px;
+        min-width: 36px;
+        padding: 0;
+        white-space: nowrap;
+        width: 36px;
+      }
+      #globalYearTermToolbar > #todayDashboardBtn > span,
+      #globalYearTermToolbar > #manageTermsBtn > span {
+        display: none;
+      }
+      #globalYearTermToolbar > .global-year-term-controls {
+        align-items: center;
+        display: flex;
+        flex: 1 1 auto;
+        flex-wrap: nowrap;
+        gap: 6px;
+        min-width: 0;
+      }
+      #globalYearTermToolbar .global-year-select-control,
+      #globalYearTermToolbar .global-term-select-control {
+        flex: 1 1 0;
+        height: 36px;
+        min-width: 0;
+        position: relative;
+      }
+      #globalYearSelect,
+      #globalTermSelect {
+        appearance: none;
+        -webkit-appearance: none;
+        box-sizing: border-box;
+        flex: 1 1 auto;
+        font-size: 13px;
+        height: 36px;
+        line-height: 1;
+        min-width: 0;
+        overflow: hidden;
+        padding: 0 24px 0 9px;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        width: 100%;
+      }
+      #globalYearTermToolbar .global-year-select-control::after,
+      #globalYearTermToolbar .global-term-select-control::after {
+        border-bottom: 1.5px solid currentColor;
+        border-right: 1.5px solid currentColor;
+        color: #475569;
+        content: "";
+        height: 7px;
+        pointer-events: none;
+        position: absolute;
+        right: 8px;
+        top: 50%;
+        transform: translateY(-65%) rotate(45deg);
+        width: 7px;
+      }
+    }
+    @media (max-width: 399px) {
+      #globalYearSelect,
+      #globalTermSelect {
+        font-size: 12.5px;
+        padding-left: 8px;
+      }
+    }
+    @media (min-width: 640px) {
+      #globalYearTermToolbar {
+        align-items: center;
+        box-sizing: border-box;
+        display: flex;
+        flex: 1 1 auto;
+        flex-direction: row;
+        flex-wrap: nowrap;
+        gap: 8px;
+        justify-content: flex-start;
+        padding: 8px;
+      }
+      #globalYearTermToolbar > #todayDashboardBtn,
+      #globalYearTermToolbar > #manageTermsBtn {
+        align-items: center;
+        display: inline-flex;
+        flex: 0 0 auto;
+        height: 36px;
+        padding: 0 12px;
+        white-space: nowrap;
+        width: auto;
+      }
+      #globalYearTermToolbar > #todayDashboardBtn > span,
+      #globalYearTermToolbar > #manageTermsBtn > span {
+        display: inline;
+      }
+      #globalYearTermToolbar > .global-year-term-controls {
+        align-items: center;
+        display: flex;
+        flex: 0 0 auto;
+        flex-wrap: nowrap;
+        gap: 8px;
+        min-width: 0;
+      }
+      #globalYearTermToolbar .global-year-select-control,
+      #globalYearTermToolbar .global-term-select-control {
+        align-items: center;
+        display: flex;
+        flex: 0 0 auto;
+        gap: 6px;
+        height: 36px;
+        min-width: max-content;
+      }
+      #globalYearSelect,
+      #globalTermSelect {
+        appearance: auto;
+        -webkit-appearance: auto;
+        box-sizing: border-box;
+        flex: 0 0 auto;
+        font-size: 14px;
+        height: 36px;
+        line-height: 1;
+        max-width: none;
+        min-width: max-content;
+        padding: 0 30px 0 12px;
+        white-space: nowrap;
+        width: auto;
+      }
+      #globalYearTermToolbar > #manageTermsBtn {
+        margin-left: auto;
+      }
+    }
 
   </style>
 </head>
@@ -512,20 +1005,22 @@
       </div>
 
       <!-- Global Year & Term Selector -->
-      <div class="flex flex-wrap items-center gap-2 bg-slate-100/90 p-1.5 rounded-xl border border-slate-200/80 order-3 lg:order-2 w-full lg:w-auto justify-between sm:justify-start">
-        <button id="todayDashboardBtn" type="button" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0" title="Open Today dashboard">
+      <div id="globalYearTermToolbar" class="global-year-term-toolbar flex items-center bg-slate-100/90 rounded-xl border border-slate-200/80 order-3 lg:order-2 w-full lg:w-auto">
+        <button id="todayDashboardBtn" type="button" aria-label="Today" class="inline-flex items-center gap-1.5 text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0 whitespace-nowrap" title="Today">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2h-5v-6H9v6H5a2 2 0 0 1-2-2z"/></svg>
           <span>Today</span>
         </button>
-        <div class="flex items-center gap-1.5 flex-1 sm:flex-initial">
-          <label for="globalYearSelect" class="text-xs font-semibold text-slate-500 pl-1.5 hidden sm:inline">Year:</label>
-          <select id="globalYearSelect" class="bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-auto"></select>
+        <div class="global-year-term-controls flex items-center gap-1.5">
+          <div class="global-year-select-control flex items-center gap-1.5">
+            <label for="globalYearSelect" class="whitespace-nowrap text-xs font-semibold text-slate-500 pl-1.5 hidden sm:inline">Year:</label>
+            <select id="globalYearSelect" aria-label="School year" class="shrink-0 whitespace-nowrap bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1.5 pr-7 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
+          <div class="global-term-select-control flex items-center gap-1.5">
+            <label for="globalTermSelect" class="whitespace-nowrap text-xs font-semibold text-slate-500 pl-1 hidden sm:inline">Term:</label>
+            <select id="globalTermSelect" aria-label="Term" class="shrink-0 whitespace-nowrap bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1.5 pr-7 focus:outline-none focus:ring-2 focus:ring-indigo-500"></select>
+          </div>
         </div>
-        <div class="flex items-center gap-1.5 flex-1 sm:flex-initial">
-          <label for="globalTermSelect" class="text-xs font-semibold text-slate-500 pl-1 hidden sm:inline">Term:</label>
-          <select id="globalTermSelect" class="bg-white border border-slate-200 text-slate-800 text-xs sm:text-sm font-semibold rounded-lg px-2.5 py-1.5 focus:outline-none focus:ring-2 focus:ring-indigo-500 w-full sm:w-auto"></select>
-        </div>
-        <button id="manageTermsBtn" type="button" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0" title="Manage Academic Years & Terms">
+        <button id="manageTermsBtn" type="button" aria-label="Manage" class="inline-flex items-center gap-1 text-xs font-semibold text-indigo-700 bg-white hover:bg-indigo-50 border border-indigo-200 px-2.5 py-1.5 rounded-lg transition cursor-pointer shrink-0 whitespace-nowrap" title="Manage">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
           <span>Manage</span>
         </button>
@@ -1192,41 +1687,48 @@
     <!-- TASKS CALENDAR -->
     <section id="tab-calendar" class="tab-panel hidden space-y-4">
       <div class="bg-white rounded-2xl border border-slate-200 shadow-2xs overflow-hidden">
-        <div class="flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-100 px-3 py-2.5 sm:px-4">
-          <h2 class="text-sm font-bold text-slate-900">Tasks &amp; Events Calendar</h2>
-          <div class="flex flex-wrap items-center gap-1.5">
+        <div class="tasks-calendar-header">
+        <div class="tasks-calendar-header-row-one flex flex-wrap items-center justify-between gap-2.5 border-b border-slate-100 px-3 py-2.5 sm:px-4">
+          <h2 class="tasks-calendar-title text-sm font-bold text-slate-900">Tasks &amp; Events Calendar</h2>
+          <div class="tasks-calendar-month-controls flex flex-wrap items-center gap-1.5">
             <button type="button" id="tasksCalendarPrevMonthBtn" class="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-700 transition hover:bg-slate-100 cursor-pointer" title="Previous month" aria-label="Previous month">
               <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
             </button>
-            <input id="tasksCalendarMonthInput" type="month" class="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer" aria-label="Calendar month" />
+            <div class="tasks-calendar-month-picker">
+              <span id="tasksCalendarMonthLabel" aria-hidden="true"><span class="tasks-calendar-month-label-long"></span><span class="tasks-calendar-month-label-short"></span></span>
+              <input id="tasksCalendarMonthInput" type="month" class="rounded-lg border border-slate-200 bg-white px-2 py-1.5 text-xs font-semibold text-slate-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 cursor-pointer" aria-label="Calendar month" />
+            </div>
             <button type="button" id="tasksCalendarNextMonthBtn" class="rounded-lg border border-slate-200 bg-white p-1.5 text-slate-700 transition hover:bg-slate-100 cursor-pointer" title="Next month" aria-label="Next month">
               <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/></svg>
             </button>
             <button type="button" id="tasksCalendarTodayBtn" class="rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-xs font-semibold text-slate-700 transition hover:border-amber-200 hover:bg-amber-50 hover:text-amber-800 cursor-pointer">Today</button>
           </div>
         </div>
-        <div class="flex flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 sm:px-4">
-          <div class="flex min-w-0 flex-wrap items-center gap-2">
-            <div class="inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5" role="group" aria-label="Filter calendar items">
-              <button type="button" data-calendar-filter="all" aria-pressed="true" class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition">All</button>
-              <button type="button" data-calendar-filter="todo" aria-pressed="false" class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition">To-Dos</button>
-              <button type="button" data-calendar-filter="event" aria-pressed="false" class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition">Events</button>
+        <div class="tasks-calendar-header-row-two flex flex-wrap items-center justify-between gap-2.5 px-3 py-2.5 sm:px-4">
+          <div class="tasks-calendar-centered-controls flex items-center gap-2">
+            <div class="tasks-calendar-filter-controls flex min-w-0 flex-wrap items-center gap-2">
+              <div class="tasks-calendar-filter-group inline-flex items-center rounded-lg border border-slate-200 bg-slate-50 p-0.5" role="group" aria-label="Filter calendar items">
+                <button type="button" data-calendar-filter="all" aria-pressed="true" class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition">All</button>
+                <button type="button" data-calendar-filter="todo" aria-pressed="false" class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition"><span class="tasks-calendar-todo-label-desktop">To-Dos</span><span class="tasks-calendar-todo-label-mobile">Tasks</span></button>
+                <button type="button" data-calendar-filter="event" aria-pressed="false" class="rounded-md px-2.5 py-1 text-[11px] font-semibold transition">Events</button>
+              </div>
+              <label class="tasks-calendar-done-control inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-slate-600 cursor-pointer">
+                <input id="tasksCalendarShowCompleted" type="checkbox" checked aria-label="Show completed tasks" class="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
+                <span class="tasks-calendar-done-label-desktop">Show Completed</span>
+                <span class="tasks-calendar-done-label-mobile" aria-hidden="true"><svg class="tasks-calendar-done-check" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/></svg>Done</span>
+              </label>
+              <div class="tasks-calendar-legacy-legend flex items-center gap-2 text-[10px] text-slate-500" aria-label="Calendar legend">
+                <span class="inline-flex items-center gap-1"><span class="h-3 w-5 rounded border border-slate-200 border-l-[3px] border-l-emerald-500 bg-white"></span>Event</span>
+                <span class="inline-flex items-center gap-1"><span class="inline-flex h-3.5 w-4 items-center justify-center rounded border border-slate-200 bg-slate-50 text-[9px]">✓</span>To-do</span>
+              </div>
             </div>
-            <label class="inline-flex items-center gap-1.5 whitespace-nowrap text-[11px] font-medium text-slate-600 cursor-pointer">
-              <input id="tasksCalendarShowCompleted" type="checkbox" checked class="h-3.5 w-3.5 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer" />
-              Show Completed
-            </label>
-            <div class="flex items-center gap-2 text-[10px] text-slate-500" aria-label="Calendar legend">
-              <span class="inline-flex items-center gap-1"><span class="h-3 w-5 rounded border border-slate-200 border-l-[3px] border-l-emerald-500 bg-white"></span>Event</span>
-              <span class="inline-flex items-center gap-1"><span class="inline-flex h-3.5 w-4 items-center justify-center rounded border border-slate-200 bg-slate-50 text-[9px]">✓</span>To-do</span>
-            </div>
-          </div>
-          <div class="ml-auto flex flex-wrap items-center gap-1.5">
-            <button id="tasksCalendarManageCategoriesBtn" type="button" class="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer">
+            <button id="tasksCalendarManageCategoriesBtn" type="button" aria-label="Manage Categories" class="tasks-calendar-manage-categories inline-flex items-center gap-1.5 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700 transition hover:border-indigo-200 hover:bg-indigo-50 hover:text-indigo-700 cursor-pointer">
               <svg class="h-3.5 w-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
-              Manage Categories
+              <span class="tasks-calendar-manage-categories-label">Manage Categories</span>
             </button>
-            <details id="tasksCalendarAddMenu" class="relative">
+          </div>
+          <div class="tasks-calendar-action-controls ml-auto flex flex-wrap items-center gap-1.5">
+            <details id="tasksCalendarAddMenu" class="tasks-calendar-add-menu relative">
               <summary id="tasksCalendarAddMenuToggle" class="inline-flex list-none items-center gap-1 rounded-lg bg-indigo-600 px-2.5 py-1.5 text-[11px] font-semibold text-white shadow-xs transition hover:bg-indigo-700 cursor-pointer [&::-webkit-details-marker]:hidden">
                 <span aria-hidden="true">+</span> Add
                 <svg class="h-3 w-3" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
@@ -1237,6 +1739,7 @@
               </div>
             </details>
           </div>
+        </div>
         </div>
         <div id="tasksCalendarViewport"></div>
       </div>
@@ -1254,21 +1757,21 @@
     <section id="tab-tasks" class="tab-panel hidden space-y-4">
       <div id="tasksProgressSummary"></div>
       <!-- Quick Stats Row -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Pending</p>
+      <div class="tasks-stat-grid grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="tasks-stat-card bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
+          <p class="tasks-stat-label text-[11px] font-bold uppercase tracking-wider text-slate-400">Pending</p>
           <p id="taskStatPending" class="text-2xl font-extrabold text-indigo-600 mt-0.5">0</p>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Due Today</p>
+        <div class="tasks-stat-card bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
+          <p class="tasks-stat-label text-[11px] font-bold uppercase tracking-wider text-slate-400">Due Today</p>
           <p id="taskStatToday" class="text-2xl font-extrabold text-amber-600 mt-0.5">0</p>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Overdue</p>
+        <div class="tasks-stat-card bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
+          <p class="tasks-stat-label text-[11px] font-bold uppercase tracking-wider text-slate-400">Overdue</p>
           <p id="taskStatOverdue" class="text-2xl font-extrabold text-rose-600 mt-0.5">0</p>
         </div>
-        <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Completed</p>
+        <div class="tasks-stat-card bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
+          <p class="tasks-stat-label text-[11px] font-bold uppercase tracking-wider text-slate-400">Completed</p>
           <p id="taskStatCompleted" class="text-2xl font-extrabold text-emerald-600 mt-0.5">0</p>
         </div>
       </div>
@@ -1341,25 +1844,20 @@
     </section>
     <!-- TAB 8: EVENTS (ASSESSMENTS, BREAKS, ORG MEETINGS, ETC.) -->
     <section id="tab-events" class="tab-panel hidden space-y-4">
-      <div class="flex flex-wrap items-start gap-3">
-        <div class="grid flex-1 min-w-0 grid-cols-2 sm:grid-cols-4 gap-3">
-          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Events</p>
-            <p id="eventStatTotal" class="text-2xl font-extrabold text-indigo-600 mt-0.5">0</p>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">This Week</p>
-            <p id="eventStatWeek" class="text-2xl font-extrabold text-amber-600 mt-0.5">0</p>
-          </div>
-          <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
-            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Weekly Repeating</p>
-            <p id="eventStatWeekly" class="text-2xl font-extrabold text-teal-600 mt-0.5">0</p>
-          </div>
-          <div id="eventCategoryStatsContainer" class="contents"></div>
+      <div class="tasks-stat-grid grid grid-cols-2 sm:grid-cols-4 gap-3">
+        <div class="tasks-stat-card bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
+          <p class="tasks-stat-label text-[11px] font-bold uppercase tracking-wider text-slate-400">Total Events</p>
+          <p id="eventStatTotal" class="text-2xl font-extrabold text-indigo-600 mt-0.5">0</p>
         </div>
-        <button type="button" id="toggleEventStatsSettingsBtn" aria-expanded="false" aria-controls="eventStatsSettingsPanel" class="inline-flex shrink-0 items-center gap-1.5 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
-          <span>Customize Stats</span>
-        </button>
+        <div class="tasks-stat-card bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
+          <p class="tasks-stat-label text-[11px] font-bold uppercase tracking-wider text-slate-400">This Week</p>
+          <p id="eventStatWeek" class="text-2xl font-extrabold text-amber-600 mt-0.5">0</p>
+        </div>
+        <div class="tasks-stat-card bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
+          <p class="tasks-stat-label text-[11px] font-bold uppercase tracking-wider text-slate-400"><span class="hidden sm:inline">Weekly Repeating</span><span class="sm:hidden">REPEATING</span></p>
+          <p id="eventStatWeekly" class="text-2xl font-extrabold text-teal-600 mt-0.5">0</p>
+        </div>
+        <div id="eventCategoryStatsContainer" class="contents"></div>
       </div>
 
       <div id="eventStatsSettingsPanel" class="hidden bg-white rounded-2xl border border-slate-200 p-4 shadow-2xs">
@@ -1386,7 +1884,7 @@
       </div>
 
       <div class="bg-white rounded-2xl border border-slate-200 p-3 shadow-2xs flex flex-wrap items-center gap-2">
-        <input id="eventSearchInput" type="search" placeholder="Search events..." class="flex-1 min-w-[160px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        <input id="eventSearchInput" type="search" placeholder="Search events..." class="flex-1 min-w-[120px] max-w-[360px] bg-slate-50 border border-slate-200 rounded-xl px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-indigo-500" />
         <button id="openAddEventToolbarBtn" type="button" class="inline-flex items-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold px-2.5 py-1.5 rounded-lg border border-indigo-600 hover:border-indigo-700 shadow-xs transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
           <span>New Event</span>
@@ -1394,6 +1892,9 @@
         <button id="openEventCategoriesBtn" type="button" class="inline-flex items-center gap-1.5 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
           <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
           <span>Manage Categories</span>
+        </button>
+        <button type="button" id="toggleEventStatsSettingsBtn" aria-expanded="false" aria-controls="eventStatsSettingsPanel" class="inline-flex shrink-0 items-center gap-1.5 bg-white hover:bg-indigo-50 text-slate-700 hover:text-indigo-700 border border-slate-200 hover:border-indigo-200 text-xs font-semibold px-2.5 py-1.5 rounded-lg transition cursor-pointer">
+          <span>Customize Stats</span>
         </button>
         <button id="eventFiltersToggle" type="button" aria-expanded="false" aria-controls="eventFiltersPanel" class="inline-flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1.5 text-xs font-semibold text-slate-700 hover:bg-slate-50">
           <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M7 12h10m-7 6h4" /></svg>
@@ -5322,7 +5823,7 @@
           }).join('');
 
           const spanningHtml = packedRanges.segments.length > 0 ? `
-            <div class="grid grid-cols-7 gap-y-1 py-1">
+            <div class="tasks-calendar-seven-cols grid grid-cols-7 gap-y-1 py-1">
               ${packedRanges.segments.map(seg => `
                 <div class="min-w-0" style="grid-column: ${seg.startCol + 1} / span ${seg.span}; grid-row: ${seg.lane + 1};">
                   ${getSpanningEventPillHtml(seg.ev, seg)}
@@ -8675,7 +9176,7 @@
         ];
         return `
           <div class="pb-3 mb-2 border-b border-slate-200/80 dark:border-slate-700">
-            <div class="grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-2">
+            <div class="tasks-progress-overview-grid grid grid-cols-1 gap-3 sm:grid-cols-3 sm:gap-2">
               ${filters.map(([filter, label]) => `
                 <section class="flex flex-col items-center">
                   <h3 class="text-xs font-semibold text-slate-600 dark:text-slate-300">${label}</h3>
@@ -9631,6 +10132,7 @@
 
       function renderUnifiedCalendarItemPill(item, segment = null) {
         const color = item.color || '#64748b';
+        const textColor = getHexLuminance(color) > 180 ? '#0f172a' : '#ffffff';
         const emoji = item.source === 'event' ? getEventCategoryMeta(item.originalItem.category).emoji : '';
         const time = item.time ? formatCompactTime(item.time) : '';
         const title = escapeHtml(item.title);
@@ -9638,19 +10140,18 @@
         const itemLabel = escapeHtml(`${item.title} · ${item.category} · ${item.term}`);
 
         if (segment) {
-          const textColor = getHexLuminance(color) > 180 ? '#0f172a' : '#ffffff';
           const leftRound = segment.continuesLeft ? 'rounded-l-none' : 'rounded-l-md';
           const rightRound = segment.continuesRight ? 'rounded-r-none' : 'rounded-r-md';
           const margins = `${segment.continuesLeft ? 'ml-0' : 'ml-1'} ${segment.continuesRight ? 'mr-0' : 'mr-1'}`;
           return `
             <button type="button" data-calendar-item-source="event" data-calendar-item-id="${itemId}"
               aria-label="Edit event: ${title}" title="${itemLabel}"
-              style="background-color:${escapeHtml(color)};color:${textColor};"
-              class="flex h-[22px] w-full min-w-0 items-center gap-1 overflow-hidden px-2 py-0.5 ${leftRound} ${rightRound} ${margins} text-left text-[10px] font-bold leading-tight shadow-2xs transition hover:brightness-110 cursor-pointer">
-              ${segment.continuesLeft ? '<span aria-hidden="true" class="shrink-0 text-[9px]">◀</span>' : ''}
-              <span class="shrink-0">${emoji}</span>
-              <span class="min-w-0 flex-1 truncate">${title}</span>
-              ${segment.continuesRight ? '<span aria-hidden="true" class="shrink-0 text-[9px]">▶</span>' : ''}
+              style="--calendar-item-color:${escapeHtml(color)};--calendar-item-text:${textColor};background-color:${escapeHtml(color)};color:${textColor};"
+              class="calendar-item-chip calendar-event-banner flex h-[22px] w-full min-w-0 items-center gap-1 overflow-hidden px-2 py-0.5 ${leftRound} ${rightRound} ${margins} text-left text-[10px] font-bold leading-tight shadow-2xs transition hover:brightness-110 cursor-pointer">
+              ${segment.continuesLeft ? '<span aria-hidden="true" class="calendar-continuation shrink-0 text-[9px]">◀</span>' : ''}
+              <span class="calendar-item-icon shrink-0">${emoji}</span>
+              <span class="calendar-item-title min-w-0 flex-1 truncate">${title}</span>
+              ${segment.continuesRight ? '<span aria-hidden="true" class="calendar-continuation shrink-0 text-[9px]">▶</span>' : ''}
             </button>
           `;
         }
@@ -9663,13 +10164,13 @@
               ? 'border-rose-200 bg-rose-50/80'
               : 'border-slate-200 bg-slate-50';
           return `
-            <div class="grid w-full min-w-0 grid-cols-[12px_minmax(0,1fr)] items-center gap-x-1 gap-y-0.5 rounded-md border px-1 py-1 ${chipStyle} sm:grid-cols-[12px_minmax(0,1fr)_auto]" title="${itemLabel}">
+            <div style="--calendar-item-color:${escapeHtml(color)}" class="calendar-item-chip calendar-task-chip ${item.completed ? 'calendar-item-completed' : ''} ${overdue ? 'calendar-task-overdue' : ''} grid w-full min-w-0 grid-cols-[12px_minmax(0,1fr)] items-center gap-x-1 gap-y-0.5 rounded-md border px-1 py-1 ${chipStyle} sm:grid-cols-[12px_minmax(0,1fr)_auto]" title="${itemLabel}">
               <input type="checkbox" data-calendar-task-checkbox data-calendar-complete-task="${itemId}" ${item.completed ? 'checked' : ''}
                 aria-label="Mark ${title} ${item.completed ? 'incomplete' : 'complete'}"
-                class="row-span-2 h-3 w-3 shrink-0 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer sm:row-span-1" />
+                class="calendar-task-checkbox row-span-2 h-3 w-3 shrink-0 rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 cursor-pointer sm:row-span-1" />
               <button type="button" data-calendar-item-source="todo" data-calendar-item-id="${itemId}" aria-label="Edit task: ${title}"
-                class="min-w-0 truncate text-left text-[9px] font-semibold leading-tight text-slate-800 hover:text-indigo-700 cursor-pointer sm:text-[10px] ${item.completed ? 'line-through' : ''}">${title}</button>
-              ${time ? `<span class="col-start-2 text-right font-mono text-[8px] leading-none text-slate-500 sm:col-start-3 sm:text-[9px]">${escapeHtml(time)}</span>` : ''}
+                class="calendar-item-title min-w-0 truncate text-left text-[9px] font-semibold leading-tight text-slate-800 hover:text-indigo-700 cursor-pointer sm:text-[10px] ${item.completed ? 'line-through' : ''}">${title}</button>
+              ${time ? `<span class="calendar-item-time col-start-2 text-right font-mono text-[8px] leading-none text-slate-500 sm:col-start-3 sm:text-[9px]">${escapeHtml(time)}</span>` : ''}
             </div>
           `;
         }
@@ -9677,11 +10178,11 @@
         return `
           <button type="button" data-calendar-item-source="event" data-calendar-item-id="${itemId}"
             aria-label="Edit event: ${title}" title="${itemLabel}"
-            style="border-left-color:${escapeHtml(color)}"
-            class="grid w-full min-w-0 grid-cols-[12px_minmax(0,1fr)] items-center gap-x-1 gap-y-0.5 rounded-md border border-slate-200 border-l-[4px] bg-white px-1 py-1 text-left text-[10px] font-semibold leading-tight text-slate-800 transition hover:bg-slate-50 cursor-pointer sm:grid-cols-[12px_minmax(0,1fr)_auto] sm:px-1.5">
-            <span class="row-span-2 shrink-0 sm:row-span-1">${emoji}</span>
-            <span class="min-w-0 truncate text-[9px] sm:text-[10px]">${title}</span>
-            ${time ? `<span class="col-start-2 text-right font-mono text-[8px] font-medium leading-none text-slate-500 sm:col-start-3 sm:text-[9px]">${escapeHtml(time)}</span>` : ''}
+            style="--calendar-item-color:${escapeHtml(color)};--calendar-item-text:${textColor};border-left-color:${escapeHtml(color)}"
+            class="calendar-item-chip calendar-event-timed grid w-full min-w-0 grid-cols-[12px_minmax(0,1fr)] items-center gap-x-1 gap-y-0.5 rounded-md border border-slate-200 border-l-[4px] bg-white px-1 py-1 text-left text-[10px] font-semibold leading-tight text-slate-800 transition hover:bg-slate-50 cursor-pointer sm:grid-cols-[12px_minmax(0,1fr)_auto] sm:px-1.5">
+            <span class="calendar-item-icon row-span-2 shrink-0 sm:row-span-1">${emoji}</span>
+            <span class="calendar-item-title min-w-0 truncate text-[9px] sm:text-[10px]">${title}</span>
+            ${time ? `<span class="calendar-item-time col-start-2 text-right font-mono text-[8px] font-medium leading-none text-slate-500 sm:col-start-3 sm:text-[9px]">${escapeHtml(time)}</span>` : ''}
           </button>
         `;
       }
@@ -9756,6 +10257,11 @@
         }
 
         const [year, month] = monthKey.split('-').map(Number);
+        const monthDate = new Date(year, month - 1, 1);
+        document.querySelector('.tasks-calendar-month-label-long').textContent = monthDate
+          .toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+        document.querySelector('.tasks-calendar-month-label-short').textContent = monthDate
+          .toLocaleDateString('en-US', { month: 'short', year: 'numeric' });
         const firstWeekday = new Date(year, month - 1, 1).getDay();
         const daysInMonth = new Date(year, month, 0).getDate();
         const weekCount = Math.ceil((firstWeekday + daysInMonth) / 7);
@@ -9765,7 +10271,9 @@
           (tasksCalendarFilter === 'all' || item.source === tasksCalendarFilter)
           && (item.source !== 'todo' || tasksCalendarShowCompleted || !item.completed)
         );
-        document.getElementById('tasksCalendarShowCompleted').checked = tasksCalendarShowCompleted;
+        const showCompletedInput = document.getElementById('tasksCalendarShowCompleted');
+        showCompletedInput.checked = tasksCalendarShowCompleted;
+        showCompletedInput.closest('.tasks-calendar-done-control').classList.toggle('is-checked', tasksCalendarShowCompleted);
         document.querySelectorAll('[data-calendar-filter]').forEach(button => {
           const selected = button.dataset.calendarFilter === tasksCalendarFilter;
           button.setAttribute('aria-pressed', String(selected));
@@ -9793,14 +10301,14 @@
             </div>
           ` : '';
           const dayCells = dates.map(date => {
-            if (!date) return '<div class="min-h-[104px] border-r last:border-r-0 border-slate-200/80 bg-slate-100/40"></div>';
+            if (!date) return '<div class="tasks-calendar-day-cell min-h-[104px] border-r last:border-r-0 border-slate-200/80 bg-slate-100/40"></div>';
             const dayItems = items.filter(item =>
               item.startDate === date
               && !(item.source === 'event' && (item.isMultiDay || item.isAllDay))
             );
             const selected = date === tasksCalendarSelectedDate;
             return `
-              <div data-calendar-select-date="${date}" role="group" aria-label="${escapeHtml(parseLocalDate(date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))}" class="min-h-[82px] min-w-0 border-r last:border-r-0 border-slate-200/80 p-1 transition-colors hover:bg-amber-50/40 cursor-pointer sm:min-h-[104px] sm:p-1.5 ${selected ? 'bg-amber-50/60' : ''}">
+              <div data-calendar-select-date="${date}" role="group" aria-label="${escapeHtml(parseLocalDate(date).toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }))}" class="tasks-calendar-day-cell min-h-[82px] min-w-0 border-r last:border-r-0 border-slate-200/80 p-1 transition-colors hover:bg-amber-50/40 cursor-pointer sm:min-h-[104px] sm:p-1.5 ${selected ? 'bg-amber-50/60' : ''}">
                 <div class="space-y-1">
                   ${dayItems.slice(0, 3).map(item => renderUnifiedCalendarItemPill(item)).join('')}
                   ${dayItems.length > 3 ? `<button type="button" data-calendar-select-date="${date}" class="w-full truncate px-1 text-left text-[9px] font-semibold text-slate-500 hover:text-indigo-700 sm:px-1.5 sm:text-[10px]">+${dayItems.length - 3} more</button>` : ''}
@@ -9811,13 +10319,13 @@
           weeksHtml += `
             <div class="relative border-b last:border-b-0 border-slate-200/80">
               <div class="relative">
-                <div class="grid grid-cols-7">${dates.map(date => {
+                <div class="tasks-calendar-seven-cols grid grid-cols-7">${dates.map(date => {
                   if (!date) return '<div class="h-7"></div>';
                   const isToday = date === today;
                   return `<div class="flex justify-end px-1 pt-1.5"><button type="button" data-calendar-select-date="${date}" aria-label="Show tasks and events for ${date}" class="rounded-full px-1.5 py-0.5 text-xs font-bold leading-none transition ${isToday ? 'bg-amber-100 text-amber-800 ring-1 ring-amber-200' : 'text-slate-700 hover:bg-amber-50 hover:text-amber-800'}">${Number(date.slice(-2))}</button></div>`;
                 }).join('')}</div>
                 ${rangeHtml}
-                <div class="grid grid-cols-7">${dayCells}</div>
+                <div class="tasks-calendar-seven-cols grid grid-cols-7">${dayCells}</div>
               </div>
             </div>
           `;
@@ -9825,7 +10333,17 @@
 
         document.getElementById('tasksCalendarViewport').innerHTML = `
           <div class="w-full min-w-0">
-            <div class="grid grid-cols-7 border-b border-slate-200 bg-slate-50/70">
+            <div class="tasks-calendar-mobile-legend hidden" aria-label="Calendar item legend">
+              <span class="tasks-calendar-mobile-legend-item">
+                <span class="tasks-calendar-mobile-swatch tasks-calendar-mobile-swatch-event" style="--calendar-item-color:#16a34a" aria-hidden="true"></span>
+                Event
+              </span>
+              <span class="tasks-calendar-mobile-legend-item">
+                <span class="tasks-calendar-mobile-swatch tasks-calendar-mobile-swatch-task" style="--calendar-item-color:#be123c" aria-hidden="true"></span>
+                Task
+              </span>
+            </div>
+            <div class="tasks-calendar-seven-cols grid grid-cols-7 border-b border-slate-200 bg-slate-50/70">
               ${weekHeaders.map(day => `<div class="border-r last:border-r-0 border-slate-200/80 py-2 text-center text-[10px] font-extrabold text-slate-600 sm:text-xs">${day}</div>`).join('')}
             </div>
             ${weeksHtml}
@@ -11067,8 +11585,8 @@
           .map(cat => {
             const count = scopedEvents.filter(ev => ev.category === cat.id).length;
             return `
-              <div class="bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
-                <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">${escapeHtml(cat.emoji)} ${escapeHtml(cat.label)}</p>
+              <div class="tasks-stat-card bg-white rounded-2xl border border-slate-200 p-3.5 shadow-2xs">
+                <p class="tasks-stat-label text-[11px] font-bold uppercase tracking-wider text-slate-400">${escapeHtml(cat.emoji)} ${escapeHtml(cat.label)}</p>
                 <p class="text-2xl font-extrabold mt-0.5" style="color:${escapeHtml(cat.color)}">${count}</p>
               </div>
             `;
